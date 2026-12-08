@@ -17,7 +17,7 @@
     --cristal: rgba(255, 255, 255, .14);
     --cristal-borde: rgba(255, 255, 255, .28);
     --fuente: 'Fredoka', system-ui, sans-serif;
-    --imagen-fondo: url("https://ik.imagekit.io/oswo/fondo1.webp?updatedAt=1796761527261");
+    --imagen-fondo: url("https://ik.imagekit.io/oswo/fordoMX.webp");
     --ancho-menu: 260px;
   }
   * { box-sizing: border-box; margin: 0; }
@@ -171,7 +171,9 @@
     boton.setAttribute('aria-expanded', a); boton.textContent = a ? 'Cerrar' : 'Menú';
   });
 
-  var WA = 'https://wa.me/525521133250?text=', IK = 'https://ik.imagekit.io/oswo/';
+  var WA = 'https://wa.me/525521133250?text=';
+  /* Fotos: cambia aquí la base y la extensión para todo el catálogo */
+  var IMAGENES = { base: 'https://ik.imagekit.io/oswo/', ext: '' };
   var CATS = { vasos:['cristaleria','Vasos'], copas:['cristaleria','Copas'], jarras:['cristaleria','Jarras'], tarros:['cristaleria','Tarros'], servicio:['cristaleria','Servicio'], refractarios:['cristaleria','Refractarios'], vajillas:['cocina','Vajillas'], baterias:['cocina','Baterías'], sartenes:['cocina','Sartenes'], cacerolas:['cocina','Cacerolas'], cubiertos:['cocina','Cubiertos'], accesorios:['cocina','Accesorios'] };
   var $ = function (id) { return document.getElementById(id); };
   var esc = function (t) { return String(t == null ? '' : t).replace(/[&<>"']/g, function (c) { return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]; }); };
@@ -188,7 +190,11 @@
 
   function fotos(p) {
     if (p.imagenes && p.imagenes.length) return p.imagenes;
-    if (p.carpeta && p.fotos) { var l = []; for (var i = 1; i <= p.fotos; i++) l.push(IK + p.carpeta + '/' + i + '.webp'); return l; }
+    if (p.carpeta) {
+      var l = [], n = p.fotos || 1;
+      for (var i = 1; i <= n; i++) l.push(IMAGENES.base + p.carpeta + '/' + p.carpeta + '-' + i + ((p.ext || IMAGENES.ext) ? '.' + (p.ext || IMAGENES.ext) : ''));
+      return l;
+    }
     return p.imagen ? [p.imagen] : [];
   }
 
