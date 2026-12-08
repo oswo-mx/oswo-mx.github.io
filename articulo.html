@@ -190,9 +190,9 @@
 
   function fotos(p) {
     if (p.imagenes && p.imagenes.length) return p.imagenes;
-    if (p.carpeta) {
-      var l = [], n = p.fotos || 1;
-      for (var i = 1; i <= n; i++) l.push(IMAGENES.base + p.carpeta + '/' + p.carpeta + '-' + i + ((p.ext || IMAGENES.ext) ? '.' + (p.ext || IMAGENES.ext) : ''));
+    if (p.carpeta || p.fotos) {
+      var car = p.carpeta || p.codigo, l = [], n = p.fotos || 1;
+      for (var i = 1; i <= n; i++) l.push(IMAGENES.base + car + '/' + car + '-' + i + ((p.ext || IMAGENES.ext) ? '.' + (p.ext || IMAGENES.ext) : ''));
       return l;
     }
     return p.imagen ? [p.imagen] : [];
