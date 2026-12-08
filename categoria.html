@@ -201,7 +201,7 @@
       if (ofertaJuego) h += '<div class="promo">Con el juego ' + esc(ofertaJuego.juego.modelo) + ': <b>' + money(conDesc(p.precio, ofertaJuego.pct)) + '</b></div>';
     }
     h += '<div class="acciones">';
-    if (est === 'disponible' && p.url) h += '<a class="btn" href="' + esc(p.url) + '">Ver artículo</a>';
+    if (est === 'disponible') h += '<a class="btn" href="articulo.html?codigo=' + p.codigo + '">Ver artículo</a>';
     else h += '<a class="btn sec" href="' + WA + encodeURIComponent('Hola OSWO, me interesa el artículo ' + p.codigo + ' ' + p.modelo) + '">Preguntar por WhatsApp</a>';
     return h + '</div></div></article>';
   }
