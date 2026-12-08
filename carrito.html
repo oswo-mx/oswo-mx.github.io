@@ -1,0 +1,260 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tu cotización | OSWO</title>
+<meta name="description" content="Tu cotización en OSWO: artículos, descuentos y total.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  /* Cambia colores, fuente e imágenes solo aquí */
+  :root {
+    --color-principal: #0071c4;
+    --color-texto: #ffffff;
+    --velo: rgba(10, 20, 30, .55);
+    --cristal: rgba(255, 255, 255, .14);
+    --cristal-borde: rgba(255, 255, 255, .28);
+    --fuente: 'Fredoka', system-ui, sans-serif;
+    --imagen-fondo: url("https://ik.imagekit.io/oswo/fordoMX.webp");
+    --ancho-menu: 260px;
+  }
+  * { box-sizing: border-box; margin: 0; }
+  body { font-family: var(--fuente); color: var(--color-texto); background: #1b2630; line-height: 1.5; }
+  a { color: inherit; text-decoration: none; }
+  :focus-visible { outline: 3px solid #fff; outline-offset: 3px; }
+
+  .fondo { position: fixed; inset: 0; z-index: -1; background: var(--imagen-fondo) center / cover no-repeat; }
+  .fondo::after { content: ""; position: absolute; inset: 0; background: var(--velo); }
+
+  .menu {
+    position: fixed; top: 0; left: 0; bottom: 0; width: var(--ancho-menu); z-index: 20;
+    display: flex; flex-direction: column; padding: 36px 28px;
+    background: var(--cristal); border-right: 1px solid var(--cristal-borde);
+    -webkit-backdrop-filter: blur(14px); backdrop-filter: blur(14px);
+  }
+  .menu .logo img { display: block; width: 140px; height: auto; }
+  .menu nav { margin-top: 56px; display: flex; flex-direction: column; gap: 6px; }
+  .menu nav a { padding: 10px 14px; border-left: 2px solid transparent; font-size: 1.1rem; opacity: .85; }
+  .menu nav a:hover { opacity: 1; border-left-color: rgba(255,255,255,.6); }
+  .menu nav a[aria-current="page"] { opacity: 1; font-weight: 500; border-left-color: #fff; }
+  .menu .pie { margin-top: auto; font-size: .85rem; opacity: .7; }
+
+  .barra { display: none; }
+
+  main { margin-left: var(--ancho-menu); min-height: 100vh; padding: 64px 48px; }
+  .contenido { max-width: 1100px; }
+  h1 { font-size: clamp(2.2rem, 5vw, 3.4rem); font-weight: 500; line-height: 1.12; }
+  .intro { margin-top: 14px; font-size: 1.1rem; opacity: .9; max-width: 44ch; }
+
+  .subsecciones { margin-top: 40px; display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+  .sub {
+    display: flex; flex-direction: column; justify-content: flex-end; min-height: 150px; padding: 22px;
+    border-radius: 6px; background: var(--cristal); border: 1px solid var(--cristal-borde);
+    -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px);
+  }
+  .sub:hover { background: rgba(255,255,255,.26); }
+  .sub h2 { font-size: 1.4rem; font-weight: 500; }
+  .sub p { margin-top: 4px; font-size: .95rem; opacity: .8; }
+
+
+  .badge { display: inline-block; min-width: 22px; padding: 0 7px; margin-left: 6px; border-radius: 11px; background: var(--color-principal); color: #fff; font-size: .8rem; text-align: center; }
+  .dos { display: grid; grid-template-columns: minmax(0, 1.6fr) minmax(0, 1fr); gap: 24px; margin-top: 24px; align-items: start; }
+  .caja { padding: 18px; border-radius: 6px; background: var(--cristal); border: 1px solid var(--cristal-borde); -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px); }
+  .art { display: flex; flex-wrap: wrap; gap: 12px 16px; align-items: center; justify-content: space-between; margin-bottom: 12px; }
+  .art h2 { font-size: 1.1rem; font-weight: 500; }
+  .art h2 a:hover { text-decoration: underline; }
+  .sub { font-size: .9rem; opacity: .8; margin-top: 2px; }
+  .sub b { font-weight: 500; }
+  .cant { display: flex; align-items: center; gap: 6px; }
+  .cant button, .cant input { height: 38px; border-radius: 6px; font: inherit; color: #fff; background: rgba(20,30,40,.55); border: 1px solid var(--cristal-borde); }
+  .cant button { width: 38px; font-size: 1.2rem; cursor: pointer; }
+  .cant input { width: 74px; text-align: center; }
+  .lin { min-width: 110px; text-align: right; font-size: 1.15rem; font-weight: 500; }
+  .quitar { background: none; border: 0; color: #fff; opacity: .7; font: inherit; font-size: .9rem; cursor: pointer; text-decoration: underline; }
+  .sug { margin-bottom: 12px; padding: 12px 16px; border-radius: 6px; background: rgba(255,255,255,.16); font-size: .95rem; display: flex; gap: 12px; flex-wrap: wrap; align-items: center; justify-content: space-between; }
+  .resumen h2 { font-size: 1.2rem; font-weight: 500; margin-bottom: 12px; }
+  .fila { display: flex; justify-content: space-between; margin-top: 6px; }
+  .fila.total { margin-top: 14px; padding-top: 12px; border-top: 1px solid var(--cristal-borde); font-size: 1.1rem; }
+  .fila.total b { font-size: 1.7rem; font-weight: 500; }
+  .nota { margin-top: 12px; font-size: .85rem; opacity: .8; }
+  .btn { display: block; width: 100%; margin-top: 12px; padding: 12px; border-radius: 6px; border: 0; font: inherit; font-weight: 500; text-align: center; cursor: pointer; background: var(--color-principal); color: #fff; }
+  .btn.sec { background: var(--cristal); border: 1px solid var(--cristal-borde); }
+  .btn.chico { width: auto; margin: 0; padding: 8px 16px; }
+  @media (max-width: 900px) { .dos { grid-template-columns: 1fr; } }
+  @media (max-width: 800px) {
+    .barra {
+      display: flex; align-items: center; justify-content: space-between;
+      position: fixed; top: 0; left: 0; right: 0; z-index: 30; padding: 12px 20px;
+      background: var(--cristal); border-bottom: 1px solid var(--cristal-borde);
+      -webkit-backdrop-filter: blur(14px); backdrop-filter: blur(14px);
+    }
+    .barra img { width: 96px; display: block; }
+    .barra button { background: none; border: 0; color: #fff; font: inherit; font-size: 1rem; padding: 8px 4px; cursor: pointer; }
+    .menu { transform: translateX(-100%); transition: transform .25s ease; padding-top: 80px; background: rgba(20, 30, 40, .82); }
+    .menu.abierto { transform: none; }
+    .menu .logo { display: none; }
+    .menu nav { margin-top: 0; }
+    main { margin-left: 0; padding: 96px 24px 48px; }
+  }
+  @media (prefers-reduced-motion: reduce) { .menu { transition: none; } }
+</style>
+</head>
+<body>
+
+<div class="fondo" role="presentation"></div>
+
+<header class="barra">
+  <a href="index.html" aria-label="OSWO, inicio"><img src="https://ik.imagekit.io/oswo/logoOSWObco.png" alt="OSWO"></a>
+  <button id="abrir" aria-expanded="false" aria-controls="menu">Menú</button>
+</header>
+
+<aside class="menu" id="menu">
+  <a class="logo" href="index.html" aria-label="OSWO, inicio"><img src="https://ik.imagekit.io/oswo/logoOSWObco.png" alt="OSWO"></a>
+  <nav aria-label="Secciones">
+    <a href="index.html">Inicio</a>
+    <a href="cristaleria.html">Cristalería</a>
+    <a href="cocina.html">Cocina</a>
+    <a href="carrito.html" aria-current="page">Carrito <span id="badge" class="badge" hidden></span></a>
+    <a href="https://wa.me/525521133250?text=Hola%20OSWO">Contacto</a>
+  </nav>
+  <p class="pie">Cocina, mesa y cristalería</p>
+</aside>
+
+<main>
+  <div class="contenido">
+    <h1>Tu cotización</h1>
+    <p class="intro" id="estado">Cargando…</p>
+    <div class="dos" id="vista" hidden>
+      <div id="lista"></div>
+      <aside class="caja resumen">
+        <h2>Resumen</h2>
+        <div class="fila"><span>Artículos</span><span id="n-art"></span></div>
+        <div class="fila"><span>Piezas</span><span id="n-pzas"></span></div>
+        <div class="fila" id="f-ahorro" hidden><span>Ahorras</span><span id="ahorro"></span></div>
+        <div class="fila total"><span>Total estimado</span><b id="total"></b></div>
+        <a class="btn" id="enviar" target="_blank" rel="noopener">Enviar cotización por WhatsApp</a>
+        <a class="btn sec" href="index.html">Seguir comprando</a>
+        <button class="btn sec" id="vaciar">Vaciar cotización</button>
+        <p class="nota">Precios y existencias sujetos a confirmación. Los descuentos por cantidad y las promociones se aplican automáticamente.</p>
+      </aside>
+    </div>
+  </div>
+</main>
+
+<script>
+  var boton = document.getElementById('abrir'), menu = document.getElementById('menu');
+  boton.addEventListener('click', function () {
+    var a = menu.classList.toggle('abierto');
+    boton.setAttribute('aria-expanded', a); boton.textContent = a ? 'Cerrar' : 'Menú';
+  });
+
+  var WA = 'https://wa.me/525521133250?text=';
+  var $ = function (id) { return document.getElementById(id); };
+  var esc = function (t) { return String(t == null ? '' : t).replace(/[&<>"']/g, function (c) { return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]; }); };
+  var money = function (n) { return '$' + n.toLocaleString('es-MX', { minimumFractionDigits: 2, maximumFractionDigits: 2 }); };
+  var conDesc = function (p, pct) { return Math.round(p * (100 - pct)) / 100; };
+  var redondea = function (n) { return Math.round(n * 100) / 100; };
+  var disp = function (p) { return p && (p.estado || 'disponible') === 'disponible'; };
+
+  function leer() { try { return JSON.parse(localStorage.getItem('oswoCarrito') || '{}'); } catch (e) { return {}; } }
+  function guardar(c) { try { localStorage.setItem('oswoCarrito', JSON.stringify(c)); } catch (e) {} badge(); }
+  function badge() { var n = Object.keys(leer()).length; $('badge').hidden = !n; $('badge').textContent = n; }
+
+  var datos = [], porCodigo = {};
+
+  function pctTier(p, q) { var m = 0; (p.descuentos || []).forEach(function (d) { if (q >= d.desde && d.porcentaje > m) m = d.porcentaje; }); return m; }
+
+  function calcular(c) {
+    var lineas = [], noDisp = [], promos = {};
+    Object.keys(c).forEach(function (k) {
+      var p = porCodigo[k], q = c[k];
+      if (!disp(p)) { noDisp.push(k); return; }
+      lineas.push({ p: p, q: q });
+      if (p.promocion) {
+        var n = p.promocion.articulo === p.codigo ? Math.floor(q / 2) : q;
+        if (n > 0) (promos[p.promocion.articulo] = promos[p.promocion.articulo] || []).push({ n: n, pct: p.promocion.porcentaje, de: p });
+      }
+    });
+    var total = 0, ahorro = 0, pzas = 0;
+    lineas.forEach(function (l) {
+      var p = l.p, tier = pctTier(p, l.q), ut = conDesc(p.precio, tier), resto = l.q, costo = 0;
+      l.tier = tier; l.ut = ut; l.promo = [];
+      (promos[p.codigo] || []).sort(function (a, b) { return b.pct - a.pct; }).forEach(function (x) {
+        var t = Math.min(resto, x.n); if (t <= 0) return;
+        var up = Math.min(conDesc(p.precio, x.pct), ut);
+        costo += t * up; resto -= t; l.promo.push({ n: t, u: up, de: x.de });
+      });
+      costo += resto * ut;
+      l.sub = redondea(costo); total += l.sub; ahorro += p.precio * l.q - l.sub; pzas += l.q;
+    });
+    var sug = [];
+    lineas.forEach(function (l) {
+      var pr = l.p.promocion;
+      if (pr && pr.articulo !== l.p.codigo && !c[pr.articulo] && disp(porCodigo[pr.articulo])) sug.push({ juego: l.p, t: porCodigo[pr.articulo], pct: pr.porcentaje });
+    });
+    return { lineas: lineas, noDisp: noDisp, total: redondea(total), ahorro: redondea(ahorro), pzas: pzas, sug: sug };
+  }
+
+  function pintar() {
+    var c = leer(), r = calcular(c), h = '';
+    if (!Object.keys(c).length) {
+      $('vista').hidden = true; $('estado').hidden = false;
+      $('estado').innerHTML = 'Tu cotización está vacía. Elige artículos desde <a href="cristaleria.html"><u>Cristalería</u></a> o <a href="cocina.html"><u>Cocina</u></a>.';
+      return;
+    }
+    $('estado').hidden = true; $('vista').hidden = false;
+    r.lineas.forEach(function (l) {
+      var p = l.p, nota = [];
+      if (l.tier) nota.push(l.tier + '% por cantidad');
+      l.promo.forEach(function (x) { nota.push(x.n + ' a ' + money(x.u) + ' por tu ' + esc(x.de.tipo)); });
+      h += '<div class="caja art"><div><h2><a href="articulo.html?codigo=' + p.codigo + '">' + esc(p.modelo) + '</a></h2>' +
+        '<div class="sub">' + esc(p.tipo) + ' · código ' + p.codigo + '</div>' +
+        '<div class="sub">' + money(l.ut) + ' c/u' + (nota.length ? ' · <b>' + nota.join(' · ') + '</b>' : '') + '</div></div>' +
+        '<div class="cant" data-c="' + p.codigo + '"><button data-a="menos" aria-label="Quitar una">&minus;</button><input type="number" min="1" value="' + l.q + '" aria-label="Cantidad"><button data-a="mas" aria-label="Agregar una">+</button></div>' +
+        '<div class="lin">' + money(l.sub) + '</div><button class="quitar" data-q="' + p.codigo + '">Quitar</button></div>';
+    });
+    r.noDisp.forEach(function (k) {
+      var p = porCodigo[k];
+      h += '<div class="caja art"><div><h2>' + esc(p ? p.modelo : 'Artículo ' + k) + '</h2><div class="sub">Ya no está disponible y no se suma al total.</div></div><button class="quitar" data-q="' + k + '">Quitar</button></div>';
+    });
+    r.sug.forEach(function (x) {
+      h += '<div class="sug"><span>Con tu juego ' + esc(x.juego.modelo) + ', ' + esc(x.t.tipo) + ' ' + esc(x.t.modelo) + ' a <b>' + money(conDesc(x.t.precio, x.pct)) + '</b></span><button class="btn chico" data-s="' + x.t.codigo + '">Agregar</button></div>';
+    });
+    $('lista').innerHTML = h;
+    $('n-art').textContent = r.lineas.length; $('n-pzas').textContent = r.pzas;
+    $('f-ahorro').hidden = r.ahorro <= 0; $('ahorro').textContent = money(r.ahorro);
+    $('total').textContent = money(r.total);
+    var t = 'Hola OSWO, quiero cotizar:\n' + r.lineas.map(function (l) {
+      return '• ' + l.q + ' x ' + l.p.modelo + ' (código ' + l.p.codigo + ') - ' + money(l.sub);
+    }).join('\n') + '\nTotal estimado: ' + money(r.total);
+    $('enviar').href = WA + encodeURIComponent(t);
+    $('enviar').style.display = r.lineas.length ? '' : 'none';
+  }
+
+  $('lista').addEventListener('click', function (e) {
+    var b = e.target.closest('button'); if (!b) return;
+    var c = leer(), k;
+    if (b.dataset.q) { delete c[b.dataset.q]; }
+    else if (b.dataset.s) { c[b.dataset.s] = 1; }
+    else if (b.dataset.a) { k = b.parentNode.dataset.c; c[k] = Math.max(1, (c[k] || 1) + (b.dataset.a === 'mas' ? 1 : -1)); }
+    else return;
+    guardar(c); pintar();
+  });
+  $('lista').addEventListener('change', function (e) {
+    var w = e.target.parentNode; if (!w.dataset || !w.dataset.c) return;
+    var c = leer(); c[w.dataset.c] = Math.max(1, parseInt(e.target.value, 10) || 1); guardar(c); pintar();
+  });
+  $('vaciar').addEventListener('click', function () {
+    if ($('vaciar').dataset.seguro) { guardar({}); delete $('vaciar').dataset.seguro; $('vaciar').textContent = 'Vaciar cotización'; pintar(); }
+    else { $('vaciar').dataset.seguro = 1; $('vaciar').textContent = 'Toca otra vez para confirmar'; setTimeout(function () { delete $('vaciar').dataset.seguro; $('vaciar').textContent = 'Vaciar cotización'; }, 3000); }
+  });
+
+  badge();
+  fetch('productos.json').then(function (r) { if (!r.ok) throw 0; return r.json(); }).then(function (d) {
+    datos = d; d.forEach(function (p) { porCodigo[p.codigo] = p; }); pintar();
+  }).catch(function () { $('estado').textContent = 'No se pudo cargar tu cotización. Intenta de nuevo en unos minutos.'; });
+</script>
+</body>
+</html>
