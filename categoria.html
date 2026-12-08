@@ -17,7 +17,7 @@
     --cristal: rgba(255, 255, 255, .14);
     --cristal-borde: rgba(255, 255, 255, .28);
     --fuente: 'Fredoka', system-ui, sans-serif;
-    --imagen-fondo: url("https://ik.imagekit.io/oswo/fondo1.webp?updatedAt=1796761527261");
+    --imagen-fondo: url("https://ik.imagekit.io/oswo/fordoMX.webp");
     --ancho-menu: 260px;
   }
   * { box-sizing: border-box; margin: 0; }
@@ -157,6 +157,7 @@
   });
 
   var WA = 'https://wa.me/525521133250?text=';
+  var IMAGENES = { base: 'https://ik.imagekit.io/oswo/', ext: '' };
   var CATS = {
     vasos: ['cristaleria', 'Vasos'], copas: ['cristaleria', 'Copas'], jarras: ['cristaleria', 'Jarras'],
     tarros: ['cristaleria', 'Tarros'], servicio: ['cristaleria', 'Servicio'], refractarios: ['cristaleria', 'Refractarios'],
@@ -177,11 +178,17 @@
     if (!src) return '';
     return src.indexOf('ik.imagekit.io') > -1 ? src + (src.indexOf('?') > -1 ? '&' : '?') + 'tr=w-' + w : src;
   }
+  function primera(p) {
+    if (p.imagen) return p.imagen;
+    if (p.imagenes && p.imagenes.length) return p.imagenes[0];
+    return p.carpeta ? IMAGENES.base + p.carpeta + '/' + p.carpeta + '-1' + ((p.ext || IMAGENES.ext) ? '.' + (p.ext || IMAGENES.ext) : '') : '';
+  }
   function estadoDe(p) { return p.estado || 'disponible'; }
 
   function tarjeta(p) {
     var est = estadoDe(p), h = '';
-    var foto = p.imagen ? '<img src="' + esc(img(p.imagen, 480)) + '" alt="' + esc(p.modelo) + '" loading="lazy">' : 'Sin foto';
+    var f1 = primera(p);
+    var foto = f1 ? '<img src="' + esc(img(f1, 480)) + '" alt="' + esc(p.modelo) + '" loading="lazy">' : 'Sin foto';
     var marca = est === 'agotado' ? 'Agotado' : est === 'por_llegar' ? 'Próximamente' : p.nuevo ? 'Nuevo' : '';
     h += '<article class="art' + (est !== 'disponible' ? ' apagado' : '') + '"><div class="foto">' + foto + (marca ? '<span class="marca">' + marca + '</span>' : '') + '</div><div class="cuerpo">';
     h += '<h2>' + esc(p.modelo) + '</h2><div class="tipo">' + esc(p.tipo) + (p.marca ? ' · ' + esc(p.marca) : '') + '</div>';
