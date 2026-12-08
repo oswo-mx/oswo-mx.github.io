@@ -39,6 +39,7 @@
   .menu nav a { padding: 10px 14px; border-left: 2px solid transparent; font-size: 1.1rem; opacity: .85; }
   .menu nav a:hover { opacity: 1; border-left-color: rgba(255,255,255,.6); }
   .menu nav a[aria-current="page"] { opacity: 1; font-weight: 500; border-left-color: #fff; }
+  .badge { display: inline-block; min-width: 22px; padding: 0 7px; margin-left: 6px; border-radius: 11px; background: var(--color-principal); color: #fff; font-size: .8rem; text-align: center; }
   .menu .pie { margin-top: auto; font-size: .85rem; opacity: .7; }
 
   .barra { display: none; }
@@ -93,6 +94,7 @@
     <a href="index.html">Inicio</a>
     <a href="cristaleria.html" aria-current="page">Cristalería</a>
     <a href="cocina.html">Cocina</a>
+    <a href="carrito.html">Carrito <span id="badge" class="badge" hidden></span></a>
     <a href="https://wa.me/525521133250?text=Hola%20OSWO">Contacto</a>
   </nav>
   <p class="pie">Cocina, mesa y cristalería</p>
@@ -122,6 +124,7 @@
     boton.setAttribute('aria-expanded', abierto);
     boton.textContent = abierto ? 'Cerrar' : 'Menú';
   });
+  (function () { try { var n = Object.keys(JSON.parse(localStorage.getItem('oswoCarrito') || '{}')).length, b = document.getElementById('badge'); if (n && b) { b.hidden = false; b.textContent = n; } } catch (e) {} })();
 </script>
 </body>
 </html>
