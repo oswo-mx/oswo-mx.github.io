@@ -181,7 +181,8 @@
   function primera(p) {
     if (p.imagen) return p.imagen;
     if (p.imagenes && p.imagenes.length) return p.imagenes[0];
-    return p.carpeta ? IMAGENES.base + p.carpeta + '/' + p.carpeta + '-1' + ((p.ext || IMAGENES.ext) ? '.' + (p.ext || IMAGENES.ext) : '') : '';
+    var car = p.carpeta || (p.fotos ? p.codigo : '');
+    return car ? IMAGENES.base + car + '/' + car + '-1' + ((p.ext || IMAGENES.ext) ? '.' + (p.ext || IMAGENES.ext) : '') : '';
   }
   function estadoDe(p) { return p.estado || 'disponible'; }
 
