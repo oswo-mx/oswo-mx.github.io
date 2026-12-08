@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Convertidor de productos | OSWO</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root { --color-principal: #0071c4; --fondo: #f7fafc; --texto: #1f2a33; --gris: #666666; --borde: #d9e6f1; --fuente: 'Fredoka', system-ui, sans-serif; }
+  * { box-sizing: border-box; margin: 0; }
+  body { font-family: var(--fuente); background: var(--fondo); color: var(--texto); line-height: 1.5; padding: 32px 20px; }
+  main { max-width: 760px; margin: 0 auto; }
+  h1 { font-size: 2rem; font-weight: 500; color: var(--color-principal); }
+  .pasos { margin: 14px 0 24px; padding-left: 20px; color: var(--gris); }
+  .caja { background: #fff; border: 1px solid var(--borde); border-radius: 6px; padding: 20px; margin-top: 16px; }
+  input[type=file] { font: inherit; }
+  .btn { display: inline-block; margin-top: 14px; padding: 12px 26px; border: 0; border-radius: 6px; background: var(--color-principal); color: #fff; font: inherit; font-weight: 500; cursor: pointer; }
+  .btn:disabled { background: #b6c8d8; cursor: not-allowed; }
+  h2 { font-size: 1.1rem; font-weight: 500; margin-bottom: 8px; }
+  ul { padding-left: 20px; } li { margin-top: 4px; }
+  .err li { color: #9c0006; } .av li { color: #8a5a00; }
+  table { border-collapse: collapse; width: 100%; margin-top: 6px; }
+  td, th { text-align: left; padding: 6px 10px; border-bottom: 1px solid var(--borde); }
+</style>
+</head>
+<body>
+<main>
+  <h1>Convertidor de productos</h1>
+  <ol class="pasos">
+    <li>En Excel, guarda la hoja <b>Artículos</b> como <b>CSV UTF-8 (delimitado por comas)</b>.</li>
+    <li>Selecciona ese archivo aquí.</li>
+    <li>Revisa el reporte y descarga <b>productos.json</b>. Súbelo a tu repositorio reemplazando el anterior.</li>
+  </ol>
+  <div class="caja"><input type="file" id="archivo" accept=".csv,text/csv" aria-label="Archivo CSV"></div>
+  <div id="salida" hidden>
+    <div class="caja" id="resumen"></div>
+    <div class="caja err" id="errores" hidden><h2>Corrige esto antes de descargar</h2><ul></ul></div>
+    <div class="caja av" id="avisos" hidden><h2>Avisos (no impiden descargar)</h2><ul></ul></div>
+    <button class="btn" id="descargar" disabled>Descargar productos.json</button>
+  </div>
+</main>
+<script>
+  var CATS = ['vasos','copas','jarras','tarros','servicio','refractarios','vajillas','baterias','sartenes','cacerolas','cubiertos','accesorios'];
+  var ESTADOS = ['disponible','agotado','por_llegar','descontinuado'];
+  var REQ = ['codigo','categoria','tipo','modelo','descripcion','venta','unidad','precio'];
+  var CONOCIDOS = ['codigo','categoria','tipo','modelo','marca','descripcion','venta','unidad','precio','estado','llegada','desde_1','desc_1','desde_2','desc_2','desde_3','desc_3','promo_articulo','promo_pct','capacidad_ml','material','contenido','fotos','ext','destacado','nuevo','etiquetas','orden'];
+  var $ = function (id) { return document.getElementById(id); };
+  var resultado = [];
+
+  function parseCSV(t) {
+    t = t.replace(/^\uFEFF/, '');
+    var primera = t.split(/\r?\n/)[0], d = ',';
+    [';', '\t'].forEach(function (x) { if (primera.split(x).length > primera.split(d).length) d = x; });
+    var filas = [], fila = [], campo = '', q = false;
+    for (var i = 0; i < t.length; i++) {
+      var c = t[i];
+      if (q) { if (c === '"') { if (t[i + 1] === '"') { campo += '"'; i++; } else q = false; } else campo += c; }
+      else if (c === '"') q = true;
+      else if (c === d) { fila.push(campo); campo = ''; }
+      else if (c === '\n' || c === '\r') { if (c === '\r' && t[i + 1] === '\n') i++; fila.push(campo); filas.push(fila); fila = []; campo = ''; }
+      else campo += c;
+    }
+    if (campo !== '' || fila.length) { fila.push(campo); filas.push(fila); }
+    return filas;
+  }
+
+  function num(v) { if (v == null || String(v).trim() === '') return null; var n = parseFloat(String(v).replace(/[$,%\s]/g, '')); return isNaN(n) ? NaN : n; }
+  function pct(v) { var n = num(v); return (n !== null && n > 0 && n < 1) ? Math.round(n * 100) : n; }
+  function si(v) { return /^(s[ií]|x|1|true|verdadero)$/i.test(String(v || '').trim()); }
+  function fecha(v) {
+    v = String(v || '').trim(); var m = v.match(/^(\d{1,2})\/(\d{1,2})\/(\d{4})$/);
+    return m ? m[3] + '-' + ('0' + m[2]).slice(-2) + '-' + ('0' + m[1]).slice(-2) : v;
+  }
+
+  function convertir(texto) {
+    var errores = [], avisos = [], filas = parseCSV(texto).filter(function (f) { return f.some(function (x) { return String(x).trim() !== ''; }); });
+    if (texto.indexOf('\uFFFD') > -1) avisos.push('Hay caracteres dañados (acentos). Guarda el archivo como "CSV UTF-8".');
+    if (filas.length < 2) { errores.push('El archivo no tiene artículos.'); return { items: [], errores: errores, avisos: avisos }; }
+    var enc = filas[0].map(function (h) { return h.trim().toLowerCase(); });
+    enc.forEach(function (h) { if (h && CONOCIDOS.indexOf(h) < 0) avisos.push('Columna desconocida, se ignora: ' + h); });
+    REQ.forEach(function (h) { if (enc.indexOf(h) < 0) errores.push('Falta la columna obligatoria: ' + h); });
+    if (errores.length) return { items: [], errores: errores, avisos: avisos };
+    var items = [], vistos = {};
+    filas.slice(1).forEach(function (f, i) {
+      var r = {}, fila = i + 2, ref = 'Fila ' + fila + ': ';
+      enc.forEach(function (h, k) { r[h] = (f[k] || '').trim(); });
+      if (!r.codigo) return;
+      var cod = num(r.codigo);
+      if (cod === null || isNaN(cod) || cod % 1) { errores.push(ref + 'código no válido (' + r.codigo + ').'); return; }
+      if (vistos[cod]) errores.push(ref + 'el código ' + cod + ' está repetido (también en la fila ' + vistos[cod] + ').');
+      vistos[cod] = fila;
+      REQ.forEach(function (h) { if (!r[h]) errores.push(ref + 'falta ' + h + ' (código ' + cod + ').'); });
+      var p = { codigo: cod }, cat = r.categoria.toLowerCase(), venta = r.venta.toLowerCase(), est = r.estado.toLowerCase();
+      if (cat && CATS.indexOf(cat) < 0) errores.push(ref + 'categoría no válida: ' + r.categoria + '.');
+      if (venta && venta !== 'pieza' && venta !== 'juego') errores.push(ref + 'venta debe ser pieza o juego.');
+      if (est && ESTADOS.indexOf(est) < 0) errores.push(ref + 'estado no válido: ' + r.estado + '.');
+      var precio = num(r.precio);
+      if (r.precio && (isNaN(precio) || precio < 0)) errores.push(ref + 'precio no válido: ' + r.precio + '.');
+      p.categoria = cat; p.tipo = r.tipo; p.modelo = r.modelo;
+      if (r.marca) p.marca = r.marca;
+      p.descripcion = r.descripcion; p.precio = precio; p.unidad = r.unidad; p.venta = venta;
+      var desc = [];
+      [1, 2, 3].forEach(function (n) {
+        var d = num(r['desde_' + n]), x = pct(r['desc_' + n]);
+        if (d === null && x === null) return;
+        if (d === null || x === null || isNaN(d) || isNaN(x)) errores.push(ref + 'el escalón ' + n + ' está incompleto o no es número.');
+        else desc.push({ desde: d, porcentaje: x });
+      });
+      if (desc.length) { desc.sort(function (a, b) { return a.desde - b.desde; }); p.descuentos = desc; }
+      var pa = num(r.promo_articulo), pp = pct(r.promo_pct);
+      if (pa !== null || pp !== null) {
+        if (pa === null || pp === null || isNaN(pa) || isNaN(pp)) errores.push(ref + 'la promoción necesita promo_articulo y promo_pct.');
+        else p.promocion = { articulo: pa, porcentaje: pp };
+      }
+      if (venta === 'juego' && desc.length) avisos.push(ref + 'es un juego con descuentos por cantidad.');
+      if (venta === 'pieza' && p.promocion) avisos.push(ref + 'es una pieza con promoción de juego.');
+      if (est) p.estado = est;
+      if (r.llegada) p.llegada = fecha(r.llegada);
+      if (est === 'por_llegar' && !r.llegada) avisos.push(ref + 'por_llegar sin fecha de llegada.');
+      ['capacidad_ml', 'orden'].forEach(function (c) { var v = num(r[c]); if (v !== null) { if (isNaN(v)) errores.push(ref + c + ' no es número.'); else p[c] = v; } });
+      if (r.material) p.material = r.material;
+      if (r.contenido) p.contenido = r.contenido;
+      var fo = num(r.fotos);
+      if (fo === null) avisos.push(ref + 'código ' + cod + ' sin fotos (se mostrará "Sin foto").');
+      else if (isNaN(fo) || fo < 1 || fo > 6 || fo % 1) errores.push(ref + 'fotos debe ser un número de 1 a 6.');
+      else p.fotos = fo;
+      if (r.ext) p.ext = r.ext.replace(/^\./, '');
+      if (si(r.destacado)) p.destacado = true;
+      if (si(r.nuevo)) p.nuevo = true;
+      if (r.etiquetas) p.etiquetas = r.etiquetas.split(',').map(function (x) { return x.trim(); }).filter(Boolean);
+      items.push(p);
+    });
+    items.forEach(function (p) {
+      if (p.promocion && !vistos[p.promocion.articulo]) avisos.push('El código ' + p.codigo + ' apunta a una promoción con el artículo ' + p.promocion.articulo + ', que no está en la tabla.');
+    });
+    if (!items.length && !errores.length) errores.push('No se encontró ningún artículo con código.');
+    return { items: items, errores: errores, avisos: avisos };
+  }
+
+  function lista(id, arr) { var c = $(id); c.hidden = !arr.length; c.querySelector('ul').innerHTML = arr.map(function (t) { return '<li>' + t.replace(/&/g, '&amp;').replace(/</g, '&lt;') + '</li>'; }).join(''); }
+
+  $('archivo').addEventListener('change', function (e) {
+    var f = e.target.files[0]; if (!f) return;
+    var lector = new FileReader();
+    lector.onload = function () {
+      var r = convertir(lector.result);
+      resultado = r.items; $('salida').hidden = false;
+      var piezas = r.items.filter(function (p) { return p.venta === 'pieza'; }).length, por = {};
+      r.items.forEach(function (p) { por[p.categoria] = (por[p.categoria] || 0) + 1; });
+      $('resumen').innerHTML = '<h2>' + r.items.length + ' artículos (' + piezas + ' piezas, ' + (r.items.length - piezas) + ' juegos)</h2>' +
+        (r.items.length ? '<table>' + Object.keys(por).sort().map(function (k) { return '<tr><td>' + k + '</td><td>' + por[k] + '</td></tr>'; }).join('') + '</table>' : '');
+      lista('errores', r.errores); lista('avisos', r.avisos);
+      $('descargar').disabled = !!r.errores.length || !r.items.length;
+    };
+    lector.readAsText(f, 'utf-8');
+  });
+
+  $('descargar').addEventListener('click', function () {
+    var blob = new Blob([JSON.stringify(resultado, null, 1)], { type: 'application/json' });
+    var a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = 'productos.json';
+    document.body.appendChild(a); a.click(); a.remove();
+  });
+</script>
+</body>
+</html>
