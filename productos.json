@@ -1,7 +1,6 @@
 [
  {
   "codigo": 7,
-  "seccion": "cristaleria",
   "categoria": "vasos",
   "tipo": "VASO CUBERO",
   "modelo": "9660 293ML",
@@ -14,227 +13,236 @@
    {
     "desde": 24,
     "porcentaje": 15
-   },
-   {
-    "desde": 48,
-    "porcentaje": 18
    }
   ],
   "estado": "disponible",
   "capacidad_ml": 293,
-  "material": "vidrio",
-  "destacado": true,
-  "etiquetas": [
-   "bebidas"
-  ],
-  "orden": 1,
-  "url": "https://sites.google.com/view/oswocatlogo/7",
+  "material": "VIDRIO",
   "fotos": 4
  },
  {
-  "codigo": 8,
-  "seccion": "cristaleria",
-  "categoria": "vasos",
-  "tipo": "VASO ALTO",
-  "modelo": "9661 355ML",
-  "marca": "LUNITA",
-  "descripcion": "VASO ALTO DE VIDRIO, 355 ML 12 OZ",
-  "precio": 13.4,
+  "codigo": 65,
+  "categoria": "servicio",
+  "tipo": "BOTELLA",
+  "modelo": "ESPIRAL EJECUTIVA 1.1L",
+  "marca": "TOP CHOICE",
+  "descripcion": "BOTELLA DE VIDRIO PARED MEDIA TEXTURA EN RELIEVE ESPIRAL APTA PARA REFRIGERADOR 1.1 L 37 OZ 8 CM ANCHO 22 CM ALTO TAPA METÁLICA DE ROSCA ANTI DERRAMES VASO 250 ML",
+  "precio": 196.08,
   "unidad": "piezas",
   "venta": "pieza",
   "descuentos": [
    {
-    "desde": 24,
+    "desde": 4,
+    "porcentaje": 10
+   }
+  ],
+  "estado": "disponible",
+  "capacidad_ml": 1100,
+  "material": "VIDRIO",
+  "fotos": 5,
+  "nuevo": true,
+  "etiquetas": [
+   "SALUD"
+  ]
+ },
+ {
+  "codigo": 199,
+  "categoria": "copas",
+  "tipo": "COPA AGUA",
+  "modelo": "LEXINGTON 355ML",
+  "marca": "CRISTAR",
+  "descripcion": "COPA DE VIDRIO PARED MEDIA LISA 355 ML 12 OZ 13.4 CM ALTO 7.5 CM BOCA",
+  "precio": 19.23,
+  "unidad": "piezas",
+  "venta": "pieza",
+  "descuentos": [
+   {
+    "desde": 48,
     "porcentaje": 15
    }
   ],
   "estado": "disponible",
   "capacidad_ml": 355,
-  "material": "vidrio",
-  "imagen": "",
-  "nuevo": true,
-  "orden": 2,
-  "url": "https://sites.google.com/view/oswocatlogo/8"
+  "material": "VIDRIO",
+  "fotos": 6
  },
  {
-  "codigo": 9,
-  "seccion": "cristaleria",
-  "categoria": "vasos",
-  "tipo": "VASO BAJO",
-  "modelo": "9650 240ML",
-  "marca": "LUNITA",
-  "descripcion": "VASO BAJO DE VIDRIO, 240 ML",
-  "precio": 9.9,
-  "unidad": "piezas",
-  "venta": "pieza",
-  "estado": "descontinuado",
-  "capacidad_ml": 240,
-  "material": "vidrio",
-  "imagen": "",
-  "url": "https://sites.google.com/view/oswocatlogo/9"
- },
- {
-  "codigo": 15,
-  "seccion": "cristaleria",
-  "categoria": "copas",
-  "tipo": "COPA VINO",
-  "modelo": "4410 410ML",
-  "marca": "LUNITA",
-  "descripcion": "COPA PARA VINO TINTO, 410 ML",
-  "precio": 24.9,
+  "codigo": 304,
+  "categoria": "servicio",
+  "tipo": "FRASCO",
+  "modelo": "TAPA CLIP 1L",
+  "marca": "PREMIUM",
+  "descripcion": "FRASCO DE VIDRIO HERMÉTICO SEMICUADRADO TAPA CON SEGURO METÁLICO SELLO DE SILICON 1 L CAPACIDAD 15 CM ALTO 11 CM ANCHO",
+  "precio": 98.21,
   "unidad": "piezas",
   "venta": "pieza",
   "descuentos": [
    {
     "desde": 12,
-    "porcentaje": 10
+    "porcentaje": 15
    }
   ],
   "estado": "disponible",
-  "capacidad_ml": 410,
-  "material": "vidrio",
-  "imagen": "",
-  "etiquetas": [
-   "vino",
-   "regalo"
-  ],
-  "url": "https://sites.google.com/view/oswocatlogo/15"
+  "capacidad_ml": 1000,
+  "material": "VIDRIO",
+  "fotos": 6
  },
  {
-  "codigo": 20,
-  "seccion": "cristaleria",
-  "categoria": "jarras",
-  "tipo": "JARRA",
-  "modelo": "JR150 1.5L",
-  "marca": "LUNITA",
-  "descripcion": "JARRA DE VIDRIO CON ASA, 1.5 LITROS",
-  "precio": 85,
+  "codigo": 444,
+  "categoria": "servicio",
+  "tipo": "ACEITERA",
+  "modelo": "CUADRADA 500ML",
+  "marca": "VITTORI",
+  "descripcion": "VINAGERA DE VIDRIO PARED MEDIA BOTELLA CUADRADA LADO 6CM 29CM ALTO PUNTA DOSIFICADORA CON TAPA",
+  "precio": 83.64,
   "unidad": "piezas",
   "venta": "pieza",
   "descuentos": [
    {
     "desde": 12,
-    "porcentaje": 10
+    "porcentaje": 15
    }
   ],
-  "estado": "agotado",
-  "capacidad_ml": 1500,
-  "material": "vidrio",
-  "imagen": "",
-  "url": "https://sites.google.com/view/oswocatlogo/20"
- },
- {
-  "codigo": 25,
-  "seccion": "cristaleria",
-  "categoria": "tarros",
-  "tipo": "TARRO",
-  "modelo": "TR500 500ML",
-  "marca": "LUNITA",
-  "descripcion": "TARRO DE VIDRIO CON ASA, 500 ML",
-  "precio": 32,
-  "unidad": "piezas",
-  "venta": "pieza",
-  "descuentos": [
-   {
-    "desde": 24,
-    "porcentaje": 12
-   }
-  ],
-  "estado": "por_llegar",
-  "llegada": "2027-01-15",
+  "estado": "disponible",
   "capacidad_ml": 500,
-  "material": "vidrio",
-  "imagen": "",
-  "nuevo": true,
-  "url": "https://sites.google.com/view/oswocatlogo/25"
+  "material": "VIDRIO",
+  "fotos": 5
  },
  {
-  "codigo": 45,
-  "seccion": "cocina",
-  "categoria": "sartenes",
-  "tipo": "SARTEN",
-  "modelo": "SA24 24CM",
-  "marca": "OSWO",
-  "descripcion": "SARTEN ANTIADHERENTE, 24 CM",
-  "precio": 250,
-  "unidad": "piezas",
-  "venta": "pieza",
+  "codigo": 562,
+  "categoria": "servicio",
+  "tipo": "JUEGO GUARDAR",
+  "modelo": "APILABLES CON TAPA 12PZ",
+  "marca": "LIBBEY",
+  "descripcion": "RECIPIENTES DE VIDRIO SEMICUADRADO APILABLES Y ANIDABLES PARED MEDIA TAPA PLASTICA 1 TAZÓN 1.5L 52.2 OZ 1 TAZÓN 735 ML 2 TAZONES 400ML 13.3OZ 2 TAZONES 160ML 5.6OZ",
+  "precio": 321.67,
+  "unidad": "juegos",
+  "venta": "juego",
   "descuentos": [
    {
-    "desde": 6,
-    "porcentaje": 10
+    "desde": 8,
+    "porcentaje": 20
    }
   ],
   "estado": "disponible",
-  "material": "aluminio",
-  "imagen": "",
-  "destacado": true,
-  "url": "https://sites.google.com/view/oswocatlogo/45"
+  "material": "VIDRIO",
+  "contenido": "12 PIEZAS",
+  "fotos": 6
  },
  {
-  "codigo": 120,
-  "seccion": "cocina",
-  "categoria": "vajillas",
-  "tipo": "VAJILLA",
-  "modelo": "VJ16 16 PZAS",
-  "marca": "OSWO",
-  "descripcion": "VAJILLA DE PORCELANA PARA 4 PERSONAS",
-  "precio": 1850,
-  "unidad": "juego",
-  "venta": "juego",
-  "contenido": "16 piezas",
-  "promocion": {
-   "articulo": 45,
-   "porcentaje": 20
-  },
+  "codigo": 637,
+  "categoria": "accesorios",
+  "tipo": "TETERA CAFETERA",
+  "modelo": "ZAFIRO 2.2L",
+  "marca": "MAGEFESA",
+  "descripcion": "TETERA DE ACERO VITRIFICADO ESPESOR .8MM 2.2L 74.4OZ COLOR BARRO SILBATO METÁLICO INTEGRADO MANGO ERGONÓMICO BAQUELITA CON AISLANTE TÉRMICO TAPA DESMONTABLE DE ACERO APTA PARA GAS ELÉCTRICA, VITROCERÁMICA E INDUCCIÓN",
+  "precio": 743.02,
+  "unidad": "piezas",
+  "venta": "pieza",
   "estado": "disponible",
-  "material": "porcelana",
-  "imagen": "",
-  "etiquetas": [
-   "regalo"
-  ],
-  "url": "https://sites.google.com/view/oswocatlogo/120"
+  "capacidad_ml": 2200,
+  "material": "ACERO VITRIFICADO",
+  "fotos": 4,
+  "nuevo": true
  },
  {
-  "codigo": 130,
-  "seccion": "cocina",
-  "categoria": "baterias",
-  "tipo": "BATERIA",
-  "modelo": "BT7 7 PZAS",
-  "marca": "OSWO",
-  "descripcion": "BATERIA DE COCINA ACERO INOXIDABLE",
-  "precio": 1450,
-  "unidad": "juego",
-  "venta": "juego",
-  "contenido": "7 piezas",
-  "promocion": {
-   "articulo": 130,
-   "porcentaje": 30
-  },
+  "codigo": 694,
+  "categoria": "accesorios",
+  "tipo": "LICUADORA",
+  "modelo": "XTREME MIX",
+  "marca": "OSTER",
+  "descripcion": "MOTOR POTENTE 1500 W DE POTENCIA 10 VECES MÁS DURADERO CUCHILLA DE 10 ASPAS TECNOLOGÍA DE TITANIO 4 NIVELES PARA TRITURAR Y PULVERIZAR GIRO REVERSIBLE LAS CUCHILLAS BIDIRECCIONAL PARA UN MEZCLADO COMPLETO VASO DE VIDRIO BOROCLASS 2 L Y RESISTENTE A CHOQUES TÉRMICOS DE HASTA 90 °C ACOPLE METÁLICO FUERTE PARA MAYOR DURABILIDAD PROGRAMAS IBLEND 3 FUNCIONES AUTOMÁTICAS PARA SMOOTHIES, PROCESAR Y TRITURAR MODO MAX CRUSH  PARA PULVERIZAR INGREDIENTES DUROS EN SEGUNDOS FUNCIONES DE PULSO ESTÁNDAR Y PULSO REVERSIBLE PARA CONTROL TOTAL FÁCIL LIMPIEZA: PIEZAS DESMONTABLES APTAS PARA LAVAVAJILLAS",
+  "precio": 2206.82,
+  "unidad": "piezas",
+  "venta": "pieza",
   "estado": "disponible",
-  "material": "acero inoxidable",
-  "imagen": "",
-  "url": "https://sites.google.com/view/oswocatlogo/130"
+  "fotos": 4
  },
  {
-  "codigo": 150,
-  "seccion": "cocina",
+  "codigo": 804,
   "categoria": "cubiertos",
-  "tipo": "CUBIERTOS",
-  "modelo": "CB24 24 PZAS",
-  "marca": "OSWO",
-  "descripcion": "JUEGO DE CUBIERTOS ACERO INOXIDABLE",
-  "precio": 420,
-  "unidad": "juego",
+  "tipo": "JUEGO DE CUBIERTOS",
+  "modelo": "SEVILLA 24PZ",
+  "marca": "MAGEFESA",
+  "descripcion": "Acero inoxidable, con alta resistencia a oxidación y manchas Acabado espejo 24 piezas  para 6 personas 6 cucharas soperas 6 tenedores 6 cuchillos 6 cucharas cafeteras Fácil de limpiar y mantener  Apto para toda ocasión",
+  "precio": 580.49,
+  "unidad": "juegos",
   "venta": "juego",
-  "contenido": "24 piezas",
+  "estado": "disponible",
+  "contenido": "24 PIEZAS",
+  "fotos": 4
+ },
+ {
+  "codigo": 949,
+  "categoria": "baterias",
+  "tipo": "BATERIA DE COCINA",
+  "modelo": "TERRANOVA TURQUESA 9PZ",
+  "marca": "CINSA",
+  "descripcion": "ACERO VITRIFICADO  IDEAL PARA GAS, ELECTRICA E INDUCCIÓN,  SARTEN CON ANTIADHERENTE",
+  "precio": 1306.73,
+  "unidad": "juegos",
+  "venta": "juego",
   "promocion": {
-   "articulo": 45,
+   "articulo": 949,
+   "porcentaje": 5
+  },
+  "estado": "disponible",
+  "material": "ACERO VITRIFICADO",
+  "contenido": "9 PIEZAS",
+  "fotos": 6
+ },
+ {
+  "codigo": 1086,
+  "categoria": "baterias",
+  "tipo": "BATERIA DE COCINA",
+  "modelo": "PRIMAWARE 18PZ ROJA",
+  "marca": "TRAMONTINA",
+  "descripcion": "BATERÍA DE COCINA\r\n18 PIEZAS\r\nCUERPO DE ALUMINIO\r\nANTIADHERENTE STARFLON MAX\r\nAPTA PARA QUEMADORES DE GAS, ELÉCTRICA, INDUCCIÓN, VITROCERÁMICA\r\nMANGOS REMACHADOS Y CON BAQUELITA\r\n1 CAZO 900 ML CON TAPA\r\n1 CAZO 1.9 L CON TAPA\r\n1 CAZO 2.8 L CON TAPA\r\n1 OLLA 3.8 L CON TAPA\r\n1 PLANCHA 28 CM\r\n1 SARTÉN PROFUNDO 22 CM 1.89 L\r\n1 SARTÉN 20 CM 950 ML\r\n1 VAPORERA PLEGABLE DE ACERO\r\n6 UTENSILIOS",
+  "precio": 2641.25,
+  "unidad": "juegos",
+  "venta": "juego",
+  "promocion": {
+   "articulo": 1086,
    "porcentaje": 10
   },
   "estado": "disponible",
-  "material": "acero inoxidable",
-  "imagen": "",
-  "url": "https://sites.google.com/view/oswocatlogo/150"
+  "material": "CUERPO DE ALUMINIO",
+  "contenido": "18 PIEZAS",
+  "fotos": 6
+ },
+ {
+  "codigo": 1125,
+  "categoria": "baterias",
+  "tipo": "JUEGO DE SARTENES",
+  "modelo": "TOLEDO 3PZ",
+  "marca": "CINSA",
+  "descripcion": "JUEGO DE SARTENES CUERPO DE ACERO VITRIFICADO 3 PIEZAS 22 CM 24 CM 28 CM MANGO DE BAQUELITA BORDE METÁLICO ANTIADHERENTE 4X",
+  "precio": 579.14,
+  "unidad": "juegos",
+  "venta": "juego",
+  "estado": "disponible",
+  "material": "ACERO VITRIFICADO",
+  "contenido": "3 PIEZAS",
+  "fotos": 4
+ },
+ {
+  "codigo": 1165,
+  "categoria": "vajillas",
+  "tipo": "VAJILLA",
+  "modelo": "ATENAS AZUL 16PZ",
+  "marca": "CHEFMAKER",
+  "descripcion": "VAJILLA DE CERÁMICA 16 PIEZAS BICOLOR AZUL MARINO BLANCO ESMALTE FUERTE Y DURADERO APTA PARA HORNO DE MICROONDAS Y LAVAVAJILLAS 4 PLATOS EXTENDIDOS 26.5 CM 4 PLATOS EXTENDIDOS 19 CM 4 BOWLS 550 ML  4 TAZAS 350 ML",
+  "precio": 1247.69,
+  "unidad": "juegos",
+  "venta": "juego",
+  "promocion": {
+   "articulo": 1165,
+   "porcentaje": 15
+  },
+  "estado": "disponible",
+  "material": "CERÁMICA",
+  "contenido": "16 PIEZAS",
+  "fotos": 6,
+  "nuevo": true
  }
 ]
