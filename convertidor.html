@@ -87,13 +87,15 @@
     filas.slice(1).forEach(function (f, i) {
       var r = {}, fila = i + 2, ref = 'Fila ' + fila + ': ';
       enc.forEach(function (h, k) { r[h] = (f[k] || '').trim(); });
+      ['marca', 'estado', 'llegada', 'material', 'contenido', 'ext', 'etiquetas', 'destacado', 'nuevo'].forEach(function (h) { if (r[h] === '0') r[h] = ''; });
+      ['desde_1', 'desc_1', 'desde_2', 'desc_2', 'desde_3', 'desc_3', 'promo_articulo', 'promo_pct', 'capacidad_ml', 'fotos'].forEach(function (h) { if (num(r[h]) === 0) r[h] = ''; });
       if (!r.codigo) return;
       var cod = num(r.codigo);
       if (cod === null || isNaN(cod) || cod % 1) { errores.push(ref + 'código no válido (' + r.codigo + ').'); return; }
       if (vistos[cod]) errores.push(ref + 'el código ' + cod + ' está repetido (también en la fila ' + vistos[cod] + ').');
       vistos[cod] = fila;
       REQ.forEach(function (h) { if (!r[h]) errores.push(ref + 'falta ' + h + ' (código ' + cod + ').'); });
-      var p = { codigo: cod }, cat = r.categoria.toLowerCase(), venta = r.venta.toLowerCase(), est = r.estado.toLowerCase();
+      var p = { codigo: cod }, cat = r.categoria.toLowerCase(), venta = r.venta.toLowerCase().replace(/^piezas?$/, 'pieza').replace(/^juegos?$/, 'juego'), est = r.estado.toLowerCase();
       if (cat && CATS.indexOf(cat) < 0) errores.push(ref + 'categoría no válida: ' + r.categoria + '.');
       if (venta && venta !== 'pieza' && venta !== 'juego') errores.push(ref + 'venta debe ser pieza o juego.');
       if (est && ESTADOS.indexOf(est) < 0) errores.push(ref + 'estado no válido: ' + r.estado + '.');
