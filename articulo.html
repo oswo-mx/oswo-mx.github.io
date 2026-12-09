@@ -173,7 +173,7 @@
 
   var WA = 'https://wa.me/525521133250?text=';
   /* Fotos: cambia aquí la base y la extensión para todo el catálogo */
-  var IMAGENES = { base: 'https://ik.imagekit.io/oswo/', ext: '' };
+  var IMAGENES = { base: 'https://ik.imagekit.io/oswo/', ext: 'jpg' };
   var CATS = { vasos:['cristaleria','Vasos'], copas:['cristaleria','Copas'], jarras:['cristaleria','Jarras'], tarros:['cristaleria','Tarros'], servicio:['cristaleria','Servicio'], refractarios:['cristaleria','Refractarios'], vajillas:['cocina','Vajillas'], baterias:['cocina','Baterías'], sartenes:['cocina','Sartenes'], cacerolas:['cocina','Cacerolas'], cubiertos:['cocina','Cubiertos'], accesorios:['cocina','Accesorios'] };
   var $ = function (id) { return document.getElementById(id); };
   var esc = function (t) { return String(t == null ? '' : t).replace(/[&<>"']/g, function (c) { return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]; }); };
