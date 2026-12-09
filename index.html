@@ -8,115 +8,190 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="estilo.css">
 <style>
-  /* Cambia colores, fuente e imágenes solo aquí */
-  :root {
-    --color-principal: #0071c4;
-    --color-texto: #ffffff;
-    --velo: rgba(10, 20, 30, .45);
-    --cristal: rgba(255, 255, 255, .14);
-    --cristal-borde: rgba(255, 255, 255, .28);
-    --fuente: 'Fredoka', system-ui, sans-serif;
-    --imagen-fondo: url("https://ik.imagekit.io/oswo/fondo1.webp?updatedAt=1796761527261");
-    --ancho-menu: 260px;
-  }
+  :root { --fondo: #ffffff; }
   * { box-sizing: border-box; margin: 0; }
-  body { font-family: var(--fuente); color: var(--color-texto); background: #1b2630; line-height: 1.5; }
-  a { color: inherit; text-decoration: none; }
-  :focus-visible { outline: 3px solid #fff; outline-offset: 3px; }
-
-  .fondo { position: fixed; inset: 0; z-index: -1; background: var(--imagen-fondo) center / cover no-repeat; }
-  .fondo::after { content: ""; position: absolute; inset: 0; background: var(--velo); }
-
-  /* Menú lateral */
-  .menu {
-    position: fixed; top: 0; left: 0; bottom: 0; width: var(--ancho-menu); z-index: 20;
-    display: flex; flex-direction: column; padding: 36px 28px;
-    background: var(--cristal); border-right: 1px solid var(--cristal-borde);
-    -webkit-backdrop-filter: blur(14px); backdrop-filter: blur(14px);
+  body {
+    min-height: 100vh; min-height: 100svh;
+    display: flex; align-items: center; justify-content: center;
+    padding: 40px 20px; background: var(--fondo); color: var(--gris);
+    font-family: var(--fuente); line-height: 1.4; text-align: center;
   }
-  .menu .logo img { display: block; width: 140px; height: auto; }
-  .menu nav { margin-top: 56px; display: flex; flex-direction: column; gap: 6px; }
-  .menu nav a { padding: 10px 14px; border-left: 2px solid transparent; font-size: 1.1rem; opacity: .85; }
-  .menu nav a:hover { opacity: 1; border-left-color: rgba(255,255,255,.6); }
-  .menu nav a[aria-current="page"] { opacity: 1; font-weight: 500; border-left-color: #fff; }
-  .badge { display: inline-block; min-width: 22px; padding: 0 7px; margin-left: 6px; border-radius: 11px; background: var(--color-principal); color: #fff; font-size: .8rem; text-align: center; }
-  .menu .pie { margin-top: auto; font-size: .85rem; opacity: .7; }
+  :focus-visible { outline: 3px solid var(--azul); outline-offset: 3px; }
+  .home { width: 100%; max-width: 600px; display: flex; flex-direction: column; align-items: center; }
 
-  /* Barra superior móvil */
-  .barra { display: none; }
+  .logo { display: block; width: min(280px, 70%); height: auto; }
 
-  main { margin-left: var(--ancho-menu); min-height: 100vh; display: flex; align-items: center; padding: 48px; }
-  .contenido { max-width: 560px; }
-  h1 { font-size: clamp(2.2rem, 5vw, 3.6rem); font-weight: 500; line-height: 1.12; }
-  .contenido p { margin-top: 18px; font-size: 1.1rem; opacity: .9; max-width: 40ch; }
-  .botones { margin-top: 32px; display: flex; flex-wrap: wrap; gap: 12px; }
-  .boton {
-    padding: 12px 26px; border-radius: 6px; font-weight: 500;
-    background: var(--cristal); border: 1px solid var(--cristal-borde);
-    -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px);
+  #oswo-welcome { margin-top: 44px; width: 100%; }
+  #oswo-saludo { font-size: 29px; font-weight: 500; margin-bottom: 14px; letter-spacing: .3px; }
+  #oswo-frase { font-size: 21px; font-weight: 400; margin-bottom: 12px; letter-spacing: .2px; white-space: pre-line; }
+  #oswo-fecha { font-size: 17px; margin-top: 5px; letter-spacing: .5px; }
+
+  .elige { margin-top: 52px; font-size: 18px; }
+  .botones { margin-top: 30px; width: min(100%, 440px); display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+
+  /* Aparición suave de abajo hacia arriba */
+  .sube { opacity: 0; transform: translateY(18px); animation: sube 1.4s cubic-bezier(.22, 1, .36, 1) forwards; }
+  .d1 { animation-delay: .15s; } .d2 { animation-delay: .7s; } .d3 { animation-delay: 1.25s; } .d4 { animation-delay: 1.6s; }
+  @keyframes sube { to { opacity: 1; transform: none; } }
+
+  @media (max-width: 480px) {
+    #oswo-saludo { font-size: 27px; } #oswo-frase { font-size: 19px; } #oswo-fecha { font-size: 16px; }
   }
-  .boton:hover { background: rgba(255,255,255,.26); }
-
-  @media (max-width: 800px) {
-    .barra {
-      display: flex; align-items: center; justify-content: space-between;
-      position: fixed; top: 0; left: 0; right: 0; z-index: 30; padding: 12px 20px;
-      background: var(--cristal); border-bottom: 1px solid var(--cristal-borde);
-      -webkit-backdrop-filter: blur(14px); backdrop-filter: blur(14px);
-    }
-    .barra img { width: 96px; display: block; }
-    .barra button { background: none; border: 0; color: #fff; font: inherit; font-size: 1rem; padding: 8px 4px; cursor: pointer; }
-    .menu { transform: translateX(-100%); transition: transform .25s ease; padding-top: 80px; background: rgba(20, 30, 40, .82); }
-    .menu.abierto { transform: none; }
-    .menu .logo { display: none; }
-    .menu nav { margin-top: 0; }
-    main { margin-left: 0; padding: 96px 24px 48px; }
-  }
-  @media (prefers-reduced-motion: reduce) { .menu { transition: none; } }
+  @media (max-width: 340px) { .botones { grid-template-columns: 1fr; } }
+  @media (prefers-reduced-motion: reduce) { .sube { animation: none; opacity: 1; transform: none; } }
 </style>
 </head>
 <body>
 
-<div class="fondo" role="presentation"></div>
+<main class="home">
+  <img class="logo sube d1" src="https://ik.imagekit.io/oswo/logo%20oswo.png?updatedAt=1796721242894" alt="OSWO">
 
-<header class="barra">
-  <a href="index.html" aria-label="OSWO, inicio"><img src="https://ik.imagekit.io/oswo/logoOSWObco.png" alt="OSWO"></a>
-  <button id="abrir" aria-expanded="false" aria-controls="menu">Menú</button>
-</header>
-
-<aside class="menu" id="menu">
-  <a class="logo" href="index.html" aria-label="OSWO, inicio"><img src="https://ik.imagekit.io/oswo/logoOSWObco.png" alt="OSWO"></a>
-  <nav aria-label="Secciones">
-    <a href="index.html" aria-current="page">Inicio</a>
-    <a href="cristaleria.html">Cristalería</a>
-    <a href="cocina.html">Cocina</a>
-    <a href="carrito.html">Carrito <span id="badge" class="badge" hidden></span></a>
-    <a href="https://wa.me/525521133250?text=Hola%20OSWO">Contacto</a>
-  </nav>
-  <p class="pie">Cocina, mesa y cristalería</p>
-</aside>
-
-<main>
-  <div class="contenido">
-    <h1>Todo para tu mesa y tu cocina</h1>
-    <p>Elige una sección y conoce nuestros artículos. Entregamos en CDMX y Estado de México.</p>
-    <div class="botones">
-      <a class="boton" href="cristaleria.html">Cristalería</a>
-      <a class="boton" href="cocina.html">Cocina</a>
-    </div>
+  <div id="oswo-welcome" class="sube d2">
+    <div id="oswo-saludo"></div>
+    <div id="oswo-frase"></div>
+    <div id="oswo-fecha"></div>
   </div>
+
+  <p class="elige sube d3">Elige una sección y conoce nuestros artículos</p>
+  <nav class="botones sube d4" aria-label="Secciones">
+    <a class="boton boton--grande" href="cristaleria.html">Cristalería</a>
+    <a class="boton boton--grande" href="cocina.html">Cocina</a>
+  </nav>
 </main>
 
 <script>
-  var boton = document.getElementById('abrir');
-  var menu = document.getElementById('menu');
-  boton.addEventListener('click', function () {
-    var abierto = menu.classList.toggle('abierto');
-    boton.setAttribute('aria-expanded', abierto);
-    boton.textContent = abierto ? 'Cerrar' : 'Menú';
-  });
-  (function () { try { var n = Object.keys(JSON.parse(localStorage.getItem('oswoCarrito') || '{}')).length, b = document.getElementById('badge'); if (n && b) { b.hidden = false; b.textContent = n; } } catch (e) {} })();
+(function () {
+  const ahora = new Date();
+  const hora = ahora.getHours();
+  const dia = ahora.getDay();
+  const mes = ahora.getMonth() + 1;
+  const fecha = ahora.getDate();
+
+  // SALUDO SEGÚN LA HORA
+  let saludo;
+  if (hora >= 5 && hora < 12) {
+    saludo = "¡Buenos días! ☀️";
+  } else if (hora >= 12 && hora < 19) {
+    saludo = "¡Buenas tardes! ✨";
+  } else {
+    saludo = "¡Buenas noches! 🌙";
+  }
+
+  // FRASES DE OSWO
+  const mensajes = [
+    "¡Bienvenido a OSWO! Descubre todo lo que tenemos para hacer de tu hogar un lugar especial.",
+    "Los mejores momentos comienzan alrededor de una bonita mesa. Tu hogar merece detalles especiales.",
+    "Haz de cada comida un momento extraordinario. Los pequeños detalles hacen grandes momentos.",
+    "¡Gracias por visitarnos! Nos encanta acompañarte en esos momentos que hacen especial tu hogar.",
+    "Inspírate, descubre y dale un toque único a tu mesa.",
+    "Todo lo que necesitas para disfrutar y compartir momentos inolvidables.",
+    "Una mesa bonita siempre invita a compartir. Haz que cada encuentro sea memorable.",
+    "Encuentra ese detalle que estabas buscando. Renueva tu mesa y transforma tus momentos.",
+    "¡Qué gusto tenerte por aquí! Explora nuestro catálogo y déjate sorprender.",
+    "Tu cocina es el corazón de tu hogar. Llénala de detalles que te inspiren cada día.",
+    "Cada reunión merece una mesa especial. Encuentra todo para hacerla inolvidable.",
+    "Los momentos más bonitos no necesitan ocasiones especiales, solo ganas de compartir.",
+    "Dale vida a tu mesa con piezas que reflejen tu estilo y personalidad.",
+    "Convierte lo cotidiano en extraordinario con pequeños detalles para tu hogar.",
+    "Un buen café, una mesa bonita y un momento para disfrutar. ¡Eso también es felicidad!",
+    "Que nunca falten motivos para reunirse alrededor de una buena mesa.",
+    "Haz que cada comida tenga algo especial. ¡Inspírate con OSWO!",
+    "Los detalles hacen la diferencia. Descubre cómo transformar tu mesa.",
+    "Tu hogar cuenta tu historia. Decóralo con detalles que te hagan sonreír.",
+    "Disfruta el placer de recibir, compartir y crear recuerdos inolvidables.",
+    "La hora de comer también puede ser tu momento favorito del día.",
+    "Hay detalles que convierten una comida en un recuerdo para siempre.",
+    "Prepara tu mesa, reúne a los tuyos y disfruta cada instante.",
+    "Un hogar especial se construye con momentos y detalles que importan.",
+    "Renueva tus espacios y encuentra nuevas formas de disfrutar tu hogar.",
+    "¡Hoy es un buen día para consentir tu cocina y darle un toque especial!",
+    "Descubre piezas que harán que cada ocasión se sienta única.",
+    "Porque compartir también es un arte, haz de tu mesa el mejor escenario.",
+    "La belleza está en los detalles. Encuentra inspiración para tu hogar en OSWO.",
+    "Siempre hay una buena razón para preparar una mesa bonita.",
+    "Haz espacio para nuevos momentos, nuevas experiencias y nuevos detalles.",
+    "Que tu mesa sea el punto de encuentro de grandes historias.",
+    "En OSWO creemos que los mejores recuerdos se crean compartiendo.",
+    "Dale un nuevo aire a tu hogar con detalles que hablan de ti.",
+    "Tu próxima pieza favorita para la cocina o la mesa podría estar aquí."
+  ];
+
+  // MENSAJES POR DÍA
+  const dias = {
+    1: "¡Excelente inicio de semana! Que hoy sea un gran día.",
+    2: "Martes de inspiración para tu cocina y tu mesa.",
+    3: "¡Mitad de semana! Siempre es buen momento para renovar.",
+    4: "Los mejores planes comienzan con buenos detalles.",
+    5: "¡Por fin viernes! Es momento de disfrutar y compartir.",
+    6: "¡Llegó el fin de semana! Prepara momentos especiales.",
+    0: "Domingo para disfrutar de casa y de los tuyos."
+  };
+
+  // FECHAS ESPECIALES
+  let especial = "";
+
+  // Tercer domingo de junio: Día del Padre
+  const tercerDomingoJunio = new Date(ahora.getFullYear(), 5, 1);
+  tercerDomingoJunio.setDate(1 + ((7 - tercerDomingoJunio.getDay()) % 7) + 14);
+
+  if (mes === 1 && fecha <= 6)
+    especial = "¡Comienza el año renovando tu mesa! ✨";
+  else if (mes === 2 && fecha === 14)
+    especial = "¡Feliz San Valentín! Celebra los pequeños grandes momentos. ❤️";
+  else if (mes === 5 && fecha === 10)
+    especial = "¡Feliz Día de las Madres! Celebremos con mucho cariño. 🌷";
+  else if (mes === 6 && fecha === tercerDomingoJunio.getDate())
+    especial = "¡Feliz Día del Padre! Hoy toca celebrar. 🎉";
+  else if (mes === 9 && fecha === 16)
+    especial = "¡Viva México! Celebra con una mesa llena de color. 🇲🇽";
+  else if (mes === 10 && fecha === 31)
+    especial = "¡Feliz Halloween! Una celebración llena de detalles. 🎃";
+  else if (mes === 11 && fecha >= 13 && fecha <= 20)
+    especial = "¡Temporada de Buen Fin! Descubre nuestras novedades.";
+  else if (mes === 12 && fecha <= 25)
+    especial = "¡La magia de la Navidad también está en tu mesa! 🎄";
+  else if (mes === 12 && fecha >= 26)
+    especial = "¡Vamos preparando una mesa espectacular para Año Nuevo! 🥂";
+
+  // IDENTIFICADOR ANÓNIMO POR NAVEGADOR
+  let semilla;
+  try {
+    semilla = localStorage.getItem("oswoSemilla");
+    if (!semilla) {
+      semilla = Math.random().toString(36).substring(2);
+      localStorage.setItem("oswoSemilla", semilla);
+    }
+  } catch (e) {
+    semilla = "oswo";
+  }
+
+  // ELEGIR UNA FRASE DIFERENTE CADA DÍA
+  const fechaClave = ahora.getFullYear() + "-" + String(mes).padStart(2, "0") + "-" + String(fecha).padStart(2, "0");
+  const textoSemilla = semilla + fechaClave;
+  let hash = 0;
+  for (let i = 0; i < textoSemilla.length; i++) {
+    hash = ((hash << 5) - hash) + textoSemilla.charCodeAt(i);
+    hash |= 0;
+  }
+  const indice = Math.abs(hash) % mensajes.length;
+
+  // MENSAJE DEL DÍA
+  let frase = especial || mensajes[indice];
+  if (!especial && (dia === 0 || dia === 6)) {
+    frase = dias[dia];
+  }
+
+  // FECHA ACTUAL (solo la primera letra en mayúscula)
+  let fechaTexto = ahora.toLocaleDateString("es-MX", { weekday: "long", day: "numeric", month: "long" });
+  fechaTexto = fechaTexto.charAt(0).toUpperCase() + fechaTexto.slice(1);
+
+  // MOSTRAR CONTENIDO
+  document.getElementById("oswo-saludo").textContent = saludo;
+  document.getElementById("oswo-frase").textContent = frase.replace(/([.!?])\s+(?=[A-ZÁÉÍÓÚÜÑ¡¿])/g, "$1\n");
+  document.getElementById("oswo-fecha").textContent = fechaTexto;
+})();
 </script>
 </body>
 </html>
