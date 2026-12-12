@@ -7,7 +7,7 @@
 <meta name="description" content="Catálogo OSWO: cristalería y artículos de cocina y mesa en CDMX y Estado de México.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;600&display=swap" rel="stylesheet">
 <style>
   /* ===== Fondos: pon aquí las URLs vertical y horizontal ===== */
   :root {
@@ -21,7 +21,7 @@
   }
   * { box-sizing: border-box; margin: 0; -webkit-tap-highlight-color: transparent; }
   html { background: #1b2630; overflow-x: hidden; }
-  body { font-family: 'Fredoka', system-ui, sans-serif; font-weight: 500; color: #fff; min-height: 100vh; min-height: 100svh; overflow-x: hidden; overflow-x: clip; max-width: 100%; }
+  body { font-family: 'Fredoka', system-ui, sans-serif; font-weight: 400; color: #fff; min-height: 100vh; min-height: 100svh; overflow-x: hidden; overflow-x: clip; max-width: 100%; }
   a { color: inherit; text-decoration: none; }
   button { font: inherit; color: inherit; background: none; border: 0; cursor: pointer; }
   :focus-visible { outline: 3px solid #fff; outline-offset: 3px; }
@@ -50,7 +50,7 @@
 
   /* Saludo */
   .inicio { position: fixed; left: 0; right: 0; top: 34%; z-index: 5; padding: 0 24px; text-align: center; text-shadow: 0 2px 8px rgba(0,0,0,.35); }
-  .inicio h1 { font-size: clamp(28px, 8vw, 42px); font-weight: 500; animation: sube 1.2s cubic-bezier(.22, 1, .36, 1) .8s both; }
+  .inicio h1 { font-size: clamp(28px, 8vw, 42px); font-weight: 400; animation: sube 1.2s cubic-bezier(.22, 1, .36, 1) .8s both; }
   .inicio p { margin: 30px auto 0; max-width: 520px; font-size: clamp(18px, 5vw, 25px); line-height: 1.3; animation: sube 1.2s cubic-bezier(.22, 1, .36, 1) 1.4s both; }
   .inicio.sale h1, .inicio.sale p { animation: baja-sale .5s ease forwards; }
   .inicio[hidden] { display: none; }
@@ -76,7 +76,7 @@
   .ficha .t { font-size: 19px; line-height: 1.15; overflow-wrap: anywhere; }
   .ficha .m { font-size: 13px; opacity: .95; margin-top: 2px; overflow-wrap: anywhere; }
   .ficha .p { margin-top: auto; display: flex; align-items: baseline; gap: 4px; line-height: 1; }
-  .ficha .p b { font-size: 31px; font-weight: 500; }
+  .ficha .p b { font-size: 31px; font-weight: 400; }
   .ficha .p span { font-size: 15px; }
   .ficha .ver { position: absolute; right: 14px; bottom: 10px; font-size: 13px; }
   @media (hover: hover) { .fila:hover, .ficha:hover { box-shadow: 0 0 14px rgba(255, 255, 255, .6); } }
@@ -250,7 +250,7 @@
   }
   function precio(n) {
     var s = Number(n).toFixed(2).split(".");
-    return "<span>$</span><b>" + Number(s[0]).toLocaleString("es-MX") + "</b><span>." + s[1] + "</span>";
+    return "<b>" + Number(s[0]).toLocaleString("es-MX") + "</b><span>." + s[1] + "</span>";
   }
   function ficha(p) {
     var foto = p.fotos ? "<img src=\"" + IMG.base + p.codigo + "/" + p.codigo + "-1." + IMG.ext + "?tr=w-300\" alt=\"" + esc(p.tipo) + "\" loading=\"lazy\">" : "<div class=\"sf\"></div>";
