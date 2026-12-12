@@ -3,6 +3,11 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, minimum-scale=1, viewport-fit=cover">
+<script>
+(function () { var h = document.documentElement;
+  if (/[?&](q|menu|buscar)\b/.test(location.search)) h.classList.add("directo");
+  try { if (sessionStorage.getItem("oswoVisto")) h.classList.add("vuelta"); } catch (e) {} })();
+</script>
 <title>OSWO | Cristalería y cocina</title>
 <meta name="description" content="Catálogo OSWO: cristalería y artículos de cocina y mesa en CDMX y Estado de México.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -87,6 +92,16 @@
   .carro[hidden] { display: none; }
   .carro .ico { width: 44px; height: 44px; filter: drop-shadow(0 2px 4px rgba(0,0,0,.4)); }
   .carro b { position: absolute; top: -4px; left: 6px; min-width: 26px; height: 26px; padding: 0 6px; border-radius: 13px; background: var(--azul); color: #fff; font-size: 15px; font-weight: 600; display: flex; align-items: center; justify-content: center; }
+
+  /* Transición suave entre páginas: la barra se queda y el contenido entra como cortina */
+  @view-transition { navigation: auto; }
+  .barra { view-transition-name: barra; }
+  ::view-transition-old(root) { animation: none; }
+  ::view-transition-new(root) { animation: cortina .6s cubic-bezier(.4, 0, .2, 1) both; }
+  @keyframes cortina { from { clip-path: inset(0 0 0 100%); } to { clip-path: inset(0); } }
+  @media (prefers-reduced-motion: reduce) { ::view-transition-new(root) { animation: none; } }
+  .directo .inicio { display: none; }
+  .vuelta .barra { animation: none; }
 
   /* Animaciones */
   @keyframes baja { from { opacity: 0; transform: translate(-50%, -18px); } to { opacity: 1; transform: translate(-50%, 0); } }
@@ -299,6 +314,7 @@
     }
     panel.innerHTML = "";
     if (!vista) {
+      document.documentElement.classList.remove("directo");
       inicio.hidden = false; inicio.classList.remove("sale");
       inicio.querySelectorAll("h1,p").forEach(function (e) { e.style.animation = "none"; void e.offsetWidth; e.style.animation = ""; });
       return;
@@ -328,7 +344,10 @@
   window.addEventListener("pageshow", pintarCarro);
   pintarCarro();
   var par = new URLSearchParams(location.search);
-  if (par.get("q")) irBuscar(par.get("q")); else if (par.has("menu")) irMenu();
+  if (par.get("q")) { inicio.hidden = true; irBuscar(par.get("q")); }
+  else if (par.has("menu")) { inicio.hidden = true; irMenu(); }
+  else if (par.has("buscar")) { inicio.hidden = true; irSugerencias(); try { q.focus(); } catch (e) {} }
+  try { sessionStorage.setItem("oswoVisto", "1"); } catch (e) {}
 })();
 </script>
 </body>
