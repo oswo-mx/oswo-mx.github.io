@@ -3,6 +3,11 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, minimum-scale=1, viewport-fit=cover">
+<script>
+(function () { var h = document.documentElement;
+  if (/[?&](q|menu|buscar)\b/.test(location.search)) h.classList.add("directo");
+  try { if (sessionStorage.getItem("oswoVisto")) h.classList.add("vuelta"); } catch (e) {} })();
+</script>
 <title>Artículo | OSWO</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -40,6 +45,7 @@
   .div { width: 1px; height: 46px; background: rgba(255, 255, 255, .9); flex: none; }
   .buscador { flex: 1; display: flex; align-items: center; gap: 8px; min-width: 0; }
   .buscador input { flex: 1; min-width: 0; background: none; border: 0; outline: 0; color: #fff; font: inherit; font-size: 19px; }
+  .buscador .ph { flex: 1; font-size: 19px; }
   .buscador input::placeholder { color: #fff; opacity: 1; }
   .buscador input::-webkit-search-cancel-button { display: none; }
   .buscador button { display: flex; padding: 6px; }
@@ -70,12 +76,13 @@
   .btn:focus-visible { box-shadow: 0 0 14px rgba(255, 255, 255, .6); }
 
   /* Carrusel (tu código, con fotos desde ImageKit) */
-  .marco { border: var(--borde); border-radius: var(--radio); overflow: hidden; background: #fff; }
+  .marco { border: var(--borde); border-radius: var(--radio); overflow: hidden; }
   .sf { aspect-ratio: 1; display: flex; align-items: center; justify-content: center; color: #8a97a3; font-size: 20px; }
-  .carousel-container { position: relative; width: 100%; display: grid; overflow: hidden; background: #ffffff; }
+  .carousel-container { position: relative; width: 100%; aspect-ratio: 1 / 1; display: grid; overflow: hidden; background: rgba(255, 255, 255, .14); }
   .carousel-item { grid-area: 1 / 1; opacity: 0; transition: opacity 1.2s ease-in-out; z-index: 0; }
   .carousel-item.active { opacity: 1; z-index: 1; }
-  .carousel-item img { display: block; width: 100%; height: auto; background: #ffffff; }
+  .carousel-item img { display: block; width: 100%; height: 100%; object-fit: contain; opacity: 0; transition: opacity .6s ease; }
+  .carousel-item img.ok { opacity: 1; }
   .carousel-controls { position: absolute; bottom: 12px; left: 12px; display: flex; gap: 6px; z-index: 3; }
   .carousel-btn { width: 44px; height: 44px; border-radius: 6px; border: 1px solid rgba(102, 102, 102, 0.35); background: rgba(255, 255, 255, 0.6); backdrop-filter: blur(6px); -webkit-backdrop-filter: blur(6px); color: #666666; display: flex; align-items: center; justify-content: center; transition: background .2s ease, border-color .2s ease; }
   .carousel-btn svg { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 2.5; stroke-linecap: round; stroke-linejoin: round; }
@@ -86,8 +93,15 @@
   .carro .ico { width: 44px; height: 44px; filter: drop-shadow(0 2px 4px rgba(0,0,0,.4)); }
   .carro b { position: absolute; top: -4px; left: 6px; min-width: 26px; height: 26px; padding: 0 6px; border-radius: 13px; background: var(--azul); color: #fff; font-size: 15px; font-weight: 600; display: flex; align-items: center; justify-content: center; }
 
-  @keyframes sube { from { opacity: 0; transform: translateY(16px); } to { opacity: 1; transform: none; } }
-  .pagina > * { animation: sube .7s cubic-bezier(.22, 1, .36, 1) both; }
+  /* Transición suave entre páginas: la barra se queda y el contenido entra como cortina */
+  @view-transition { navigation: auto; }
+  .barra { view-transition-name: barra; }
+  ::view-transition-old(root) { animation: none; }
+  ::view-transition-new(root) { animation: cortina .6s cubic-bezier(.4, 0, .2, 1) both; }
+  @keyframes cortina { from { clip-path: inset(0 0 0 100%); } to { clip-path: inset(0); } }
+  @media (prefers-reduced-motion: reduce) { ::view-transition-new(root) { animation: none; } }
+  @keyframes sube { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: none; } }
+  .pagina > * { animation: sube .5s cubic-bezier(.22, 1, .36, 1) both; }
   @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation-duration: .01ms !important; animation-delay: 0s !important; transition: none !important; } }
 </style>
 </head>
@@ -98,13 +112,10 @@
 <header class="barra">
   <a class="logo-btn" href="index.html?menu=1" aria-label="Menú"><img src="https://ik.imagekit.io/oswo/logo%20oswo.png?updatedAt=1796721242894" alt="OSWO"></a>
   <span class="div"></span>
-  <form class="buscador" action="index.html" method="get" role="search">
-    <input name="q" type="search" placeholder="Buscar" autocomplete="off" enterkeyhint="search" aria-label="Buscar en el catálogo">
-    <button type="submit" aria-label="Buscar"><svg class="ico" viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5 21 21"/></svg></button>
-  </form>
+  <a class="buscador" href="index.html?buscar=1" aria-label="Buscar en el catálogo"><span class="ph">Buscar</span><svg class="ico" viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5 21 21"/></svg></a>
 </header>
 
-<main class="pagina" id="pagina"><div class="caja txt" id="estado">Cargando artículo…</div></main>
+<main class="pagina" id="pagina"></main>
 <a class="carro" id="carro" href="carrito.html" aria-label="Ver carrito" hidden><svg class="ico" viewBox="0 0 24 24"><path d="M2.5 4h3l2.3 10.5h10.7L20.5 8H6.3"/><circle cx="9.5" cy="19" r="1.6"/><circle cx="17" cy="19" r="1.6"/></svg><b id="carro-n"></b></a>
 
 <script>
@@ -137,7 +148,7 @@
     var cont = $("main-carousel"), controls = cont.querySelector(".carousel-controls");
     urls.forEach(function (url, i) {
       var item = document.createElement("div"); item.className = "carousel-item" + (i === 0 ? " active" : "");
-      var img = document.createElement("img"); img.src = url; img.alt = "Imagen " + (i + 1); if (i) img.loading = "lazy";
+      var img = document.createElement("img"); img.onload = img.onerror = function () { img.classList.add("ok"); }; img.src = url; img.alt = "Imagen " + (i + 1); if (i) img.loading = "lazy"; if (img.complete) img.classList.add("ok");
       item.appendChild(img); cont.insertBefore(item, controls);
     });
     var items = cont.querySelectorAll(".carousel-item"), total = items.length, actual = 0, timer = null;
@@ -210,7 +221,7 @@
       (p.descripcion ? "<div class=\"txt desc\">" + esc(frase(p.descripcion)) + "</div>" : "") + "</section>";
 
     $("pagina").innerHTML = h;
-    Array.prototype.forEach.call($("pagina").children, function (el, i) { el.style.animationDelay = (i * 90) + "ms"; });
+    Array.prototype.forEach.call($("pagina").children, function (el, i) { el.style.animationDelay = (i * 60) + "ms"; });
 
     if (p.fotos) { var u = []; for (var i = 1; i <= p.fotos; i++) u.push(IMG.base + p.codigo + "/" + p.codigo + "-" + i + "." + IMG.ext + "?tr=w-900"); carrusel(u); }
 
@@ -242,15 +253,17 @@
     }
   }
 
+  function aviso(t) { $("pagina").innerHTML = "<div class=\"caja txt\">" + t + "</div>"; }
+  try { sessionStorage.setItem("oswoVisto", "1"); } catch (e) {}
   pintarCarro();
   window.addEventListener("pageshow", pintarCarro);
   var codigo = new URLSearchParams(location.search).get("codigo");
-  if (!codigo) { $("estado").innerHTML = "Elige un artículo desde la <a href=\"index.html?menu=1\"><u>página principal</u></a>."; return; }
+  if (!codigo) { aviso("Elige un artículo desde la <a href=\"index.html?menu=1\"><u>página principal</u></a>."); return; }
   fetch("productos.json").then(function (r) { if (!r.ok) throw 0; return r.json(); }).then(function (datos) {
     var p = datos.filter(function (x) { return String(x.codigo) === String(codigo); })[0];
-    if (!p) $("estado").innerHTML = "No encontramos el artículo " + esc(codigo) + ". <a href=\"index.html?menu=1\"><u>Volver al inicio</u></a>.";
+    if (!p) aviso("No encontramos el artículo " + esc(codigo) + ". <a href=\"index.html?menu=1\"><u>Volver al inicio</u></a>.");
     else mostrar(p, datos);
-  }).catch(function () { $("estado").textContent = "No se pudo cargar el artículo. Intenta de nuevo en unos minutos."; });
+  }).catch(function () { aviso("No se pudo cargar el artículo. Intenta de nuevo en unos minutos."); });
 })();
 </script>
 </body>
