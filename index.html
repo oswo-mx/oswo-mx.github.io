@@ -327,6 +327,8 @@
   document.addEventListener("keydown", function (e) { if (e.key === "Escape" && estado !== "inicio") { q.value = ""; irInicio(); } });
   window.addEventListener("pageshow", pintarCarro);
   pintarCarro();
+  var par = new URLSearchParams(location.search);
+  if (par.get("q")) irBuscar(par.get("q")); else if (par.has("menu")) irMenu();
 })();
 </script>
 </body>
