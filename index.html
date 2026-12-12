@@ -2,214 +2,331 @@
 <html lang="es">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>OSWO | Cristalería y cocina</title>
 <meta name="description" content="Catálogo OSWO: cristalería y artículos de cocina y mesa en CDMX y Estado de México.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="estilo.css">
 <style>
-  /* Cambia colores, fuente y fondo solo aquí */
+  /* ===== Fondos: pon aquí las URLs vertical y horizontal ===== */
   :root {
-    --imagen-fondo: url("https://ik.imagekit.io/oswo/fondo1.webp?updatedAt=1796761527261");
-    --velo: rgba(10, 20, 30, .4);
-    --cristal: rgba(30, 30, 30, .18);
-    --cristal-borde: rgba(255, 255, 255, .4);
+    --fondo-v: url("https://ik.imagekit.io/oswo/fondo1.webp?updatedAt=1796761527261");
+    --fondo-h: url("https://ik.imagekit.io/oswo/fondo1.webp?updatedAt=1796761527261");
+    --velo: .35; /* lo calcula el script según la hora (25% a 50%) */
+    --azul: #0071c4;
+    --cristal: rgba(30, 30, 30, .22);
+    --borde: 2px solid rgba(255, 255, 255, .85);
+    --radio: 12px;
   }
-  * { box-sizing: border-box; margin: 0; }
-  body {
-    min-height: 100vh; min-height: 100svh;
-    display: flex; align-items: center; justify-content: center;
-    padding: 32px 16px; background: #1b2630; color: #fff;
-    font-family: var(--fuente); line-height: 1.4; text-align: center;
-  }
+  * { box-sizing: border-box; margin: 0; -webkit-tap-highlight-color: transparent; }
+  html { background: #1b2630; }
+  body { font-family: 'Fredoka', system-ui, sans-serif; font-weight: 500; color: #fff; min-height: 100vh; min-height: 100svh; }
+  a { color: inherit; text-decoration: none; }
+  button { font: inherit; color: inherit; background: none; border: 0; cursor: pointer; }
   :focus-visible { outline: 3px solid #fff; outline-offset: 3px; }
 
-  /* Fondo: altura fija (lvh) para que no se reescale al ocultarse la barra del navegador */
-  .fondo { position: fixed; top: 0; left: 0; width: 100%; height: 100vh; height: 100lvh; z-index: -1; background: var(--imagen-fondo) center / cover no-repeat; }
-  .fondo::after { content: ""; position: absolute; inset: 0; background: var(--velo); }
+  .fondo { position: fixed; top: 0; left: 0; width: 100%; height: 100vh; height: 100lvh; z-index: -1; background: var(--fondo-h) center / cover no-repeat; }
+  @media (orientation: portrait) { .fondo { background-image: var(--fondo-v); } }
+  .fondo::after { content: ""; position: absolute; inset: 0; background: #000; opacity: var(--velo); }
 
-  .home {
-    width: 100%; max-width: 600px; padding: 40px 28px;
-    display: flex; flex-direction: column; align-items: center;
-    background: var(--cristal); border: 1px solid var(--cristal-borde); border-radius: 6px;
-    -webkit-backdrop-filter: blur(14px); backdrop-filter: blur(14px);
-    box-shadow: 0 8px 24px rgba(0, 0, 0, .12), inset 0 1px 0 rgba(255, 255, 255, .4);
+  /* Barra fija */
+  .barra {
+    position: fixed; z-index: 30; top: calc(env(safe-area-inset-top, 0px) + 14px); left: 50%;
+    width: min(calc(100% - 28px), 560px); height: 60px; transform: translateX(-50%);
+    display: flex; align-items: center; gap: 12px; padding: 0 16px;
+    background: rgba(255, 255, 255, .2); border: var(--borde); border-radius: var(--radio);
+    -webkit-backdrop-filter: blur(18px); backdrop-filter: blur(18px);
+    animation: baja 1s cubic-bezier(.22, 1, .36, 1) both;
   }
-  .logo { display: block; width: min(260px, 70%); height: auto; }
+  .logo-btn img { display: block; height: 30px; width: auto; }
+  .div { width: 1px; height: 46px; background: rgba(255, 255, 255, .9); flex: none; }
+  .buscador { flex: 1; display: flex; align-items: center; gap: 8px; min-width: 0; }
+  .buscador input { flex: 1; min-width: 0; background: none; border: 0; outline: 0; color: #fff; font: inherit; font-size: 19px; }
+  .buscador input::placeholder { color: #fff; opacity: 1; }
+  .buscador input::-webkit-search-cancel-button { display: none; }
+  .buscador button { display: flex; padding: 6px; }
+  .ico { width: 26px; height: 26px; fill: none; stroke: #fff; stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; flex: none; }
 
-  #oswo-welcome { margin-top: 44px; width: 100%; }
-  #oswo-saludo { font-size: 29px; font-weight: 500; margin-bottom: 14px; letter-spacing: .3px; text-shadow: 0 2px 5px rgba(0,0,0,.4); }
-  #oswo-frase { font-size: 21px; font-weight: 400; margin-bottom: 12px; letter-spacing: .2px; white-space: pre-line; text-shadow: 0 2px 5px rgba(0,0,0,.4); }
-  #oswo-fecha { font-size: 17px; margin-top: 5px; letter-spacing: .5px; text-shadow: 0 2px 5px rgba(0,0,0,.45); }
+  /* Saludo */
+  .inicio { position: fixed; left: 0; right: 0; top: 34%; z-index: 5; padding: 0 24px; text-align: center; text-shadow: 0 2px 8px rgba(0,0,0,.35); }
+  .inicio h1 { font-size: clamp(28px, 8vw, 42px); font-weight: 500; animation: sube 1.2s cubic-bezier(.22, 1, .36, 1) .8s both; }
+  .inicio p { margin: 30px auto 0; max-width: 520px; font-size: clamp(18px, 5vw, 25px); line-height: 1.3; animation: sube 1.2s cubic-bezier(.22, 1, .36, 1) 1.4s both; }
+  .inicio.sale h1, .inicio.sale p { animation: baja-sale .5s ease forwards; }
+  .inicio[hidden] { display: none; }
 
-  .elige { margin-top: 52px; font-size: 18px; text-shadow: 0 2px 5px rgba(0,0,0,.4); }
-  .botones { margin-top: 30px; width: min(100%, 440px); display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
-
-  /* Aparición suave de abajo hacia arriba */
-  .sube { opacity: 0; transform: translateY(18px); animation: sube 1.4s cubic-bezier(.22, 1, .36, 1) forwards; }
-  .d1 { animation-delay: .15s; } .d2 { animation-delay: .7s; } .d3 { animation-delay: 1.25s; } .d4 { animation-delay: 1.6s; }
-  @keyframes sube { to { opacity: 1; transform: none; } }
-
-  @media (max-width: 480px) {
-    .home { padding: 32px 18px; }
-    #oswo-saludo { font-size: 27px; } #oswo-frase { font-size: 19px; } #oswo-fecha { font-size: 16px; }
+  /* Panel de opciones y fichas */
+  .panel { width: min(calc(100% - 28px), 560px); margin: 0 auto; padding: calc(env(safe-area-inset-top, 0px) + 86px) 0 110px; display: flex; flex-direction: column; gap: 12px; }
+  .fila, .ficha, .vacio {
+    display: grid; align-items: center; background: var(--cristal); border: var(--borde); border-radius: var(--radio);
+    -webkit-backdrop-filter: blur(18px); backdrop-filter: blur(18px); transition: box-shadow .25s ease;
   }
-  @media (max-width: 340px) { .botones { grid-template-columns: 1fr; } }
-  @media (prefers-reduced-motion: reduce) { .sube { animation: none; opacity: 1; transform: none; } }
+  .fila { grid-template-columns: minmax(80px, 34%) 1px 1fr 28px; gap: 14px; min-height: 62px; padding: 0 16px; text-align: left; width: 100%; font-size: 19px; }
+  .fila.simple { grid-template-columns: 1fr 28px; }
+  .fila .l { min-width: 0; overflow-wrap: anywhere; }
+  .fila .v { width: 1px; height: 46px; background: rgba(255, 255, 255, .9); }
+  .fila .r { min-width: 0; overflow-wrap: anywhere; }
+  .fila .ico { width: 24px; height: 24px; stroke-width: 2.6; }
+  .vacio { padding: 18px; font-size: 17px; line-height: 1.3; }
+  .nota { padding: 0 6px; font-size: 15px; opacity: .9; text-shadow: 0 1px 4px rgba(0,0,0,.4); }
+
+  .ficha { position: relative; grid-template-columns: 104px 1fr; gap: 14px; padding: 8px; min-height: 120px; align-items: stretch; }
+  .ficha img, .ficha .sf { width: 104px; height: 104px; object-fit: cover; border-radius: 8px; background: rgba(255, 255, 255, .25); }
+  .ficha .tx { display: flex; flex-direction: column; min-width: 0; padding: 2px 4px 2px 0; }
+  .ficha .t { font-size: 19px; line-height: 1.15; }
+  .ficha .m { font-size: 13px; opacity: .95; margin-top: 2px; }
+  .ficha .p { margin-top: auto; display: flex; align-items: baseline; gap: 4px; line-height: 1; }
+  .ficha .p b { font-size: 31px; font-weight: 500; }
+  .ficha .p span { font-size: 15px; }
+  .ficha .ver { position: absolute; right: 14px; bottom: 10px; font-size: 13px; }
+  @media (hover: hover) { .fila:hover, .ficha:hover { box-shadow: 0 0 14px rgba(255, 255, 255, .6); } }
+  .fila:focus-visible, .ficha:focus-visible { box-shadow: 0 0 14px rgba(255, 255, 255, .6); }
+
+  /* Carrito flotante: solo con artículos */
+  .carro { position: fixed; z-index: 30; left: 18px; bottom: calc(env(safe-area-inset-bottom, 0px) + 22px); width: 52px; height: 52px; display: flex; align-items: center; justify-content: center; animation: sube .8s ease both; }
+  .carro[hidden] { display: none; }
+  .carro .ico { width: 44px; height: 44px; filter: drop-shadow(0 2px 4px rgba(0,0,0,.4)); }
+  .carro b { position: absolute; top: -4px; left: 6px; min-width: 26px; height: 26px; padding: 0 6px; border-radius: 13px; background: var(--azul); color: #fff; font-size: 15px; font-weight: 600; display: flex; align-items: center; justify-content: center; }
+
+  /* Animaciones */
+  @keyframes baja { from { opacity: 0; transform: translate(-50%, -18px); } to { opacity: 1; transform: translate(-50%, 0); } }
+  @keyframes sube { from { opacity: 0; transform: translateY(18px); } to { opacity: 1; transform: none; } }
+  @keyframes baja-sale { to { opacity: 0; transform: translateY(18px); } }
+  @keyframes cae { from { opacity: 0; transform: translateY(-16px); } to { opacity: 1; transform: none; } }
+  @keyframes arriba-sale { to { opacity: 0; transform: translateY(-14px); } }
+  @keyframes entra-der { from { opacity: 0; transform: translateX(70px); } to { opacity: 1; transform: none; } }
+  @keyframes sale-izq { to { opacity: 0; transform: translateX(-70px); } }
+  .cae { animation: cae .55s cubic-bezier(.22, 1, .36, 1) both; }
+  .der { animation: entra-der .6s cubic-bezier(.22, 1, .36, 1) both; }
+  .fuera-arriba { animation: arriba-sale .28s ease forwards; }
+  .fuera-izq { animation: sale-izq .35s ease forwards; }
+  @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation-duration: .01ms !important; animation-delay: 0s !important; transition: none !important; } }
 </style>
 </head>
 <body>
 
 <div class="fondo" role="presentation"></div>
 
-<main class="home">
-  <img class="logo sube d1" src="https://ik.imagekit.io/oswo/logoOSWObco.png" alt="OSWO">
+<header class="barra">
+  <button class="logo-btn" id="logo" type="button" aria-expanded="false" aria-label="Abrir menú"><img src="https://ik.imagekit.io/oswo/logo%20oswo.png?updatedAt=1796721242894" alt="OSWO"></button>
+  <span class="div"></span>
+  <form class="buscador" id="form" role="search">
+    <input id="q" type="search" placeholder="Buscar" autocomplete="off" enterkeyhint="search" aria-label="Buscar en el catálogo">
+    <button type="submit" aria-label="Buscar"><svg class="ico" viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5 21 21"/></svg></button>
+  </form>
+</header>
 
-  <div id="oswo-welcome" class="sube d2">
-    <div id="oswo-saludo"></div>
-    <div id="oswo-frase"></div>
-    <div id="oswo-fecha"></div>
-  </div>
-
-  <p class="elige sube d3">Elige una sección y conoce nuestros artículos</p>
-  <nav class="botones sube d4" aria-label="Secciones">
-    <a class="boton boton--grande" href="cristaleria.html">Cristalería</a>
-    <a class="boton boton--grande" href="cocina.html">Cocina</a>
-  </nav>
-</main>
+<section class="inicio" id="inicio"><h1 id="saludo"></h1><p id="frase"></p></section>
+<main class="panel" id="panel" aria-live="polite"></main>
+<a class="carro" id="carro" href="carrito.html" aria-label="Ver carrito" hidden><svg class="ico" viewBox="0 0 24 24"><path d="M2.5 4h3l2.3 10.5h10.7L20.5 8H6.3"/><circle cx="9.5" cy="19" r="1.6"/><circle cx="17" cy="19" r="1.6"/></svg><b id="carro-n"></b></a>
 
 <script>
 (function () {
-  const ahora = new Date();
-  const hora = ahora.getHours();
-  const dia = ahora.getDay();
-  const mes = ahora.getMonth() + 1;
-  const fecha = ahora.getDate();
+  "use strict";
+  /* ============ CONFIGURACIÓN (editable) ============ */
+  var IMG = { base: "https://ik.imagekit.io/oswo/", ext: "jpg" };
+  var WHATSAPP = "https://wa.me/525521133250?text=Hola%20OSWO";
 
-  // SALUDO SEGÚN LA HORA
-  let saludo;
-  if (hora >= 5 && hora < 12) {
-    saludo = "¡Buenos días! ☀️";
-  } else if (hora >= 12 && hora < 19) {
-    saludo = "¡Buenas tardes! ✨";
-  } else {
-    saludo = "¡Buenas noches! 🌙";
-  }
-
-  // FRASES DE OSWO
-  const mensajes = [
-    "¡Bienvenido a OSWO! Descubre todo lo que tenemos para hacer de tu hogar un lugar especial.",
-    "Los mejores momentos comienzan alrededor de una bonita mesa. Tu hogar merece detalles especiales.",
-    "Haz de cada comida un momento extraordinario. Los pequeños detalles hacen grandes momentos.",
-    "¡Gracias por visitarnos! Nos encanta acompañarte en esos momentos que hacen especial tu hogar.",
-    "Inspírate, descubre y dale un toque único a tu mesa.",
-    "Todo lo que necesitas para disfrutar y compartir momentos inolvidables.",
-    "Una mesa bonita siempre invita a compartir. Haz que cada encuentro sea memorable.",
-    "Encuentra ese detalle que estabas buscando. Renueva tu mesa y transforma tus momentos.",
-    "¡Qué gusto tenerte por aquí! Explora nuestro catálogo y déjate sorprender.",
-    "Tu cocina es el corazón de tu hogar. Llénala de detalles que te inspiren cada día.",
-    "Cada reunión merece una mesa especial. Encuentra todo para hacerla inolvidable.",
-    "Los momentos más bonitos no necesitan ocasiones especiales, solo ganas de compartir.",
-    "Dale vida a tu mesa con piezas que reflejen tu estilo y personalidad.",
-    "Convierte lo cotidiano en extraordinario con pequeños detalles para tu hogar.",
-    "Un buen café, una mesa bonita y un momento para disfrutar. ¡Eso también es felicidad!",
-    "Que nunca falten motivos para reunirse alrededor de una buena mesa.",
-    "Haz que cada comida tenga algo especial. ¡Inspírate con OSWO!",
-    "Los detalles hacen la diferencia. Descubre cómo transformar tu mesa.",
-    "Tu hogar cuenta tu historia. Decóralo con detalles que te hagan sonreír.",
-    "Disfruta el placer de recibir, compartir y crear recuerdos inolvidables.",
-    "La hora de comer también puede ser tu momento favorito del día.",
-    "Hay detalles que convierten una comida en un recuerdo para siempre.",
-    "Prepara tu mesa, reúne a los tuyos y disfruta cada instante.",
-    "Un hogar especial se construye con momentos y detalles que importan.",
-    "Renueva tus espacios y encuentra nuevas formas de disfrutar tu hogar.",
-    "¡Hoy es un buen día para consentir tu cocina y darle un toque especial!",
-    "Descubre piezas que harán que cada ocasión se sienta única.",
-    "Porque compartir también es un arte, haz de tu mesa el mejor escenario.",
-    "La belleza está en los detalles. Encuentra inspiración para tu hogar en OSWO.",
-    "Siempre hay una buena razón para preparar una mesa bonita.",
-    "Haz espacio para nuevos momentos, nuevas experiencias y nuevos detalles.",
-    "Que tu mesa sea el punto de encuentro de grandes historias.",
-    "En OSWO creemos que los mejores recuerdos se crean compartiendo.",
-    "Dale un nuevo aire a tu hogar con detalles que hablan de ti.",
-    "Tu próxima pieza favorita para la cocina o la mesa podría estar aquí."
+  var FRASES = [
+    "Descubre nuestras novedades y equipa tu cocina hoy.",
+    "Encuentra el acompañante perfecto para cada receta.",
+    "Explora, elige y empieza a crear.",
+    "Explora nuestra colección y encuentra tu próxima herramienta favorita.",
+    "Descubre todo lo que tu cocina puede hacer.",
+    "Entra y encuentra la pieza que le faltaba a tu cocina.",
+    "Da el primer paso hacia comidas extraordinarias.",
+    "Ofertas frescas como tus ingredientes: ¡aprovecha hoy!",
+    "Precios irresistibles por tiempo limitado.",
+    "Compra ahora y cocina como profesional mañana.",
+    "No esperes más: tu cocina lo merece.",
+    "Descuentos calientes, recetas aún más ricas.",
+    "Equipa tu cocina sin vaciar tu bolsillo.",
+    "Cocina más rico y con menos esfuerzo: empieza aquí.",
+    "Compra inteligente, cocina feliz.",
+    "La herramienta correcta está a un clic de distancia.",
+    "Tu próxima receta estrella empieza en este catálogo.",
+    "¿Antojo de cocinar algo nuevo? Nosotros ponemos los utensilios.",
+    "Entra, inspira tu cocina y déjate sorprender.",
+    "Aquí empiezan las mejores comidas de tu casa.",
+    "¿Buscas algo en especial? Encuéntralo aquí.",
+    "Escribe lo que necesitas y te lo mostramos.",
+    "Encuentra tu utensilio ideal en segundos.",
+    "Busca por nombre, categoría o antojo.",
+    "¿Qué cocina hoy? Búscalo y listo.",
+    "Cuéntanos qué buscas, nosotros lo encontramos.",
+    "Tu utensilio perfecto está a una búsqueda de distancia.",
+    "Desde una espátula hasta una cafetera: escríbelo y aparece.",
+    "Busca antes que se agote: ¡las ofertas vuelan!",
+    "Encuentra hoy tu oferta favorita.",
+    "Escribe, descubre y ahorra.",
+    "¿Ofertas, novedades o lo esencial? Busca y compara.",
+    "No lo pienses tanto, solo búscalo.",
+    "Si lo imaginas cocinando, aquí lo encuentras.",
+    "Dinos qué te falta en la cocina."
   ];
 
-  // MENSAJES POR DÍA
-  const dias = {
-    1: "¡Excelente inicio de semana! Que hoy sea un gran día.",
-    2: "Martes de inspiración para tu cocina y tu mesa.",
-    3: "¡Mitad de semana! Siempre es buen momento para renovar.",
-    4: "Los mejores planes comienzan con buenos detalles.",
-    5: "¡Por fin viernes! Es momento de disfrutar y compartir.",
-    6: "¡Llegó el fin de semana! Prepara momentos especiales.",
-    0: "Domingo para disfrutar de casa y de los tuyos."
+  /* Se muestran 4 al azar cada vez que se toca la barra */
+  var SUGERENCIAS = [
+    "batería para inducción", "vajilla blanca", "refractario para panqué", "cuchillo para pan",
+    "regalo", "vaso cafetero", "olla express", "vajilla para 6 personas",
+    "juego para guardar", "copas para vino", "licuadora", "frasco hermético"
+  ];
+
+  /* Secciones del menú: [identificador, nombre, texto de ejemplo] */
+  var SECCIONES = {
+    cristaleria: { nombre: "cristalería", ejemplo: "vasos, copas..", items: [
+      ["vasos", "Vasos", "lisos, cerveceros.."], ["copas", "Copas", "vino, postres.."], ["jarras", "Jarras", "ejecutivas, agua.."],
+      ["tarros", "Tarros", "cafeteros, cerveceros.."], ["servicio", "Servicio", "guardar, bowls.."], ["refractarios", "Refractarios", "moldes, tazas.."]] },
+    cocina: { nombre: "cocina", ejemplo: "vajillas, baterías..", items: [
+      ["vajillas", "Vajillas", "platos, tazas.."], ["baterias", "Baterías", "ollas, sartenes.."], ["sartenes", "Sartenes", "antiadherentes.."],
+      ["cacerolas", "Cacerolas", "guisar, hervir.."], ["cubiertos", "Cubiertos", "cucharas, tenedores.."], ["accesorios", "Accesorios", "utensilios, licuadoras.."]] }
   };
 
-  // FECHAS ESPECIALES
-  let especial = "";
+  /* ============ UTILIDADES ============ */
+  var $ = function (id) { return document.getElementById(id); };
+  var panel = $("panel"), inicio = $("inicio"), q = $("q");
+  var RAPIDO = window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches;
+  var pausa = function (ms) { return new Promise(function (r) { setTimeout(r, RAPIDO ? 0 : ms); }); };
+  var esc = function (t) { return String(t == null ? "" : t).replace(/[&<>"']/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]; }); };
+  var azar = function (a) { return a[Math.floor(Math.random() * a.length)]; };
+  var mezclar = function (a) { return a.slice().sort(function () { return Math.random() - .5; }); };
+  var frase = function (s) { s = String(s || "").toLowerCase(); return s.charAt(0).toUpperCase() + s.slice(1); };
+  var norm = function (s) { return String(s || "").normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase(); };
+  var ICO = {
+    chev: '<svg class="ico" viewBox="0 0 24 24"><path d="m9 5 7 7-7 7"/></svg>',
+    flecha: '<svg class="ico" viewBox="0 0 24 24"><path d="M17 17 7 7M7 16V7h9"/></svg>'
+  };
 
-  // Tercer domingo de junio: Día del Padre
-  const tercerDomingoJunio = new Date(ahora.getFullYear(), 5, 1);
-  tercerDomingoJunio.setDate(1 + ((7 - tercerDomingoJunio.getDay()) % 7) + 14);
+  function carritoN() { try { return Object.keys(JSON.parse(localStorage.getItem("oswoCarrito") || "{}")).length; } catch (e) { return 0; } }
+  function pintarCarro() { var n = carritoN(); $("carro").hidden = !n; $("carro-n").textContent = n; }
 
-  if (mes === 1 && fecha <= 6)
-    especial = "¡Comienza el año renovando tu mesa! ✨";
-  else if (mes === 2 && fecha === 14)
-    especial = "¡Feliz San Valentín! Celebra los pequeños grandes momentos. ❤️";
-  else if (mes === 5 && fecha === 10)
-    especial = "¡Feliz Día de las Madres! Celebremos con mucho cariño. 🌷";
-  else if (mes === 6 && fecha === tercerDomingoJunio.getDate())
-    especial = "¡Feliz Día del Padre! Hoy toca celebrar. 🎉";
-  else if (mes === 9 && fecha === 16)
-    especial = "¡Viva México! Celebra con una mesa llena de color. 🇲🇽";
-  else if (mes === 10 && fecha === 31)
-    especial = "¡Feliz Halloween! Una celebración llena de detalles. 🎃";
-  else if (mes === 11 && fecha >= 13 && fecha <= 20)
-    especial = "¡Temporada de Buen Fin! Descubre nuestras novedades.";
-  else if (mes === 12 && fecha <= 25)
-    especial = "¡La magia de la Navidad también está en tu mesa! 🎄";
-  else if (mes === 12 && fecha >= 26)
-    especial = "¡Vamos preparando una mesa espectacular para Año Nuevo! 🥂";
+  /* ============ FONDO Y SALUDO ============ */
+  var ahora = new Date(), h = ahora.getHours() + ahora.getMinutes() / 60;
+  var d = Math.abs(h - 13); d = Math.min(d, 24 - d);
+  document.documentElement.style.setProperty("--velo", (0.25 + 0.25 * d / 12).toFixed(2));
+  $("saludo").textContent = h >= 5 && h < 12 ? "¡Hola, buenos días!" : h >= 12 && h < 19 ? "¡Hola, buenas tardes!" : "¡Hola, buenas noches!";
+  $("frase").textContent = azar(FRASES);
 
-  // IDENTIFICADOR ANÓNIMO POR NAVEGADOR
-  let semilla;
-  try {
-    semilla = localStorage.getItem("oswoSemilla");
-    if (!semilla) {
-      semilla = Math.random().toString(36).substring(2);
-      localStorage.setItem("oswoSemilla", semilla);
+  /* ============ DATOS Y BÚSQUEDA ============ */
+  var datos = [];
+  var listo = fetch("productos.json").then(function (r) { return r.json(); }).then(function (j) {
+    datos = j.filter(function (p) { return (p.estado || "disponible") !== "descontinuado"; }).map(function (p) {
+      var pal = function (t) { return norm(t).split(/[^a-z0-9]+/).filter(Boolean); };
+      p._i = [[pal(p.tipo), 5], [pal(p.modelo), 5], [pal((p.etiquetas || []).join(" ")), 4], [pal(p.marca), 3], [pal(p.categoria), 3],
+              [pal(p.material), 2], [pal(p.contenido), 2], [pal(p.descripcion), 1], [[String(p.codigo)], 6]];
+      return p;
+    });
+  }).catch(function () { datos = []; });
+
+  function puntos(p, t) {
+    var mejor = 0, num = /^\d+$/.test(t), r = t.length > 3 ? t.replace(/s$/, "") : t;
+    p._i.forEach(function (c) {
+      c[0].forEach(function (w) {
+        var w2 = w.length > 3 ? w.replace(/s$/, "") : w;
+        var ok = num ? w === t : (w2.indexOf(r) === 0 || (w2.length >= 4 && r.indexOf(w2) === 0));
+        if (ok && c[1] > mejor) mejor = c[1];
+      });
+    });
+    return mejor;
+  }
+  var STOP = ["para", "de", "del", "con", "sin", "el", "la", "los", "las", "un", "una", "y", "o", "en", "a", "por", "al", "que"];
+  function buscar(texto) {
+    var tokens = norm(texto).split(/[^a-z0-9]+/).filter(Boolean), todos = [], algunos = [];
+    var clave = tokens.filter(function (t) { return STOP.indexOf(t) < 0; }); if (clave.length) tokens = clave;
+    if (!tokens.length) return { items: [], parcial: false };
+    datos.forEach(function (p) {
+      var pts = tokens.map(function (t) { return puntos(p, t); }), suma = 0, cuantos = 0;
+      pts.forEach(function (x) { if (x) { suma += x; cuantos++; } });
+      if (cuantos === tokens.length) todos.push([p, suma]); else if (cuantos) algunos.push([p, suma + cuantos * 10]);
+    });
+    var ord = function (a) { return a.sort(function (x, y) { return ((x[0].estado || "disponible") === "disponible" ? 0 : 1) - ((y[0].estado || "disponible") === "disponible" ? 0 : 1) || y[1] - x[1]; }).map(function (x) { return x[0]; }); };
+    return todos.length ? { items: ord(todos).slice(0, 30), parcial: false } : { items: ord(algunos).slice(0, 12), parcial: true };
+  }
+
+  /* ============ PIEZAS DE INTERFAZ ============ */
+  function fila(tag, attrs, l, r, ico) {
+    return "<" + tag + " class=\"fila" + (r == null ? " simple" : "") + "\" " + attrs + "><span class=\"l\">" + esc(l) + "</span>" +
+      (r == null ? "" : "<span class=\"v\"></span><span class=\"r\">" + esc(r) + "</span>") + (ico || ICO.chev) + "</" + tag + ">";
+  }
+  function precio(n) {
+    var s = Number(n).toFixed(2).split(".");
+    return "<span>$</span><b>" + Number(s[0]).toLocaleString("es-MX") + "</b><span>." + s[1] + "</span>";
+  }
+  function ficha(p) {
+    var foto = p.fotos ? "<img src=\"" + IMG.base + p.codigo + "/" + p.codigo + "-1." + IMG.ext + "?tr=w-300\" alt=\"" + esc(p.tipo) + "\" loading=\"lazy\">" : "<div class=\"sf\"></div>";
+    return "<a class=\"ficha\" href=\"articulo.html?codigo=" + esc(p.codigo) + "\">" + foto + "<div class=\"tx\"><div class=\"t\">" + esc(frase(p.tipo)) + "</div>" +
+      "<div class=\"m\">" + esc(frase(p.modelo)) + (p.marca ? "&nbsp; " + esc(frase(p.marca)) : "") + "</div>" +
+      "<div class=\"p\">" + precio(p.precio) + "</div></div><span class=\"ver\">ver artículo</span></a>";
+  }
+
+  function vistaMenu() {
+    var n = carritoN(), hay = datos.filter(function (p) { return p.fotos && (p.estado || "disponible") === "disponible"; });
+    var o = [
+      fila("button", "type=\"button\" data-sec=\"cristaleria\"", SECCIONES.cristaleria.nombre, SECCIONES.cristaleria.ejemplo),
+      fila("button", "type=\"button\" data-sec=\"cocina\"", SECCIONES.cocina.nombre, SECCIONES.cocina.ejemplo),
+      fila("a", "href=\"" + WHATSAPP + "\" target=\"_blank\" rel=\"noopener\"", "contacto", "escríbenos ahora"),
+      fila("a", "href=\"carrito.html\"", "carrito", n ? n + (n === 1 ? " artículo" : " artículos") : "sin artículos")
+    ];
+    if (hay.length) o.push(ficha(azar(hay)));
+    return { html: o, clase: "cae", salida: "fuera-arriba" };
+  }
+  function vistaSeccion(id) {
+    return { html: SECCIONES[id].items.map(function (i) { return fila("a", "href=\"categoria.html?c=" + i[0] + "\"", i[1], i[2]); }), clase: "cae", salida: "fuera-arriba" };
+  }
+  function vistaSugerencias() {
+    return { html: mezclar(SUGERENCIAS).slice(0, 4).map(function (s) { return fila("button", "type=\"button\" data-q=\"" + esc(s) + "\"", s, null, ICO.flecha); }), clase: "cae", salida: "fuera-arriba" };
+  }
+  function vistaResultados(texto) {
+    var r = buscar(texto), o = [];
+    if (!r.items.length) {
+      o.push("<div class=\"vacio\">No encontramos «" + esc(texto) + "». Prueba con otra palabra o elige una sugerencia.</div>");
+      mezclar(SUGERENCIAS).slice(0, 2).forEach(function (s) { o.push(fila("button", "type=\"button\" data-q=\"" + esc(s) + "\"", s, null, ICO.flecha)); });
+      return { html: o, clase: "cae", salida: "fuera-arriba" };
     }
-  } catch (e) {
-    semilla = "oswo";
+    if (r.parcial) o.push("<div class=\"nota\">No encontramos todo lo que escribiste; esto es lo más parecido.</div>");
+    return { html: o.concat(r.items.map(ficha)), clase: "der", salida: "fuera-izq" };
   }
 
-  // ELEGIR UNA FRASE DIFERENTE CADA DÍA
-  const fechaClave = ahora.getFullYear() + "-" + String(mes).padStart(2, "0") + "-" + String(fecha).padStart(2, "0");
-  const textoSemilla = semilla + fechaClave;
-  let hash = 0;
-  for (let i = 0; i < textoSemilla.length; i++) {
-    hash = ((hash << 5) - hash) + textoSemilla.charCodeAt(i);
-    hash |= 0;
+  /* ============ TRANSICIONES ============ */
+  var estado = "inicio", turno = 0, salidaActual = "fuera-arriba";
+  async function mostrar(vista) {
+    var mi = ++turno;
+    if (!inicio.hidden) { inicio.classList.add("sale"); await pausa(500); if (mi !== turno) return; inicio.hidden = true; }
+    var hijos = panel.children;
+    if (hijos.length) {
+      for (var i = 0; i < hijos.length; i++) { hijos[i].classList.add(salidaActual); hijos[i].style.animationDelay = Math.min(i * 40, 240) + "ms"; }
+      await pausa(Math.min(hijos.length * 40, 240) + 360); if (mi !== turno) return;
+    }
+    panel.innerHTML = "";
+    if (!vista) {
+      inicio.hidden = false; inicio.classList.remove("sale");
+      inicio.querySelectorAll("h1,p").forEach(function (e) { e.style.animation = "none"; void e.offsetWidth; e.style.animation = ""; });
+      return;
+    }
+    panel.innerHTML = vista.html.join(""); salidaActual = vista.salida;
+    Array.prototype.forEach.call(panel.children, function (el, i) { el.classList.add(vista.clase); el.style.animationDelay = Math.min(i * 80, 800) + "ms"; });
   }
-  const indice = Math.abs(hash) % mensajes.length;
-
-  // MENSAJE DEL DÍA
-  let frase = especial || mensajes[indice];
-  if (!especial && (dia === 0 || dia === 6)) {
-    frase = dias[dia];
+  function irInicio() { estado = "inicio"; $("logo").setAttribute("aria-expanded", "false"); q.blur(); return mostrar(null); }
+  function irMenu() { estado = "menu"; $("logo").setAttribute("aria-expanded", "true"); q.blur(); return listo.then(function () { return mostrar(vistaMenu()); }); }
+  function irSeccion(id) { estado = "seccion"; return mostrar(vistaSeccion(id)); }
+  function irSugerencias() { estado = "buscar"; $("logo").setAttribute("aria-expanded", "false"); return mostrar(vistaSugerencias()); }
+  function irBuscar(texto) {
+    texto = String(texto || "").trim(); if (!texto) return;
+    q.value = texto; q.blur(); estado = "resultados"; $("logo").setAttribute("aria-expanded", "false");
+    return listo.then(function () { return mostrar(vistaResultados(texto)); });
   }
 
-  // FECHA ACTUAL (solo la primera letra en mayúscula)
-  let fechaTexto = ahora.toLocaleDateString("es-MX", { weekday: "long", day: "numeric", month: "long" });
-  fechaTexto = fechaTexto.charAt(0).toUpperCase() + fechaTexto.slice(1);
-
-  // MOSTRAR CONTENIDO
-  document.getElementById("oswo-saludo").textContent = saludo;
-  document.getElementById("oswo-frase").textContent = frase.replace(/([.!?])\s+(?=[A-ZÁÉÍÓÚÜÑ¡¿])/g, "$1\n");
-  document.getElementById("oswo-fecha").textContent = fechaTexto;
+  /* ============ EVENTOS ============ */
+  $("logo").addEventListener("click", function () { if (estado === "menu") { q.value = ""; irInicio(); } else irMenu(); });
+  q.addEventListener("focus", function () { if (estado === "inicio" || estado === "menu" || estado === "seccion") irSugerencias(); else if (estado === "resultados") q.select(); });
+  $("form").addEventListener("submit", function (e) { e.preventDefault(); irBuscar(q.value); });
+  panel.addEventListener("click", function (e) {
+    var b = e.target.closest("[data-sec],[data-q]"); if (!b) return;
+    if (b.dataset.sec) irSeccion(b.dataset.sec); else irBuscar(b.dataset.q);
+  });
+  document.addEventListener("keydown", function (e) { if (e.key === "Escape" && estado !== "inicio") { q.value = ""; irInicio(); } });
+  window.addEventListener("pageshow", pintarCarro);
+  pintarCarro();
 })();
 </script>
 </body>
