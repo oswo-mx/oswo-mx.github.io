@@ -13,95 +13,101 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;600&display=swap" rel="stylesheet">
 <style>
-  /* ===== Fondos: pon aquí las URLs vertical y horizontal ===== */
+  /* ===== Fondo: por ahora blanco. Cuando elijas imagen, pon aquí las URLs ===== */
   :root {
-    --fondo-v: url("https://ik.imagekit.io/oswo/fondo1.webp?updatedAt=1796761527261");
-    --fondo-h: url("https://ik.imagekit.io/oswo/fondo1.webp?updatedAt=1796761527261");
-    --velo: .35;
-    --azul: #0071c4;
-    --cristal: rgba(30, 30, 30, .22);
-    --borde: 2px solid rgba(255, 255, 255, .85);
-    --radio: 12px;
+    --fondo-v: none; --fondo-h: none; --velo: 0;
+    --azul: #0071c4; --gris: #666666;
+    --cristal: rgba(255, 255, 255, .78);
+    --borde: 1px solid rgba(255, 255, 255, .95);
+    --sombra: 0 4px 18px rgba(0, 0, 0, .07);
+    --sombra-h: 0 8px 26px rgba(0, 0, 0, .13);
+    --radio: 14px; --ancho: 920px;
   }
   * { box-sizing: border-box; margin: 0; -webkit-tap-highlight-color: transparent; }
-  html { background: #1b2630; overflow-x: hidden; }
-  body { font-family: 'Fredoka', system-ui, sans-serif; font-weight: 400; color: #fff; min-height: 100vh; min-height: 100svh; overflow-x: hidden; overflow-x: clip; max-width: 100%; }
+  html { background: #fff; overflow-x: hidden; }
+  body { font-family: 'Fredoka', system-ui, sans-serif; font-weight: 400; font-size: 15px; letter-spacing: .3px; color: var(--gris); text-transform: uppercase; min-height: 100vh; min-height: 100svh; overflow-x: hidden; overflow-x: clip; max-width: 100%; }
   a { color: inherit; text-decoration: none; }
-  button { font: inherit; color: inherit; background: none; border: 0; cursor: pointer; }
-  :focus-visible { outline: 3px solid #fff; outline-offset: 3px; }
+  button { font: inherit; color: inherit; text-transform: inherit; letter-spacing: inherit; background: none; border: 0; cursor: pointer; }
+  :focus-visible { outline: 2px solid var(--azul); outline-offset: 3px; }
 
-  .fondo { position: fixed; top: 0; left: 0; width: 100%; height: 100vh; height: 100lvh; z-index: -1; background: var(--fondo-h) center / cover no-repeat; }
+  .fondo { position: fixed; top: 0; left: 0; width: 100%; height: 100vh; height: 100lvh; z-index: -1; background: #fff var(--fondo-h) center / cover no-repeat; }
   @media (orientation: portrait) { .fondo { background-image: var(--fondo-v); } }
   .fondo::after { content: ""; position: absolute; inset: 0; background: #000; opacity: var(--velo); }
 
   .barra {
     position: fixed; z-index: 30; top: calc(env(safe-area-inset-top, 0px) + 14px); left: 50%;
-    width: min(calc(100% - 28px), 560px); height: 60px; transform: translateX(-50%);
-    display: flex; align-items: center; gap: 12px; padding: 0 16px;
-    background: rgba(255, 255, 255, .2); border: var(--borde); border-radius: var(--radio);
+    width: min(calc(100% - 28px), var(--ancho)); height: 58px; transform: translateX(-50%);
+    display: flex; align-items: center; gap: 10px; padding: 0 18px;
+    background: var(--cristal); border: var(--borde); border-radius: var(--radio); box-shadow: var(--sombra);
     -webkit-backdrop-filter: blur(18px); backdrop-filter: blur(18px);
   }
-  .logo-btn img { display: block; height: 30px; width: auto; }
-  .div { width: 1px; height: 46px; background: rgba(255, 255, 255, .9); flex: none; }
-  .buscador { flex: 1; display: flex; align-items: center; gap: 8px; min-width: 0; }
-  .buscador input { flex: 1; min-width: 0; background: none; border: 0; outline: 0; color: #fff; font: inherit; font-size: 19px; }
-  .buscador .ph { flex: 1; font-size: 19px; }
-  .buscador input::placeholder { color: #fff; opacity: 1; }
-  .buscador input::-webkit-search-cancel-button { display: none; }
-  .buscador button { display: flex; padding: 6px; }
-  .ico { width: 26px; height: 26px; fill: none; stroke: #fff; stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; flex: none; }
+  .logo-btn { display: flex; flex: none; }
+  .logo-btn img { display: block; height: 24px; width: auto; }
+  .buscador { flex: 1; display: flex; align-items: center; justify-content: flex-end; height: 100%; min-width: 0; }
+  .ico { width: 24px; height: 24px; fill: none; stroke: #7a7a7a; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; flex: none; }
 
-  .pagina { width: min(calc(100% - 28px), 560px); margin: 0 auto; padding: calc(env(safe-area-inset-top, 0px) + 86px) 0 110px; display: flex; flex-direction: column; gap: 12px; }
-  .caja { background: var(--cristal); border: var(--borde); border-radius: var(--radio); padding: 16px 20px; -webkit-backdrop-filter: blur(18px); backdrop-filter: blur(18px); }
-  .caja h2 { font-size: 24px; font-weight: 400; margin-bottom: 10px; }
-  .t { font-size: 27px; line-height: 1.1; } .t .cod { margin-right: 8px; font-size: .8em; }
-  .m { font-size: 15px; margin-top: 3px; overflow-wrap: anywhere; }
-  .p { margin-top: 10px; display: flex; align-items: baseline; gap: 6px; line-height: 1; }
-  .p b { font-size: 32px; font-weight: 400; } .p span { font-size: 17px; } .p small { font-size: 14px; }
-  .txt { font-size: 18px; line-height: 1.35; overflow-wrap: anywhere; }
-  .txt + .txt { margin-top: 10px; }
-  .txt a { text-decoration: underline; }
-  .desc { white-space: pre-line; }
+  .pagina { width: min(calc(100% - 28px), var(--ancho)); margin: 0 auto; padding: calc(env(safe-area-inset-top, 0px) + 82px) 0 120px; }
+  .linea { position: relative; width: 88%; margin: 0 auto 22px; padding: 10px 0 12px; min-height: 46px; text-align: center; font-size: 16px; }
+  .linea::after { content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 1px; background: #cfcfcf; transform: scaleX(0); transition: transform .9s cubic-bezier(.22, 1, .36, 1); }
+  .linea.on::after { transform: scaleX(1); }
+  .linea span { display: inline-block; opacity: 0; transform: translateY(10px); transition: opacity .35s ease, transform .35s ease; }
+  .linea.ok span { opacity: 1; transform: none; transition: opacity .8s ease, transform .9s cubic-bezier(.22, 1, .36, 1); }
+
+  .art { display: flex; flex-direction: column; gap: 14px; }
+  .caja, .btn, .marco { background: var(--cristal); border: var(--borde); border-radius: var(--radio); box-shadow: var(--sombra); -webkit-backdrop-filter: blur(18px); backdrop-filter: blur(18px); }
+  .caja { padding: 16px 18px; }
+  .caja h2 { font-size: 15px; font-weight: 400; margin-bottom: 12px; }
+  .t { font-size: 20px; line-height: 1.15; overflow-wrap: anywhere; } .t .cod { margin-right: 8px; font-size: .7em; }
+  .m { font-size: 12px; margin-top: 5px; line-height: 1.35; overflow-wrap: anywhere; }
+  .p { margin-top: 12px; display: flex; align-items: baseline; gap: 2px; line-height: 1; }
+  .p b { font-size: 28px; font-weight: 400; } .p span { font-size: 15px; } .p small { font-size: 13px; margin-left: 6px; }
+  .txt { font-size: 13px; line-height: 1.45; overflow-wrap: anywhere; } .txt + .txt { margin-top: 9px; }
+  .txt a { text-decoration: underline; } .desc { white-space: pre-line; }
 
   .cot { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; align-items: center; }
   .ctrl { display: flex; flex-direction: column; gap: 8px; }
-  .ctrl input, .ctrl button { height: 52px; width: 100%; text-align: center; font: inherit; font-size: 22px; color: #fff; background: rgba(255,255,255,.1); border: var(--borde); border-radius: var(--radio); outline: 0; -moz-appearance: textfield; }
+  .ctrl input, .ctrl button { height: 46px; width: 100%; text-align: center; font: inherit; font-size: 20px; color: var(--gris); background: rgba(255, 255, 255, .6); border: var(--borde); border-radius: 12px; box-shadow: var(--sombra); outline: 0; -moz-appearance: textfield; }
   .ctrl input::-webkit-outer-spin-button, .ctrl input::-webkit-inner-spin-button { -webkit-appearance: none; margin: 0; }
-  .tot { text-align: center; font-size: 22px; }
-  .tot .n { margin-top: 6px; line-height: 1; } .tot .n b { font-size: 34px; font-weight: 400; } .tot .n span { font-size: 17px; }
-  .tot .peq { margin-top: 8px; font-size: 14px; opacity: .9; }
+  .ctrl input:focus-visible, .ctrl button:focus-visible { outline: 2px solid var(--azul); }
+  .tot { text-align: center; font-size: 14px; }
+  .tot .n { margin-top: 8px; line-height: 1; } .tot .n b { font-size: 28px; font-weight: 400; } .tot .n span { font-size: 15px; }
+  .tot .peq { margin-top: 8px; font-size: 11px; line-height: 1.3; }
 
-  .btn { display: flex; align-items: center; justify-content: center; width: 100%; min-height: 58px; padding: 0 16px; font-size: 22px; background: var(--cristal); border: var(--borde); border-radius: var(--radio); -webkit-backdrop-filter: blur(18px); backdrop-filter: blur(18px); transition: box-shadow .25s ease; }
-  @media (hover: hover) { .btn:hover { box-shadow: 0 0 14px rgba(255, 255, 255, .6); } }
-  .btn:focus-visible { box-shadow: 0 0 14px rgba(255, 255, 255, .6); }
+  .btn { display: flex; align-items: center; justify-content: center; width: 100%; min-height: 54px; padding: 0 16px; font-size: 15px; text-align: center; transition: box-shadow .25s ease; }
+  @media (hover: hover) { .btn:hover { box-shadow: var(--sombra-h); } }
+  .btn:focus-visible { box-shadow: var(--sombra-h); }
 
   /* Carrusel (tu código, con fotos desde ImageKit) */
-  .marco { border: var(--borde); border-radius: var(--radio); overflow: hidden; }
-  .sf { aspect-ratio: 1; display: flex; align-items: center; justify-content: center; color: #8a97a3; font-size: 20px; }
+  .marco { overflow: hidden; }
   .carousel-container { position: relative; width: 100%; aspect-ratio: 1 / 1; display: grid; overflow: hidden; background: rgba(255, 255, 255, .14); }
   .carousel-item { grid-area: 1 / 1; opacity: 0; transition: opacity 1.2s ease-in-out; z-index: 0; }
   .carousel-item.active { opacity: 1; z-index: 1; }
   .carousel-item img { display: block; width: 100%; height: 100%; object-fit: contain; opacity: 0; transition: opacity .6s ease; }
   .carousel-item img.ok { opacity: 1; }
+  .sf { aspect-ratio: 1; display: flex; align-items: center; justify-content: center; background: #e6e6e6; color: #aaa; font-size: 14px; }
   .carousel-controls { position: absolute; bottom: 12px; left: 12px; display: flex; gap: 6px; z-index: 3; }
   .carousel-btn { width: 44px; height: 44px; border-radius: 6px; border: 1px solid rgba(102, 102, 102, 0.35); background: rgba(255, 255, 255, 0.6); backdrop-filter: blur(6px); -webkit-backdrop-filter: blur(6px); color: #666666; display: flex; align-items: center; justify-content: center; transition: background .2s ease, border-color .2s ease; }
   .carousel-btn svg { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 2.5; stroke-linecap: round; stroke-linejoin: round; }
   .carousel-btn:hover, .carousel-btn:active { background: rgba(255, 255, 255, 0.9); border-color: #0071c4; color: #0071c4; }
 
-  .carro { position: fixed; z-index: 30; left: 18px; bottom: calc(env(safe-area-inset-bottom, 0px) + 22px); width: 52px; height: 52px; display: flex; align-items: center; justify-content: center; }
+  .carro { position: fixed; z-index: 30; left: 16px; bottom: calc(env(safe-area-inset-bottom, 0px) + 22px); width: 54px; height: 54px; display: flex; align-items: center; justify-content: center; background: var(--cristal); border: var(--borde); border-radius: 12px; box-shadow: var(--sombra); -webkit-backdrop-filter: blur(18px); backdrop-filter: blur(18px); }
   .carro[hidden] { display: none; }
-  .carro .ico { width: 44px; height: 44px; filter: drop-shadow(0 2px 4px rgba(0,0,0,.4)); }
-  .carro b { position: absolute; top: -4px; left: 6px; min-width: 26px; height: 26px; padding: 0 6px; border-radius: 13px; background: var(--azul); color: #fff; font-size: 15px; font-weight: 600; display: flex; align-items: center; justify-content: center; }
+  .carro .ico { width: 30px; height: 30px; }
+  .carro b { position: absolute; top: -8px; right: -8px; min-width: 24px; height: 24px; padding: 0 6px; border-radius: 12px; background: var(--azul); color: #fff; font-size: 13px; font-weight: 600; display: flex; align-items: center; justify-content: center; }
 
-  /* Transición suave entre páginas: la barra se queda y el contenido entra como cortina */
-  @view-transition { navigation: auto; }
-  .barra { view-transition-name: barra; }
-  ::view-transition-old(root) { animation: none; }
-  ::view-transition-new(root) { animation: cortina .6s cubic-bezier(.4, 0, .2, 1) both; }
-  @keyframes cortina { from { clip-path: inset(0 0 0 100%); } to { clip-path: inset(0); } }
-  @media (prefers-reduced-motion: reduce) { ::view-transition-new(root) { animation: none; } }
-  @keyframes sube { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: none; } }
-  .pagina > * { animation: sube .5s cubic-bezier(.22, 1, .36, 1) both; }
+  @media (min-width: 900px) {
+    .barra { height: 68px; top: 22px; } .logo-btn img { height: 30px; } .pagina { padding-top: 108px; }
+    .art { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 14px 18px; align-items: start; }
+    .art > .marco { grid-column: 1; grid-row: 1 / span 8; position: sticky; top: 108px; }
+    .art > :not(.marco) { grid-column: 2; }
+  }
+  @media (min-width: 1100px) { .carro { top: 26px; bottom: auto; left: auto; right: max(20px, calc((100vw - var(--ancho)) / 2 - 300px)); width: 62px; height: 62px; } }
+
+  /* Animaciones: entran desde abajo una tras otra; salen hacia abajo empezando por la de abajo */
+  @keyframes entra-abajo { from { opacity: 0; transform: translateY(30px); } to { opacity: 1; transform: none; } }
+  @keyframes sale-abajo { to { opacity: 0; transform: translateY(30px); } }
+  .entra-abajo { animation: entra-abajo .6s cubic-bezier(.22, 1, .36, 1) both; }
+  .sale-abajo { animation: sale-abajo .35s ease forwards; }
   @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation-duration: .01ms !important; animation-delay: 0s !important; transition: none !important; } }
 </style>
 </head>
@@ -111,11 +117,10 @@
 
 <header class="barra">
   <a class="logo-btn" href="index.html?menu=1" aria-label="Menú"><img src="https://ik.imagekit.io/oswo/logo%20oswo.png?updatedAt=1796721242894" alt="OSWO"></a>
-  <span class="div"></span>
-  <a class="buscador" href="index.html?buscar=1" aria-label="Buscar en el catálogo"><span class="ph">Buscar</span><svg class="ico" viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5 21 21"/></svg></a>
+  <a class="buscador" href="index.html?buscar=1" aria-label="Buscar en el catálogo"><svg class="ico" viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5 21 21"/></svg></a>
 </header>
 
-<main class="pagina" id="pagina"></main>
+<main class="pagina"><div class="linea" id="linea"><span id="linea-t"></span></div><div class="art" id="pagina"></div></main>
 <a class="carro" id="carro" href="carrito.html" aria-label="Ver carrito" hidden><svg class="ico" viewBox="0 0 24 24"><path d="M2.5 4h3l2.3 10.5h10.7L20.5 8H6.3"/><circle cx="9.5" cy="19" r="1.6"/><circle cx="17" cy="19" r="1.6"/></svg><b id="carro-n"></b></a>
 
 <script>
@@ -135,13 +140,27 @@
   var grande = function (n) { var s = Number(n).toFixed(2).split("."); return "<b>" + Number(s[0]).toLocaleString("es-MX") + "</b><span>." + s[1] + "</span>"; };
   var disp = function (p) { return p && (p.estado || "disponible") === "disponible"; };
 
+  var CATS = { vasos: ["Cristalería", "Vasos"], copas: ["Cristalería", "Copas"], jarras: ["Cristalería", "Jarras"], tarros: ["Cristalería", "Tarros"], servicio: ["Cristalería", "Servicio"], refractarios: ["Cristalería", "Refractarios"],
+    vajillas: ["Cocina", "Vajillas"], baterias: ["Cocina", "Baterías"], sartenes: ["Cocina", "Sartenes"], cacerolas: ["Cocina", "Cacerolas"], cubiertos: ["Cocina", "Cubiertos"], accesorios: ["Cocina", "Accesorios"] };
+  var RAPIDO = window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches;
+  var pausa = function (ms) { return new Promise(function (r) { setTimeout(r, RAPIDO ? 0 : ms); }); };
+  var lin = $("linea"), lt = $("linea-t"), tl = 0;
+  async function ponerLinea(t) {
+    var mi = ++tl; lin.classList.remove("ok");
+    await pausa(lt.textContent ? 380 : 0); if (mi !== tl) return;
+    lt.textContent = t; lin.classList.add("on", "ok");
+  }
+  /* Salida: las secciones bajan una tras otra, empezando por la de abajo, y luego se abre la otra página */
+  function salirA(url) {
+    var hijos = Array.prototype.slice.call($("pagina").children), n = hijos.length; lin.classList.remove("ok");
+    if (!n) { location.href = url; return; }
+    hijos.forEach(function (el, i) { el.classList.remove("entra-abajo"); el.classList.add("sale-abajo"); el.style.animationDelay = Math.min(n - 1 - i, 8) * 50 + "ms"; });
+    setTimeout(function () { location.href = url; }, RAPIDO ? 0 : Math.min(n - 1, 8) * 50 + 380);
+  }
   function leer() { try { return JSON.parse(localStorage.getItem("oswoCarrito") || "{}"); } catch (e) { return {}; } }
   function guardar(c) { try { localStorage.setItem("oswoCarrito", JSON.stringify(c)); } catch (e) {} pintarCarro(); }
   function pintarCarro() { var n = Object.keys(leer()).length; $("carro").hidden = !n; $("carro-n").textContent = n; }
 
-  /* Fondo según la hora (capa negra 25% a 50%) */
-  var ahora = new Date(), hr = ahora.getHours() + ahora.getMinutes() / 60, dd = Math.abs(hr - 13); dd = Math.min(dd, 24 - dd);
-  document.documentElement.style.setProperty("--velo", (0.25 + 0.25 * dd / 12).toFixed(2));
 
   /* ============ CARRUSEL ============ */
   function carrusel(urls) {
@@ -175,6 +194,7 @@
   function mostrar(p, todos) {
     var est = p.estado || "disponible", plural = p.unidad || "piezas", uni = plural.replace(/s$/, ""), h = "";
     document.title = frase(p.tipo) + " " + frase(p.modelo) + " | OSWO";
+    ponerLinea(CATS[p.categoria] ? CATS[p.categoria][0] + " · " + CATS[p.categoria][1] : "Artículo " + p.codigo);
 
     h += "<div class=\"marco\">" + (p.fotos
       ? "<div class=\"carousel-container\" id=\"main-carousel\"><div class=\"carousel-controls\">" +
@@ -221,7 +241,7 @@
       (p.descripcion ? "<div class=\"txt desc\">" + esc(frase(p.descripcion)) + "</div>" : "") + "</section>";
 
     $("pagina").innerHTML = h;
-    Array.prototype.forEach.call($("pagina").children, function (el, i) { el.style.animationDelay = (i * 60) + "ms"; });
+    Array.prototype.forEach.call($("pagina").children, function (el, i) { el.classList.add("entra-abajo"); el.style.animationDelay = Math.min(i, 10) * 80 + "ms"; });
 
     if (p.fotos) { var u = []; for (var i = 1; i <= p.fotos; i++) u.push(IMG.base + p.codigo + "/" + p.codigo + "-" + i + "." + IMG.ext + "?tr=w-900"); carrusel(u); }
 
@@ -253,10 +273,19 @@
     }
   }
 
-  function aviso(t) { $("pagina").innerHTML = "<div class=\"caja txt\">" + t + "</div>"; }
+  function aviso(t) { $("pagina").innerHTML = "<div class=\"caja txt entra-abajo\">" + t + "</div>"; }
   try { sessionStorage.setItem("oswoVisto", "1"); } catch (e) {}
   pintarCarro();
-  window.addEventListener("pageshow", pintarCarro);
+  window.addEventListener("pageshow", function (e) {
+    pintarCarro();
+    if (e.persisted) { Array.prototype.forEach.call($("pagina").children, function (el) { el.classList.remove("sale-abajo"); el.style.animationDelay = ""; }); lin.classList.add("ok"); }
+  });
+  document.addEventListener("click", function (e) {
+    var a = e.target.closest("a[href]");
+    if (!a || a.target === "_blank" || e.metaKey || e.ctrlKey || e.shiftKey || a.origin !== location.origin) return;
+    if (!a.closest(".barra, #pagina, .carro")) return;
+    e.preventDefault(); salirA(a.href);
+  });
   var codigo = new URLSearchParams(location.search).get("codigo");
   if (!codigo) { aviso("Elige un artículo desde la <a href=\"index.html?menu=1\"><u>página principal</u></a>."); return; }
   fetch("productos.json").then(function (r) { if (!r.ok) throw 0; return r.json(); }).then(function (datos) {
