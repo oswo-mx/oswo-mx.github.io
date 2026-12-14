@@ -44,7 +44,7 @@
     background: var(--cristal); border: var(--borde); border-radius: var(--radio); box-shadow: var(--sombra);
     -webkit-backdrop-filter: blur(18px); backdrop-filter: blur(18px);
   }
-  .barra.entra { animation: baja .7s cubic-bezier(.22, 1, .36, 1) both; }
+  .barra.entra { animation: baja .8s cubic-bezier(.22, 1, .36, 1) both; }
   .logo-btn { display: flex; flex: none; }
   .logo-btn img { display: block; height: 24px; width: auto; }
   .buscador { flex: 1; display: flex; align-items: center; min-width: 0; height: 100%; }
@@ -57,18 +57,21 @@
   /* Logo de la animación de inicio */
   .vuelo { display: none; position: fixed; inset: 0; z-index: 60; align-items: center; justify-content: center; pointer-events: none; }
   .pre .vuelo { display: flex; }
-  .vuelo img { width: min(240px, 56vw); height: auto; animation: aparece 1.2s cubic-bezier(.22, 1, .36, 1) both; }
+  .vuelo img { width: clamp(180px, 35vw, 380px); height: auto; animation: aparece 1.2s cubic-bezier(.16, 1, .3, 1) both; }
+  @media (max-width: 600px) { .vuelo img { width: clamp(150px, 55vw, 260px); } }
 
   /* Contenido */
   .pagina { width: min(calc(100% - 28px), var(--ancho)); margin: 0 auto; padding: calc(env(safe-area-inset-top, 0px) + 82px) 0 120px; }
-  .linea { width: 88%; margin: 0 auto 22px; padding: 10px 0 12px; min-height: 46px; text-align: center; font-size: 16px; border-bottom: 1px solid #cfcfcf; }
-  .linea span { display: inline-block; opacity: 0; transition: opacity .25s ease; }
-  .linea.ok span { opacity: 1; }
+  .linea { position: relative; width: 88%; margin: 0 auto 22px; padding: 10px 0 12px; min-height: 46px; text-align: center; font-size: 16px; }
+  .linea::after { content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 1px; background: #cfcfcf; transform: scaleX(0); transition: transform .9s cubic-bezier(.22, 1, .36, 1); }
+  .linea.on::after { transform: scaleX(1); }
+  .linea span { display: inline-block; opacity: 0; transform: translateY(10px); transition: opacity .35s ease, transform .35s ease; }
+  .linea.ok span { opacity: 1; transform: none; transition: opacity .8s ease, transform .9s cubic-bezier(.22, 1, .36, 1); }
 
   .panel { display: flex; flex-direction: column; gap: 12px; }
   .panel[data-v="fichas"] { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 420px), 1fr)); gap: 14px; }
   .fila, .ficha, .vacio { background: var(--cristal); border: var(--borde); border-radius: var(--radio); box-shadow: var(--sombra); -webkit-backdrop-filter: blur(18px); backdrop-filter: blur(18px); transition: box-shadow .25s ease; }
-  .fila { display: grid; grid-template-columns: minmax(80px, 34%) 1px 1fr 26px; align-items: center; gap: 14px; min-height: 58px; padding: 0 18px; width: 100%; text-align: left; font-size: 15px; }
+  .fila { display: grid; grid-template-columns: minmax(80px, 34%) 1px 1fr 26px; align-items: center; gap: 14px; min-height: 58px; padding: 0 18px; width: 100%; text-align: left; font-size: 15px; text-transform: lowercase; }
   .fila.simple { grid-template-columns: 1fr 26px; }
   .fila .l, .fila .r { min-width: 0; overflow-wrap: anywhere; }
   .fila .v { width: 1px; height: 30px; background: #d4d4d4; }
@@ -110,7 +113,7 @@
 
   /* Animaciones */
   @keyframes baja { from { opacity: 0; transform: translate(-50%, -22px); } to { opacity: 1; transform: translate(-50%, 0); } }
-  @keyframes aparece { from { opacity: 0; transform: scale(.9); } to { opacity: 1; transform: scale(1); } }
+  @keyframes aparece { from { opacity: 0; transform: scale(.45); } to { opacity: 1; transform: scale(1); } }
   @keyframes entra-abajo { from { opacity: 0; transform: translateY(30px); } to { opacity: 1; transform: none; } }
   @keyframes sale-abajo { to { opacity: 0; transform: translateY(30px); } }
   .entra-abajo { animation: entra-abajo .6s cubic-bezier(.22, 1, .36, 1) both; }
@@ -319,8 +322,8 @@
   var estado = "inicio", turno = 0, tl = 0;
   async function ponerLinea(t) {
     var mi = ++tl; lin.classList.remove("ok");
-    await pausa(lt.textContent ? 230 : 0); if (mi !== tl) return;
-    lt.textContent = t; lin.classList.add("ok");
+    await pausa(lt.textContent ? 380 : 0); if (mi !== tl) return;
+    lt.textContent = t; lin.classList.add("on", "ok");
   }
   function mostrarInicio() {
     var t0 = turno, frase = function () { ponerLinea(azar(FRASES[GRUPO])); };
@@ -363,8 +366,8 @@
       if (!img.animate) { fin(); return; }
       var dx = (b.left + b.width / 2) - (a.left + a.width / 2), dy = (b.top + b.height / 2) - (a.top + a.height / 2), s = b.width / a.width;
       img.style.animation = "none"; img.style.opacity = 1;
-      img.animate([{ transform: "translate(0,0) scale(1)" }, { transform: "translate(" + dx + "px," + dy + "px) scale(" + s + ")" }], { duration: 650, easing: "cubic-bezier(.65,0,.35,1)", fill: "forwards" }).onfinish = fin;
-    }, 2000);
+      img.animate([{ transform: "translate(0,0) scale(1)" }, { transform: "translate(" + dx + "px," + dy + "px) scale(" + s + ")" }], { duration: 800, easing: "cubic-bezier(.65,0,.25,1)", fill: "forwards" }).onfinish = fin;
+    }, 3200);
   }
 
   /* ============ EVENTOS ============ */
