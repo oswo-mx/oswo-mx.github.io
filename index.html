@@ -29,7 +29,7 @@
   html { background: #fff; overflow-x: hidden; }
   body { font-family: 'Fredoka', system-ui, sans-serif; font-weight: 400; font-size: 15px; letter-spacing: .3px; color: var(--gris); text-transform: uppercase; min-height: 100vh; min-height: 100svh; overflow-x: hidden; overflow-x: clip; max-width: 100%; }
   a { color: inherit; text-decoration: none; }
-  button { font: inherit; color: inherit; background: none; border: 0; cursor: pointer; }
+  button { font: inherit; color: inherit; text-transform: inherit; letter-spacing: inherit; background: none; border: 0; cursor: pointer; }
   :focus-visible { outline: 2px solid var(--azul); outline-offset: 3px; }
 
   .fondo { position: fixed; top: 0; left: 0; width: 100%; height: 100vh; height: 100lvh; z-index: -1; background: #fff var(--fondo-h) center / cover no-repeat; }
@@ -71,7 +71,7 @@
   .panel { display: flex; flex-direction: column; gap: 12px; }
   .panel[data-v="fichas"] { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 420px), 1fr)); gap: 14px; }
   .fila, .ficha, .vacio { background: var(--cristal); border: var(--borde); border-radius: var(--radio); box-shadow: var(--sombra); -webkit-backdrop-filter: blur(18px); backdrop-filter: blur(18px); transition: box-shadow .25s ease; }
-  .fila { display: grid; grid-template-columns: minmax(max-content, 44%) 1px minmax(0, 1fr) 26px; align-items: center; gap: 12px; min-height: 58px; padding: 0 18px; width: 100%; text-align: left; font-size: 15px; }
+  .fila { display: grid; grid-template-columns: minmax(max-content, 44%) 1px minmax(0, 1fr) 26px; align-items: center; gap: 12px; min-height: 58px; padding: 0 18px; width: 100%; text-align: left; font-size: 15px; text-transform: uppercase; }
   .fila.simple { grid-template-columns: 1fr 26px; }
   .fila .l, .fila .r { min-width: 0; overflow-wrap: anywhere; }
   .fila .l { white-space: nowrap; } .fila .r { font-size: 13px; }
@@ -363,7 +363,7 @@
     setTimeout(function () {
       var a = img.getBoundingClientRect(), b = dest.getBoundingClientRect();
       var fin = function () { dest.style.visibility = ""; vuelo.remove(); html.classList.remove("pre"); mostrarInicio(); };
-      html.classList.remove("pre"); barra.classList.add("entra");
+      barra.classList.add("entra");
       if (!img.animate) { fin(); return; }
       var dx = (b.left + b.width / 2) - (a.left + a.width / 2), dy = (b.top + b.height / 2) - (a.top + a.height / 2), s = b.width / a.width;
       img.style.animation = "none"; img.style.opacity = 1;
