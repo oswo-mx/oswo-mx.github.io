@@ -4,9 +4,10 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, minimum-scale=1, viewport-fit=cover">
 <script>
-(function () { var h = document.documentElement;
-  if (/[?&](q|menu|buscar)\b/.test(location.search)) h.classList.add("directo");
-  try { if (sessionStorage.getItem("oswoVisto")) h.classList.add("vuelta"); } catch (e) {} })();
+(function () { var h = document.documentElement, p = location.search, directo = /[?&](q|menu|buscar)\b/.test(p), vuelta = false;
+  try { vuelta = !!sessionStorage.getItem("oswoVisto"); } catch (e) {}
+  if (directo) h.classList.add("directo"); if (vuelta) h.classList.add("vuelta");
+  if (!directo && !vuelta && !(window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches)) h.classList.add("pre"); })();
 </script>
 <title>OSWO | Cristalería y cocina</title>
 <meta name="description" content="Catálogo OSWO: cristalería y artículos de cocina y mesa en CDMX y Estado de México.">
@@ -14,125 +15,126 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;600&display=swap" rel="stylesheet">
 <style>
-  /* ===== Fondos: pon aquí las URLs vertical y horizontal ===== */
+  /* ===== Fondo: por ahora blanco. Cuando elijas imagen, pon aquí las URLs ===== */
   :root {
-    --fondo-v: url("https://ik.imagekit.io/oswo/fondo1.webp?updatedAt=1796761527261");
-    --fondo-h: url("https://ik.imagekit.io/oswo/fondo1.webp?updatedAt=1796761527261");
-    --velo: .35; /* lo calcula el script según la hora (25% a 50%) */
-    --azul: #0071c4;
-    --cristal: rgba(30, 30, 30, .22);
-    --borde: 2px solid rgba(255, 255, 255, .85);
-    --radio: 12px;
+    --fondo-v: none; --fondo-h: none; --velo: 0;
+    --azul: #0071c4; --gris: #666666;
+    --cristal: rgba(255, 255, 255, .78);
+    --borde: 1px solid rgba(255, 255, 255, .95);
+    --sombra: 0 4px 18px rgba(0, 0, 0, .07);
+    --sombra-h: 0 8px 26px rgba(0, 0, 0, .13);
+    --radio: 14px; --ancho: 920px; --foto: 120px;
   }
   * { box-sizing: border-box; margin: 0; -webkit-tap-highlight-color: transparent; }
-  html { background: #1b2630; overflow-x: hidden; }
-  body { font-family: 'Fredoka', system-ui, sans-serif; font-weight: 400; color: #fff; min-height: 100vh; min-height: 100svh; overflow-x: hidden; overflow-x: clip; max-width: 100%; }
+  html { background: #fff; overflow-x: hidden; }
+  body { font-family: 'Fredoka', system-ui, sans-serif; font-weight: 400; font-size: 15px; letter-spacing: .3px; color: var(--gris); text-transform: uppercase; min-height: 100vh; min-height: 100svh; overflow-x: hidden; overflow-x: clip; max-width: 100%; }
   a { color: inherit; text-decoration: none; }
   button { font: inherit; color: inherit; background: none; border: 0; cursor: pointer; }
-  :focus-visible { outline: 3px solid #fff; outline-offset: 3px; }
+  :focus-visible { outline: 2px solid var(--azul); outline-offset: 3px; }
 
-  .fondo { position: fixed; top: 0; left: 0; width: 100%; height: 100vh; height: 100lvh; z-index: -1; background: var(--fondo-h) center / cover no-repeat; }
+  .fondo { position: fixed; top: 0; left: 0; width: 100%; height: 100vh; height: 100lvh; z-index: -1; background: #fff var(--fondo-h) center / cover no-repeat; }
   @media (orientation: portrait) { .fondo { background-image: var(--fondo-v); } }
   .fondo::after { content: ""; position: absolute; inset: 0; background: #000; opacity: var(--velo); }
 
   /* Barra fija */
   .barra {
     position: fixed; z-index: 30; top: calc(env(safe-area-inset-top, 0px) + 14px); left: 50%;
-    width: min(calc(100% - 28px), 560px); height: 60px; transform: translateX(-50%);
-    display: flex; align-items: center; gap: 12px; padding: 0 16px;
-    background: rgba(255, 255, 255, .2); border: var(--borde); border-radius: var(--radio);
+    width: min(calc(100% - 28px), var(--ancho)); height: 58px; transform: translateX(-50%);
+    display: flex; align-items: center; gap: 10px; padding: 0 18px;
+    background: var(--cristal); border: var(--borde); border-radius: var(--radio); box-shadow: var(--sombra);
     -webkit-backdrop-filter: blur(18px); backdrop-filter: blur(18px);
-    animation: baja 1s cubic-bezier(.22, 1, .36, 1) both;
   }
-  .logo-btn img { display: block; height: 30px; width: auto; }
-  .div { width: 1px; height: 46px; background: rgba(255, 255, 255, .9); flex: none; }
-  .buscador { flex: 1; display: flex; align-items: center; gap: 8px; min-width: 0; }
-  .buscador input { flex: 1; min-width: 0; background: none; border: 0; outline: 0; color: #fff; font: inherit; font-size: 19px; }
-  .buscador input::placeholder { color: #fff; opacity: 1; }
+  .barra.entra { animation: baja .7s cubic-bezier(.22, 1, .36, 1) both; }
+  .logo-btn { display: flex; flex: none; }
+  .logo-btn img { display: block; height: 24px; width: auto; }
+  .buscador { flex: 1; display: flex; align-items: center; min-width: 0; height: 100%; }
+  .buscador input { flex: 1; min-width: 0; height: 100%; padding: 0 10px; background: none; border: 0; outline: 0; color: var(--gris); font: inherit; font-size: 16px; text-transform: uppercase; }
   .buscador input::-webkit-search-cancel-button { display: none; }
   .buscador button { display: flex; padding: 6px; }
-  .ico { width: 26px; height: 26px; fill: none; stroke: #fff; stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; flex: none; }
+  .ico { width: 24px; height: 24px; fill: none; stroke: #7a7a7a; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; flex: none; }
+  .pre .barra { opacity: 0; pointer-events: none; }
 
-  /* Saludo */
-  .inicio { position: fixed; left: 0; right: 0; top: 34%; z-index: 5; padding: 0 24px; text-align: center; text-shadow: 0 2px 8px rgba(0,0,0,.35); }
-  .inicio h1 { font-size: clamp(28px, 8vw, 42px); font-weight: 400; animation: sube 1.2s cubic-bezier(.22, 1, .36, 1) .8s both; }
-  .inicio p { margin: 30px auto 0; max-width: 520px; font-size: clamp(18px, 5vw, 25px); line-height: 1.3; animation: sube 1.2s cubic-bezier(.22, 1, .36, 1) 1.4s both; }
-  .inicio.sale h1, .inicio.sale p { animation: baja-sale .5s ease forwards; }
-  .inicio[hidden] { display: none; }
+  /* Logo de la animación de inicio */
+  .vuelo { display: none; position: fixed; inset: 0; z-index: 60; align-items: center; justify-content: center; pointer-events: none; }
+  .pre .vuelo { display: flex; }
+  .vuelo img { width: min(240px, 56vw); height: auto; animation: aparece 1.2s cubic-bezier(.22, 1, .36, 1) both; }
 
-  /* Panel de opciones y fichas */
-  .panel { width: min(calc(100% - 28px), 560px); margin: 0 auto; padding: calc(env(safe-area-inset-top, 0px) + 86px) 0 110px; display: flex; flex-direction: column; gap: 12px; }
-  .fila, .ficha, .vacio {
-    display: grid; align-items: center; background: var(--cristal); border: var(--borde); border-radius: var(--radio);
-    -webkit-backdrop-filter: blur(18px); backdrop-filter: blur(18px); transition: box-shadow .25s ease;
+  /* Contenido */
+  .pagina { width: min(calc(100% - 28px), var(--ancho)); margin: 0 auto; padding: calc(env(safe-area-inset-top, 0px) + 82px) 0 120px; }
+  .linea { width: 88%; margin: 0 auto 22px; padding: 10px 0 12px; min-height: 46px; text-align: center; font-size: 16px; border-bottom: 1px solid #cfcfcf; }
+  .linea span { display: inline-block; opacity: 0; transition: opacity .25s ease; }
+  .linea.ok span { opacity: 1; }
+
+  .panel { display: flex; flex-direction: column; gap: 12px; }
+  .panel[data-v="fichas"] { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 420px), 1fr)); gap: 14px; }
+  .fila, .ficha, .vacio { background: var(--cristal); border: var(--borde); border-radius: var(--radio); box-shadow: var(--sombra); -webkit-backdrop-filter: blur(18px); backdrop-filter: blur(18px); transition: box-shadow .25s ease; }
+  .fila { display: grid; grid-template-columns: minmax(80px, 34%) 1px 1fr 26px; align-items: center; gap: 14px; min-height: 58px; padding: 0 18px; width: 100%; text-align: left; font-size: 15px; }
+  .fila.simple { grid-template-columns: 1fr 26px; }
+  .fila .l, .fila .r { min-width: 0; overflow-wrap: anywhere; }
+  .fila .v { width: 1px; height: 30px; background: #d4d4d4; }
+  .fila .ico { width: 22px; height: 22px; }
+  .vacio { padding: 18px; font-size: 14px; line-height: 1.4; }
+
+  .ficha { position: relative; display: grid; grid-template-columns: var(--foto) 1fr; gap: 16px; align-items: stretch; padding: 12px; min-height: calc(var(--foto) + 24px); }
+  .ficha img, .ficha .sf { width: var(--foto); height: var(--foto); object-fit: cover; border-radius: 10px; background: #e6e6e6; }
+  .ficha .tx { display: flex; flex-direction: column; min-width: 0; }
+  .ficha .c { font-size: 13px; }
+  .ficha .t { margin-top: 2px; font-size: 16px; line-height: 1.15; overflow-wrap: anywhere; }
+  .ficha .m { margin-top: 6px; font-size: 11px; line-height: 1.35; overflow-wrap: anywhere; }
+  .ficha .p { margin-top: auto; display: flex; align-items: baseline; gap: 2px; line-height: 1; }
+  .ficha .p b { font-size: 26px; font-weight: 400; } .ficha .p span { font-size: 13px; }
+  .ficha .ojo { position: absolute; right: 14px; bottom: 12px; display: flex; }
+  .ficha .ojo .ico { width: 26px; height: 26px; stroke: #b0b0b0; }
+  .panel[data-v="filas"] .ficha { margin-top: 6px; }
+  @media (min-width: 900px) {
+    .barra { height: 68px; top: 22px; } .logo-btn img { height: 30px; } .pagina { padding-top: 108px; }
+    .panel[data-v="filas"] { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+    .panel[data-v="filas"] .ficha, .vacio { grid-column: 1 / -1; }
   }
-  .fila { grid-template-columns: minmax(80px, 34%) 1px 1fr 28px; gap: 14px; min-height: 62px; padding: 0 16px; text-align: left; width: 100%; font-size: 19px; }
-  .fila.simple { grid-template-columns: 1fr 28px; }
-  .fila .l { min-width: 0; overflow-wrap: anywhere; }
-  .fila .v { width: 1px; height: 46px; background: rgba(255, 255, 255, .9); }
-  .fila .r { min-width: 0; overflow-wrap: anywhere; }
-  .fila .ico { width: 24px; height: 24px; stroke-width: 2.6; }
-  .vacio { padding: 18px; font-size: 17px; line-height: 1.3; }
-  .nota { padding: 0 6px; font-size: 15px; opacity: .9; text-shadow: 0 1px 4px rgba(0,0,0,.4); }
+  @media (hover: hover) { .fila:hover, .ficha:hover { box-shadow: var(--sombra-h); } }
+  .fila:focus-visible, .ficha:focus-visible { box-shadow: var(--sombra-h); }
 
-  .ficha { position: relative; grid-template-columns: 104px 1fr; gap: 14px; padding: 8px; min-height: 120px; align-items: stretch; }
-  .ficha img, .ficha .sf { width: 104px; height: 104px; object-fit: cover; border-radius: 8px; background: rgba(255, 255, 255, .25); }
-  .ficha .tx { display: flex; flex-direction: column; min-width: 0; padding: 2px 4px 2px 0; }
-  .ficha .t { font-size: 19px; line-height: 1.15; overflow-wrap: anywhere; }
-  .ficha .m { font-size: 13px; opacity: .95; margin-top: 2px; overflow-wrap: anywhere; }
-  .ficha .p { margin-top: auto; display: flex; align-items: baseline; gap: 4px; line-height: 1; }
-  .ficha .p b { font-size: 24px; font-weight: 400; }
-  .ficha .p span { font-size: 13px; }
-  .ficha .ver { position: absolute; right: 14px; bottom: 10px; font-size: 13px; }
-  @media (hover: hover) { .fila:hover, .ficha:hover { box-shadow: 0 0 14px rgba(255, 255, 255, .6); } }
-  .fila:focus-visible, .ficha:focus-visible { box-shadow: 0 0 14px rgba(255, 255, 255, .6); }
-
-  /* Carrito flotante: solo con artículos */
-  .carro { position: fixed; z-index: 30; left: 18px; bottom: calc(env(safe-area-inset-bottom, 0px) + 22px); width: 52px; height: 52px; display: flex; align-items: center; justify-content: center; animation: sube .8s ease both; }
+  /* Carrito: abajo a la izquierda en móvil, arriba a la derecha en PC */
+  .carro { position: fixed; z-index: 30; left: 16px; bottom: calc(env(safe-area-inset-bottom, 0px) + 22px); width: 54px; height: 54px; display: flex; align-items: center; justify-content: center; background: var(--cristal); border: var(--borde); border-radius: 12px; box-shadow: var(--sombra); -webkit-backdrop-filter: blur(18px); backdrop-filter: blur(18px); animation: entra-abajo .6s ease both; }
   .carro[hidden] { display: none; }
-  .carro .ico { width: 44px; height: 44px; filter: drop-shadow(0 2px 4px rgba(0,0,0,.4)); }
-  .carro b { position: absolute; top: -4px; left: 6px; min-width: 26px; height: 26px; padding: 0 6px; border-radius: 13px; background: var(--azul); color: #fff; font-size: 15px; font-weight: 600; display: flex; align-items: center; justify-content: center; }
+  .carro .ico { width: 30px; height: 30px; }
+  .carro b { position: absolute; top: -8px; right: -8px; min-width: 24px; height: 24px; padding: 0 6px; border-radius: 12px; background: var(--azul); color: #fff; font-size: 13px; font-weight: 600; display: flex; align-items: center; justify-content: center; }
+  @media (min-width: 1100px) { .carro { top: 26px; bottom: auto; left: auto; right: max(20px, calc((100vw - var(--ancho)) / 2 - 300px)); width: 62px; height: 62px; } }
 
-  /* Transición suave entre páginas: la barra se queda y el contenido entra como cortina */
+  /* Transición suave entre páginas */
   @view-transition { navigation: auto; }
   .barra { view-transition-name: barra; }
   ::view-transition-old(root) { animation: none; }
   ::view-transition-new(root) { animation: cortina .6s cubic-bezier(.4, 0, .2, 1) both; }
   @keyframes cortina { from { clip-path: inset(0 0 0 100%); } to { clip-path: inset(0); } }
-  @media (prefers-reduced-motion: reduce) { ::view-transition-new(root) { animation: none; } }
-  .directo .inicio { display: none; }
-  .vuelta .barra { animation: none; }
 
   /* Animaciones */
-  @keyframes baja { from { opacity: 0; transform: translate(-50%, -18px); } to { opacity: 1; transform: translate(-50%, 0); } }
-  @keyframes sube { from { opacity: 0; transform: translateY(18px); } to { opacity: 1; transform: none; } }
-  @keyframes baja-sale { to { opacity: 0; transform: translateY(18px); } }
-  @keyframes cae { from { opacity: 0; transform: translateY(-16px); } to { opacity: 1; transform: none; } }
-  @keyframes arriba-sale { to { opacity: 0; transform: translateY(-14px); } }
-  @keyframes entra-der { from { opacity: 0; transform: translateX(70px); } to { opacity: 1; transform: none; } }
-  @keyframes sale-izq { to { opacity: 0; transform: translateX(-70px); } }
-  .cae { animation: cae .55s cubic-bezier(.22, 1, .36, 1) both; }
-  .der { animation: entra-der .6s cubic-bezier(.22, 1, .36, 1) both; }
-  .fuera-arriba { animation: arriba-sale .28s ease forwards; }
-  .fuera-izq { animation: sale-izq .35s ease forwards; }
-  @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation-duration: .01ms !important; animation-delay: 0s !important; transition: none !important; } }
+  @keyframes baja { from { opacity: 0; transform: translate(-50%, -22px); } to { opacity: 1; transform: translate(-50%, 0); } }
+  @keyframes aparece { from { opacity: 0; transform: scale(.9); } to { opacity: 1; transform: scale(1); } }
+  @keyframes entra-abajo { from { opacity: 0; transform: translateY(30px); } to { opacity: 1; transform: none; } }
+  @keyframes sale-abajo { to { opacity: 0; transform: translateY(30px); } }
+  .entra-abajo { animation: entra-abajo .6s cubic-bezier(.22, 1, .36, 1) both; }
+  .sale-abajo { animation: sale-abajo .35s ease forwards; }
+  @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation-duration: .01ms !important; animation-delay: 0s !important; transition: none !important; } ::view-transition-new(root) { animation: none; } }
 </style>
 </head>
 <body>
 
 <div class="fondo" role="presentation"></div>
+<div class="vuelo" id="vuelo" aria-hidden="true"><img src="https://ik.imagekit.io/oswo/logo%20oswo.png?updatedAt=1796721242894" alt=""></div>
 
-<header class="barra">
-  <button class="logo-btn" id="logo" type="button" aria-expanded="false" aria-label="Abrir menú"><img src="https://ik.imagekit.io/oswo/logo%20oswo.png?updatedAt=1796721242894" alt="OSWO"></button>
-  <span class="div"></span>
+<header class="barra" id="barra">
+  <button class="logo-btn" id="logo" type="button" aria-expanded="false" aria-label="Abrir menú"><img id="logo-img" src="https://ik.imagekit.io/oswo/logo%20oswo.png?updatedAt=1796721242894" alt="OSWO"></button>
   <form class="buscador" id="form" role="search">
-    <input id="q" type="search" placeholder="Buscar" autocomplete="off" enterkeyhint="search" aria-label="Buscar en el catálogo">
+    <input id="q" type="search" autocomplete="off" enterkeyhint="search" aria-label="Buscar en el catálogo">
     <button type="submit" aria-label="Buscar"><svg class="ico" viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5 21 21"/></svg></button>
   </form>
 </header>
 
-<section class="inicio" id="inicio"><h1 id="saludo"></h1><p id="frase"></p></section>
-<main class="panel" id="panel" aria-live="polite"></main>
+<main class="pagina">
+  <div class="linea" id="linea"><span id="linea-t"></span></div>
+  <div class="panel" id="panel" aria-live="polite"></div>
+</main>
 <a class="carro" id="carro" href="carrito.html" aria-label="Ver carrito" hidden><svg class="ico" viewBox="0 0 24 24"><path d="M2.5 4h3l2.3 10.5h10.7L20.5 8H6.3"/><circle cx="9.5" cy="19" r="1.6"/><circle cx="17" cy="19" r="1.6"/></svg><b id="carro-n"></b></a>
 
 <script>
@@ -141,44 +143,55 @@
   /* ============ CONFIGURACIÓN (editable) ============ */
   var IMG = { base: "https://ik.imagekit.io/oswo/", ext: "jpg" };
   var WHATSAPP = "https://wa.me/525521133250?text=Hola%20OSWO";
+  var CAPA_POR_HORA = false; /* pon true cuando uses imagen de fondo: capa negra de 25% a 50% según la hora */
+  var LINEAS_BUSCAR = ["¿Qué tienes en mente?", "¿Qué cocinas hoy?", "¿Qué se te antoja?"];
 
-  var FRASES = [
-    "Descubre nuestras novedades y equipa tu cocina hoy.",
-    "Encuentra el acompañante perfecto para cada receta.",
-    "Explora, elige y empieza a crear.",
-    "Explora nuestra colección y encuentra tu próxima herramienta favorita.",
-    "Descubre todo lo que tu cocina puede hacer.",
-    "Entra y encuentra la pieza que le faltaba a tu cocina.",
-    "Da el primer paso hacia comidas extraordinarias.",
-    "Ofertas frescas como tus ingredientes: ¡aprovecha hoy!",
-    "Precios irresistibles por tiempo limitado.",
-    "Compra ahora y cocina como profesional mañana.",
-    "No esperes más: tu cocina lo merece.",
-    "Descuentos calientes, recetas aún más ricas.",
-    "Equipa tu cocina sin vaciar tu bolsillo.",
-    "Cocina más rico y con menos esfuerzo: empieza aquí.",
-    "Compra inteligente, cocina feliz.",
-    "La herramienta correcta está a un clic de distancia.",
-    "Tu próxima receta estrella empieza en este catálogo.",
-    "¿Antojo de cocinar algo nuevo? Nosotros ponemos los utensilios.",
-    "Entra, inspira tu cocina y déjate sorprender.",
-    "Aquí empiezan las mejores comidas de tu casa.",
-    "¿Buscas algo en especial? Encuéntralo aquí.",
-    "Escribe lo que necesitas y te lo mostramos.",
-    "Encuentra tu utensilio ideal en segundos.",
-    "Busca por nombre, categoría o antojo.",
-    "¿Qué cocina hoy? Búscalo y listo.",
-    "Cuéntanos qué buscas, nosotros lo encontramos.",
-    "Tu utensilio perfecto está a una búsqueda de distancia.",
-    "Desde una espátula hasta una cafetera: escríbelo y aparece.",
-    "Busca antes que se agote: ¡las ofertas vuelan!",
-    "Encuentra hoy tu oferta favorita.",
-    "Escribe, descubre y ahorra.",
-    "¿Ofertas, novedades o lo esencial? Busca y compara.",
-    "No lo pienses tanto, solo búscalo.",
-    "Si lo imaginas cocinando, aquí lo encuentras.",
-    "Dinos qué te falta en la cocina."
-  ];
+  /* Frases de la línea bajo la barra: tres grupos según el horario (edítalos libremente).
+     Mañana: 5:00 a 11:59 · Tarde: 12:00 a 18:59 · Noche: 19:00 a 4:59 */
+  var FRASES = {
+    manana: [
+      "Descubre nuestras novedades y equipa tu cocina hoy.",
+      "Explora, elige y empieza a crear.",
+      "Descubre todo lo que tu cocina puede hacer.",
+      "Entra y encuentra la pieza que le faltaba a tu cocina.",
+      "Da el primer paso hacia comidas extraordinarias.",
+      "Cocina más rico y con menos esfuerzo: empieza aquí.",
+      "Aquí empiezan las mejores comidas de tu casa.",
+      "¿Buscas algo en especial? Encuéntralo aquí.",
+      "Escribe lo que necesitas y te lo mostramos.",
+      "Encuentra tu utensilio ideal en segundos.",
+      "Busca por nombre, categoría o antojo.",
+      "Encuentra hoy tu oferta favorita."
+    ],
+    tarde: [
+      "Encuentra el acompañante perfecto para cada receta.",
+      "Explora nuestra colección y encuentra tu próxima herramienta favorita.",
+      "Ofertas frescas como tus ingredientes: ¡aprovecha hoy!",
+      "Compra ahora y cocina como profesional mañana.",
+      "Equipa tu cocina sin vaciar tu bolsillo.",
+      "Compra inteligente, cocina feliz.",
+      "La herramienta correcta está a un clic de distancia.",
+      "¿Qué cocina hoy? Búscalo y listo.",
+      "Desde una espátula hasta una cafetera: escríbelo y aparece.",
+      "Busca antes que se agote: ¡las ofertas vuelan!",
+      "Escribe, descubre y ahorra.",
+      "¿Ofertas, novedades o lo esencial? Busca y compara."
+    ],
+    noche: [
+      "Precios irresistibles por tiempo limitado.",
+      "No esperes más: tu cocina lo merece.",
+      "Descuentos calientes, recetas aún más ricas.",
+      "Tu próxima receta estrella empieza en este catálogo.",
+      "¿Antojo de cocinar algo nuevo? Nosotros ponemos los utensilios.",
+      "Entra, inspira tu cocina y déjate sorprender.",
+      "Cuéntanos qué buscas, nosotros lo encontramos.",
+      "Tu utensilio perfecto está a una búsqueda de distancia.",
+      "No lo pienses tanto, solo búscalo.",
+      "Si lo imaginas cocinando, aquí lo encuentras.",
+      "Dinos qué te falta en la cocina."
+    ]
+  };
+  var TIEMPO_SALUDO = 3500; /* milisegundos que se ve el saludo antes de la frase; 0 = mostrar solo la frase */
 
   /* Se muestran 4 al azar cada vez que se toca la barra */
   var SUGERENCIAS = [
@@ -199,28 +212,28 @@
 
   /* ============ UTILIDADES ============ */
   var $ = function (id) { return document.getElementById(id); };
-  var panel = $("panel"), inicio = $("inicio"), q = $("q");
+  var panel = $("panel"), q = $("q"), barra = $("barra"), lin = $("linea"), lt = $("linea-t");
+  var html = document.documentElement, INTRO = html.classList.contains("pre");
   var RAPIDO = window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches;
   var pausa = function (ms) { return new Promise(function (r) { setTimeout(r, RAPIDO ? 0 : ms); }); };
   var esc = function (t) { return String(t == null ? "" : t).replace(/[&<>"']/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]; }); };
   var azar = function (a) { return a[Math.floor(Math.random() * a.length)]; };
   var mezclar = function (a) { return a.slice().sort(function () { return Math.random() - .5; }); };
-  var frase = function (s) { s = String(s || "").toLowerCase(); return s.charAt(0).toUpperCase() + s.slice(1); };
   var norm = function (s) { return String(s || "").normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase(); };
   var ICO = {
     chev: '<svg class="ico" viewBox="0 0 24 24"><path d="m9 5 7 7-7 7"/></svg>',
-    flecha: '<svg class="ico" viewBox="0 0 24 24"><path d="M17 17 7 7M7 16V7h9"/></svg>'
+    flecha: '<svg class="ico" viewBox="0 0 24 24"><path d="M17 17 7 7M7 16V7h9"/></svg>',
+    ojo: '<svg class="ico" viewBox="0 0 24 24"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg>'
   };
 
   function carritoN() { try { return Object.keys(JSON.parse(localStorage.getItem("oswoCarrito") || "{}")).length; } catch (e) { return 0; } }
   function pintarCarro() { var n = carritoN(); $("carro").hidden = !n; $("carro-n").textContent = n; }
 
-  /* ============ FONDO Y SALUDO ============ */
+  /* ============ SALUDO Y FONDO ============ */
   var ahora = new Date(), h = ahora.getHours() + ahora.getMinutes() / 60;
-  var d = Math.abs(h - 13); d = Math.min(d, 24 - d);
-  document.documentElement.style.setProperty("--velo", (0.25 + 0.25 * d / 12).toFixed(2));
-  $("saludo").textContent = h >= 5 && h < 12 ? "¡Hola, buenos días!" : h >= 12 && h < 19 ? "¡Hola, buenas tardes!" : "¡Hola, buenas noches!";
-  $("frase").textContent = azar(FRASES);
+  if (CAPA_POR_HORA) { var d = Math.abs(h - 13); d = Math.min(d, 24 - d); html.style.setProperty("--velo", (0.25 + 0.25 * d / 12).toFixed(2)); }
+  var SALUDO = h >= 5 && h < 12 ? "¡Hola, buenos días!" : h >= 12 && h < 19 ? "¡Hola, buenas tardes!" : "¡Hola, buenas noches!";
+  var GRUPO = h >= 5 && h < 12 ? "manana" : h >= 12 && h < 19 ? "tarde" : "noche";
 
   /* ============ DATOS Y BÚSQUEDA ============ */
   var datos = [];
@@ -250,11 +263,12 @@
     var clave = tokens.filter(function (t) { return STOP.indexOf(t) < 0; }); if (clave.length) tokens = clave;
     if (!tokens.length) return { items: [], parcial: false };
     datos.forEach(function (p) {
-      var pts = tokens.map(function (t) { return puntos(p, t); }), suma = 0, cuantos = 0;
-      pts.forEach(function (x) { if (x) { suma += x; cuantos++; } });
+      var suma = 0, cuantos = 0;
+      tokens.forEach(function (t) { var x = puntos(p, t); if (x) { suma += x; cuantos++; } });
       if (cuantos === tokens.length) todos.push([p, suma]); else if (cuantos) algunos.push([p, suma + cuantos * 10]);
     });
-    var ord = function (a) { return a.sort(function (x, y) { return ((x[0].estado || "disponible") === "disponible" ? 0 : 1) - ((y[0].estado || "disponible") === "disponible" ? 0 : 1) || y[1] - x[1]; }).map(function (x) { return x[0]; }); };
+    var disp = function (x) { return (x[0].estado || "disponible") === "disponible" ? 0 : 1; };
+    var ord = function (a) { return a.sort(function (x, y) { return disp(x) - disp(y) || y[1] - x[1]; }).map(function (x) { return x[0]; }); };
     return todos.length ? { items: ord(todos).slice(0, 30), parcial: false } : { items: ord(algunos).slice(0, 12), parcial: true };
   }
 
@@ -269,9 +283,9 @@
   }
   function ficha(p) {
     var foto = p.fotos ? "<img src=\"" + IMG.base + p.codigo + "/" + p.codigo + "-1." + IMG.ext + "?tr=w-300\" alt=\"" + esc(p.tipo) + "\" loading=\"lazy\">" : "<div class=\"sf\"></div>";
-    return "<a class=\"ficha\" href=\"articulo.html?codigo=" + esc(p.codigo) + "\">" + foto + "<div class=\"tx\"><div class=\"t\">" + esc(frase(p.tipo)) + "</div>" +
-      "<div class=\"m\">" + esc(frase(p.modelo)) + (p.marca ? "&nbsp; " + esc(frase(p.marca)) : "") + "</div>" +
-      "<div class=\"p\">" + precio(p.precio) + "</div></div><span class=\"ver\">ver artículo</span></a>";
+    return "<a class=\"ficha\" href=\"articulo.html?codigo=" + esc(p.codigo) + "\">" + foto + "<div class=\"tx\"><div class=\"c\">" + esc(p.codigo) + "</div>" +
+      "<div class=\"t\">" + esc(p.tipo) + "</div><div class=\"m\">" + esc(p.modelo) + (p.marca ? "<br>" + esc(p.marca) : "") + "</div>" +
+      "<div class=\"p\">" + precio(p.precio) + "</div></div><span class=\"ojo\">" + ICO.ojo + "</span></a>";
   }
 
   function vistaMenu() {
@@ -283,44 +297,49 @@
       fila("a", "href=\"carrito.html\"", "carrito", n ? n + (n === 1 ? " artículo" : " artículos") : "sin artículos")
     ];
     if (hay.length) o.push(ficha(azar(hay)));
-    return { html: o, clase: "cae", salida: "fuera-arriba" };
+    return { html: o, tipo: "filas", linea: "Elige una sección" };
   }
   function vistaSeccion(id) {
-    return { html: SECCIONES[id].items.map(function (i) { return fila("a", "href=\"categoria.html?c=" + i[0] + "\"", i[1], i[2]); }), clase: "cae", salida: "fuera-arriba" };
+    return { html: SECCIONES[id].items.map(function (i) { return fila("a", "href=\"categoria.html?c=" + i[0] + "\"", i[1], i[2]); }), tipo: "filas", linea: "¿Qué buscas en " + SECCIONES[id].nombre + "?" };
   }
   function vistaSugerencias() {
-    return { html: mezclar(SUGERENCIAS).slice(0, 4).map(function (s) { return fila("button", "type=\"button\" data-q=\"" + esc(s) + "\"", s, null, ICO.flecha); }), clase: "cae", salida: "fuera-arriba" };
+    return { html: mezclar(SUGERENCIAS).slice(0, 4).map(function (s) { return fila("button", "type=\"button\" data-q=\"" + esc(s) + "\"", s, null, ICO.flecha); }), tipo: "filas", linea: azar(LINEAS_BUSCAR) };
   }
   function vistaResultados(texto) {
-    var r = buscar(texto), o = [];
-    if (!r.items.length) {
-      o.push("<div class=\"vacio\">No encontramos «" + esc(texto) + "». Prueba con otra palabra o elige una sugerencia.</div>");
+    var r = buscar(texto), n = r.items.length;
+    if (!n) {
+      var o = ["<div class=\"vacio\">No encontramos «" + esc(texto) + "». Prueba con otra palabra o elige una sugerencia.</div>"];
       mezclar(SUGERENCIAS).slice(0, 2).forEach(function (s) { o.push(fila("button", "type=\"button\" data-q=\"" + esc(s) + "\"", s, null, ICO.flecha)); });
-      return { html: o, clase: "cae", salida: "fuera-arriba" };
+      return { html: o, tipo: "filas", linea: "Sin resultados" };
     }
-    if (r.parcial) o.push("<div class=\"nota\">No encontramos todo lo que escribiste; esto es lo más parecido.</div>");
-    return { html: o.concat(r.items.map(ficha)), clase: "der", salida: "fuera-izq" };
+    return { html: r.items.map(ficha), tipo: "fichas", linea: r.parcial ? "Esto es lo más parecido" : n + (n === 1 ? " artículo encontrado" : " artículos encontrados") };
   }
 
   /* ============ TRANSICIONES ============ */
-  var estado = "inicio", turno = 0, salidaActual = "fuera-arriba";
+  var estado = "inicio", turno = 0, tl = 0;
+  async function ponerLinea(t) {
+    var mi = ++tl; lin.classList.remove("ok");
+    await pausa(lt.textContent ? 230 : 0); if (mi !== tl) return;
+    lt.textContent = t; lin.classList.add("ok");
+  }
+  function mostrarInicio() {
+    var t0 = turno, frase = function () { ponerLinea(azar(FRASES[GRUPO])); };
+    if (TIEMPO_SALUDO > 0) { ponerLinea(SALUDO); setTimeout(function () { if (estado === "inicio" && turno === t0) frase(); }, TIEMPO_SALUDO); }
+    else frase();
+  }
   async function mostrar(vista) {
     var mi = ++turno;
-    if (!inicio.hidden) { inicio.classList.add("sale"); await pausa(500); if (mi !== turno) return; inicio.hidden = true; }
-    var hijos = panel.children;
-    if (hijos.length) {
-      for (var i = 0; i < hijos.length; i++) { hijos[i].classList.add(salidaActual); hijos[i].style.animationDelay = Math.min(i * 40, 240) + "ms"; }
-      await pausa(Math.min(hijos.length * 40, 240) + 360); if (mi !== turno) return;
+    if (vista) ponerLinea(vista.linea);
+    var hijos = Array.prototype.slice.call(panel.children), n = hijos.length;
+    if (n) {
+      /* salen hacia abajo, empezando por la de más abajo */
+      hijos.forEach(function (el, i) { el.classList.remove("entra-abajo"); el.classList.add("sale-abajo"); el.style.animationDelay = Math.min(n - 1 - i, 8) * 50 + "ms"; });
+      await pausa(Math.min(n - 1, 8) * 50 + 380); if (mi !== turno) return;
     }
     panel.innerHTML = "";
-    if (!vista) {
-      document.documentElement.classList.remove("directo");
-      inicio.hidden = false; inicio.classList.remove("sale");
-      inicio.querySelectorAll("h1,p").forEach(function (e) { e.style.animation = "none"; void e.offsetWidth; e.style.animation = ""; });
-      return;
-    }
-    panel.innerHTML = vista.html.join(""); salidaActual = vista.salida;
-    Array.prototype.forEach.call(panel.children, function (el, i) { el.classList.add(vista.clase); el.style.animationDelay = Math.min(i * 80, 800) + "ms"; });
+    if (!vista) { mostrarInicio(); return; }
+    panel.dataset.v = vista.tipo; panel.innerHTML = vista.html.join("");
+    Array.prototype.forEach.call(panel.children, function (el, i) { el.classList.add("entra-abajo"); el.style.animationDelay = Math.min(i, 10) * 70 + "ms"; });
   }
   function irInicio() { estado = "inicio"; $("logo").setAttribute("aria-expanded", "false"); q.blur(); return mostrar(null); }
   function irMenu() { estado = "menu"; $("logo").setAttribute("aria-expanded", "true"); q.blur(); return listo.then(function () { return mostrar(vistaMenu()); }); }
@@ -330,6 +349,22 @@
     texto = String(texto || "").trim(); if (!texto) return;
     q.value = texto; q.blur(); estado = "resultados"; $("logo").setAttribute("aria-expanded", "false");
     return listo.then(function () { return mostrar(vistaResultados(texto)); });
+  }
+
+  /* ============ ANIMACIÓN DE INICIO ============ */
+  function arrancar() {
+    if (!INTRO) { mostrarInicio(); return; }
+    var vuelo = $("vuelo"), img = vuelo.querySelector("img"), dest = $("logo-img");
+    dest.style.visibility = "hidden";
+    setTimeout(function () {
+      var a = img.getBoundingClientRect(), b = dest.getBoundingClientRect();
+      var fin = function () { dest.style.visibility = ""; vuelo.remove(); html.classList.remove("pre"); mostrarInicio(); };
+      html.classList.remove("pre"); barra.classList.add("entra");
+      if (!img.animate) { fin(); return; }
+      var dx = (b.left + b.width / 2) - (a.left + a.width / 2), dy = (b.top + b.height / 2) - (a.top + a.height / 2), s = b.width / a.width;
+      img.style.animation = "none"; img.style.opacity = 1;
+      img.animate([{ transform: "translate(0,0) scale(1)" }, { transform: "translate(" + dx + "px," + dy + "px) scale(" + s + ")" }], { duration: 650, easing: "cubic-bezier(.65,0,.35,1)", fill: "forwards" }).onfinish = fin;
+    }, 2000);
   }
 
   /* ============ EVENTOS ============ */
@@ -344,9 +379,10 @@
   window.addEventListener("pageshow", pintarCarro);
   pintarCarro();
   var par = new URLSearchParams(location.search);
-  if (par.get("q")) { inicio.hidden = true; irBuscar(par.get("q")); }
-  else if (par.has("menu")) { inicio.hidden = true; irMenu(); }
-  else if (par.has("buscar")) { inicio.hidden = true; irSugerencias(); try { q.focus(); } catch (e) {} }
+  if (par.get("q")) irBuscar(par.get("q"));
+  else if (par.has("menu")) irMenu();
+  else if (par.has("buscar")) { irSugerencias(); try { q.focus(); } catch (e) {} }
+  else arrancar();
   try { sessionStorage.setItem("oswoVisto", "1"); } catch (e) {}
 })();
 </script>
