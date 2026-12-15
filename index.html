@@ -142,6 +142,7 @@
   var IMG = { base: "https://ik.imagekit.io/oswo/", ext: "jpg" };
   var WHATSAPP = "https://wa.me/525521133250?text=Hola%20OSWO";
   var CAPA_POR_HORA = false; /* pon true cuando uses imagen de fondo: capa negra de 25% a 50% según la hora */
+  var MAX_RESULTADOS = 6; /* máximo de fichas que muestra una búsqueda */
   var LINEAS_BUSCAR = ["¿Qué tienes en mente?", "¿Qué cocinas hoy?", "¿Qué se te antoja?"];
 
   /* Frases de la línea bajo la barra: tres grupos según el horario (edítalos libremente).
@@ -267,7 +268,8 @@
     });
     var disp = function (x) { return (x[0].estado || "disponible") === "disponible" ? 0 : 1; };
     var ord = function (a) { return a.sort(function (x, y) { return disp(x) - disp(y) || y[1] - x[1]; }).map(function (x) { return x[0]; }); };
-    return todos.length ? { items: ord(todos).slice(0, 30), parcial: false } : { items: ord(algunos).slice(0, 12), parcial: true };
+    var lista = ord(todos.length ? todos : algunos);
+    return { items: lista.slice(0, MAX_RESULTADOS), total: lista.length, parcial: !todos.length };
   }
 
   /* ============ PIEZAS DE INTERFAZ ============ */
@@ -310,7 +312,7 @@
       mezclar(SUGERENCIAS).slice(0, 2).forEach(function (s) { o.push(fila("button", "type=\"button\" data-q=\"" + esc(s) + "\"", s, null, ICO.flecha)); });
       return { html: o, tipo: "filas", linea: "Sin resultados" };
     }
-    return { html: r.items.map(ficha), tipo: "fichas", linea: r.parcial ? "Esto es lo más parecido" : n + (n === 1 ? " artículo encontrado" : " artículos encontrados") };
+    return { html: r.items.map(ficha), tipo: "fichas", linea: r.parcial ? "Esto es lo más parecido" : r.total > n ? "Los " + n + " más relevantes" : n + (n === 1 ? " artículo encontrado" : " artículos encontrados") };
   }
 
   /* ============ TRANSICIONES ============ */
