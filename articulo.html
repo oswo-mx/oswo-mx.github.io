@@ -54,12 +54,17 @@
   .linea.ok span { opacity: 1; transform: none; transition: opacity .8s ease, transform .9s cubic-bezier(.22, 1, .36, 1); }
 
   .art { display: flex; flex-direction: column; gap: 14px; }
+  .izq { display: flex; flex-direction: column; gap: 14px; }
+  .atras { align-self: flex-start; display: flex; align-items: center; justify-content: center; width: 46px; height: 46px; background: var(--cristal); border: var(--borde); border-radius: 12px; box-shadow: var(--sombra); -webkit-backdrop-filter: blur(18px); backdrop-filter: blur(18px); transition: box-shadow .25s ease; }
+  .atras .ico { width: 22px; height: 22px; }
+  @media (hover: hover) { .atras:hover { box-shadow: var(--sombra-h); } }
   .caja, .btn, .marco { background: var(--cristal); border: var(--borde); border-radius: var(--radio); box-shadow: var(--sombra); -webkit-backdrop-filter: blur(18px); backdrop-filter: blur(18px); }
   .caja { padding: 16px 18px; }
   .caja h2 { font-size: 15px; font-weight: 400; margin-bottom: 12px; }
-  .t { font-size: 20px; line-height: 1.15; overflow-wrap: anywhere; } .t .cod { margin-right: 8px; font-size: .7em; }
-  .m { font-size: 12px; margin-top: 5px; line-height: 1.35; overflow-wrap: anywhere; }
-  .p { margin-top: 12px; display: flex; align-items: baseline; gap: 2px; line-height: 1; }
+  .c { font-size: 13px; }
+  .t { margin-top: 3px; font-size: 20px; line-height: 1.15; overflow-wrap: anywhere; }
+  .m { font-size: 13px; margin-top: 5px; line-height: 1.35; overflow-wrap: anywhere; } .m + .m { margin-top: 2px; }
+  .p { margin-top: 16px; display: flex; align-items: baseline; gap: 2px; line-height: 1; }
   .p b { font-size: 28px; font-weight: 400; } .p span { font-size: 15px; } .p small { font-size: 13px; margin-left: 6px; }
   .txt { font-size: 13px; line-height: 1.45; overflow-wrap: anywhere; } .txt + .txt { margin-top: 9px; }
   .txt a { text-decoration: underline; } .desc { white-space: pre-line; }
@@ -98,8 +103,8 @@
   @media (min-width: 900px) {
     .barra { height: 68px; top: 22px; } .logo-btn img { height: 30px; } .pagina { padding-top: 108px; }
     .art { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 14px 18px; align-items: start; }
-    .art > .marco { grid-column: 1; grid-row: 1 / span 8; position: sticky; top: 108px; }
-    .art > :not(.marco) { grid-column: 2; }
+    .art > .izq { grid-column: 1; grid-row: 1 / span 8; position: sticky; top: 108px; }
+    .art > :not(.izq) { grid-column: 2; }
   }
   @media (min-width: 1100px) { .carro { top: 26px; bottom: auto; left: auto; right: max(20px, calc((100vw - var(--ancho)) / 2 - 300px)); width: 62px; height: 62px; } }
 
@@ -196,14 +201,15 @@
     document.title = frase(p.tipo) + " " + frase(p.modelo) + " | OSWO";
     ponerLinea(CATS[p.categoria] ? CATS[p.categoria][0] + " · " + CATS[p.categoria][1] : "Artículo " + p.codigo);
 
-    h += "<div class=\"marco\">" + (p.fotos
+    var atras = "<a class=\"atras\" href=\"" + (CATS[p.categoria] ? "categoria.html?c=" + esc(p.categoria) : "index.html?menu=1") + "\" aria-label=\"Volver a " + esc(CATS[p.categoria] ? CATS[p.categoria][1] : "inicio") + "\"><svg class=\"ico\" viewBox=\"0 0 24 24\"><path d=\"m15 5-7 7 7 7\"/></svg></a>";
+    h += "<div class=\"izq\">" + atras + "<div class=\"marco\">" + (p.fotos
       ? "<div class=\"carousel-container\" id=\"main-carousel\"><div class=\"carousel-controls\">" +
         "<button class=\"carousel-btn\" id=\"btn-prev\" aria-label=\"Anterior\"><svg viewBox=\"0 0 24 24\"><polyline points=\"15 5 8 12 15 19\"></polyline></svg></button>" +
         "<button class=\"carousel-btn\" id=\"btn-next\" aria-label=\"Siguiente\"><svg viewBox=\"0 0 24 24\"><polyline points=\"9 5 16 12 9 19\"></polyline></svg></button></div></div>"
-      : "<div class=\"sf\">Sin foto</div>") + "</div>";
+      : "<div class=\"sf\">Sin foto</div>") + "</div></div>";
 
-    h += "<section class=\"caja\"><div class=\"t\"><span class=\"cod\">" + esc(p.codigo) + "</span>" + esc(frase(p.tipo)) + "</div>" +
-      "<div class=\"m\">" + esc(frase(p.modelo)) + (p.marca ? "&nbsp; " + esc(frase(p.marca)) : "") + "</div>" +
+    h += "<section class=\"caja\"><div class=\"c\">" + esc(p.codigo) + "</div><div class=\"t\">" + esc(frase(p.tipo)) + "</div>" +
+      "<div class=\"m\">" + esc(frase(p.modelo)) + "</div>" + (p.marca ? "<div class=\"m\">" + esc(frase(p.marca)) + "</div>" : "") +
       "<div class=\"p\">" + grande(p.precio) + "<small>/" + esc(uni) + "</small></div></section>";
 
     if (est === "disponible") {
@@ -259,7 +265,7 @@
         var s = costo.toFixed(2).split(".");
         $("total").innerHTML = "<b>" + Number(s[0]).toLocaleString("es-MX") + "</b><span>." + s[1] + "</span>";
         $("info").textContent = nota.join(" · ");
-        $("wa").href = WA + encodeURIComponent("Hola OSWO, quiero " + q + " x " + p.modelo + " (código " + p.codigo + "). Total estimado: " + dinero(costo));
+        $("wa").href = WA + encodeURIComponent("Hola OSWO, quiero " + q + " x " + p.tipo + " (código " + p.codigo + "). Total estimado: " + dinero(costo));
         return q;
       };
       cant.addEventListener("input", calc);
