@@ -80,6 +80,7 @@
   .fila .v { width: 1px; height: 30px; background: #d4d4d4; }
   .fila .ico { width: 22px; height: 22px; }
   .vacio { padding: 18px; font-size: 14px; line-height: 1.4; }
+  .nota a, .vacio a { text-decoration: underline; }
   .nota { grid-column: 1 / -1; padding: 6px 12px 0; font-size: 12px; line-height: 1.45; text-align: center; }
 
   .ficha { position: relative; display: grid; grid-template-columns: var(--foto) 1fr; gap: 16px; align-items: stretch; padding: 12px; min-height: calc(var(--foto) + 24px); }
@@ -146,6 +147,18 @@
   var WHATSAPP = "https://wa.me/525521133250?text=Hola%20OSWO";
   var CAPA_POR_HORA = false; /* pon true cuando uses imagen de fondo: capa negra de 25% a 50% según la hora */
   var MAX_RESULTADOS = 6; /* máximo de fichas que muestra una búsqueda */
+  /* Mensajes de la búsqueda (editables). Se reemplazan {n}, {total}, {sec} y {txt} */
+  var TEXTOS = {
+    muchos: "{total} opciones para ti",
+    muchosNota: "Mostramos {n} de {total} opciones. Cuéntanos un poco más, como la marca, el material o la medida, y te ayudamos a encontrar la ideal.",
+    parecido: "Esto es lo más parecido",
+    porSeccion: "Mira estas opciones en {sec}",
+    porSeccionNota: "Aún no tenemos «{txt}» exactamente. Si buscas algo en especial, con gusto te ayudamos.",
+    nada: "Aún no lo encontramos",
+    nadaCaja: "Todavía no encontramos «{txt}». Prueba con otra palabra, elige una sugerencia o déjanos ayudarte.",
+    seccionVacia: "Por ahora no tenemos artículos en {sec}, pero pronto habrá novedades.",
+    seccionVaciaLinea: "Muy pronto habrá novedades"
+  };
   var LINEAS_BUSCAR = ["¿Qué tienes en mente?", "¿Qué cocinas hoy?", "¿Qué se te antoja?"];
 
   /* Frases de la línea bajo la barra: tres grupos según el horario (edítalos libremente).
@@ -300,17 +313,18 @@
     }
     var disp = function (x) { return (x[0].estado || "disponible") === "disponible" ? 0 : 1; };
     var ord = function (a) { return a.sort(function (x, y) { return disp(x) - disp(y) || y[1] - x[1]; }).map(function (x) { return x[0]; }); };
-    if (!tokens.length) {
-      if (!sec) return { items: [], total: 0, parcial: false, seccion: "" };
+    var deLaSeccion = function () {
       var todo = base.map(function (p) { return [p, 0]; }).sort(function (x, y) { return disp(x) - disp(y) || (x[0].orden || 999) - (y[0].orden || 999) || String(x[0].modelo).localeCompare(y[0].modelo); }).map(function (x) { return x[0]; });
-      return { items: todo.slice(0, MAX_RESULTADOS), total: todo.length, parcial: false, seccion: nombre };
-    }
+      return { items: todo.slice(0, MAX_RESULTADOS), total: todo.length, parcial: false, seccion: nombre, vacia: !todo.length };
+    };
+    if (!tokens.length) return sec ? deLaSeccion() : { items: [], total: 0, parcial: false, seccion: "" };
     base.forEach(function (p) {
       var suma = 0, cuantos = 0;
       tokens.forEach(function (t) { var x = puntos(p, t); if (x) { suma += x; cuantos++; } });
       if (cuantos === tokens.length) todos.push([p, suma]); else if (cuantos) algunos.push([p, suma + cuantos * 10]);
     });
     var lista = ord(todos.length ? todos : algunos);
+    if (sec && !lista.length) { var r0 = deLaSeccion(); r0.sinCoincidencia = !r0.vacia; return r0; }
     return { items: lista.slice(0, MAX_RESULTADOS), total: lista.length, parcial: !todos.length, seccion: nombre };
   }
 
@@ -347,16 +361,21 @@
   function vistaSugerencias() {
     return { html: mezclar(SUGERENCIAS).slice(0, 4).map(function (s) { return fila("button", "type=\"button\" data-q=\"" + esc(s) + "\"", s, null, ICO.flecha); }), tipo: "filas", linea: azar(LINEAS_BUSCAR) };
   }
+  function t(txt, v) { return txt.replace(/\{(\w+)\}/g, function (m, k) { return v[k] == null ? "" : esc(v[k]); }); }
   function vistaResultados(texto) {
     var r = buscar(texto), n = r.items.length, pre = r.seccion ? "En " + r.seccion + ": " : "", mas = r.total > n;
-    if (!n) {
-      var o = ["<div class=\"vacio\">No encontramos «" + esc(texto) + "»" + (r.seccion ? " en " + esc(r.seccion) : "") + ". Prueba con palabras más específicas, como el tipo de artículo, la marca o el material, o elige una sugerencia.</div>"];
-      mezclar(SUGERENCIAS).slice(0, 2).forEach(function (s) { o.push(fila("button", "type=\"button\" data-q=\"" + esc(s) + "\"", s, null, ICO.flecha)); });
-      return { html: o, tipo: "filas", linea: pre + "sin resultados, sé más específico" };
+    var v = { n: n, total: r.total, sec: r.seccion, txt: texto };
+    var wa = " <a href=\"" + WHATSAPP + "\" target=\"_blank\" rel=\"noopener\">Escríbenos por WhatsApp</a>";
+    var sug = function () { return mezclar(SUGERENCIAS).slice(0, 2).map(function (s) { return fila("button", "type=\"button\" data-q=\"" + esc(s) + "\"", s, null, ICO.flecha); }); };
+    if (r.vacia) return { html: ["<div class=\"vacio\">" + t(TEXTOS.seccionVacia, v) + wa + "</div>"].concat(sug()), tipo: "filas", linea: TEXTOS.seccionVaciaLinea };
+    if (!n) return { html: ["<div class=\"vacio\">" + t(TEXTOS.nadaCaja, v) + wa + "</div>"].concat(sug()), tipo: "filas", linea: TEXTOS.nada };
+    var f = r.items.map(ficha), linea;
+    if (r.sinCoincidencia) { f.push("<div class=\"nota\">" + t(TEXTOS.porSeccionNota, v) + wa + "</div>"); linea = t(TEXTOS.porSeccion, v); }
+    else {
+      if (mas) f.push("<div class=\"nota\">" + t(TEXTOS.muchosNota, v) + wa + "</div>");
+      linea = pre + (r.parcial ? TEXTOS.parecido : mas ? t(TEXTOS.muchos, v) : n + (n === 1 ? " artículo encontrado" : " artículos encontrados"));
     }
-    var f = r.items.map(ficha);
-    if (mas) f.push("<div class=\"nota\">Mostramos " + n + " de " + r.total + " coincidencias. Sé más específico: agrega la marca, el material o la medida para afinar tu búsqueda.</div>");
-    return { html: f, tipo: "fichas", linea: pre + (r.parcial ? "esto es lo más parecido" : mas ? r.total + " coincidencias, sé más específico" : n + (n === 1 ? " artículo encontrado" : " artículos encontrados")) };
+    return { html: f, tipo: "fichas", linea: linea };
   }
 
   /* ============ TRANSICIONES ============ */
