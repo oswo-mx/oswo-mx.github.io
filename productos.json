@@ -27,8 +27,7 @@
    "GRAVAR",
    "BAR",
    "RESTAURANTE",
-   "CUBA", 
-   "CUVA" 
+   "CUBA"
   ]
  },
  {
@@ -283,7 +282,7 @@
   "tipo": "BATERIA DE COCINA",
   "modelo": "PRIMAWARE 18PZ ROJA",
   "marca": "TRAMONTINA",
-  "descripcion": "BATERÍA DE COCINA 18 PIEZAS CUERPO DE ALUMINIO ANTIADHERENTE STARFLON MAX APTA PARA QUEMADORES DE GAS, ELÉCTRICA, INDUCCIÓN, VITROCERÁMICA MANGOS REMACHADOS Y CON BAQUELITA 1 CAZO 900 ML CON TAPA 1 CAZO 1.9 L CON TAPA 1 CAZO 2.8 L CON TAPA 1 OLLA 3.8 L CON TAPA 1 PLANCHA 28 CM 1 SARTÉN PROFUNDO 22 CM 1.89 L 1 SARTÉN 20 CM 950 ML 1 VAPORERA PLEGABLE DE ACERO 6 UTENSILIOS",
+  "descripcion": "BATERÍA DE COCINA 18 PIEZAS CUERPO DE ALUMINIO ANTIADHERENTE STARFLON MAX APTA PARA QUEMADORES DE GAS, ELÉCTRICA, INDUCCIÓN, VITROCERÁMICA MANGOS REMACHADOS Y CON BAQUELITA 1 CAZO 900 ML CON TAPA 1 CAZO 1.9 L CON TAPA 1 CAZO 2.8 L CON TAPA 1 OLLA 3.8 L CON TAPA 1 PLANCHA 28 CM 1 SARTÉN PROFUNDO 22 CM 1.89 L 1 SARTÉN 20 CM 950 ML 1 VAPORERA PLEGABLE 6 UTENSILIOS",
   "precio": 2641.25,
   "unidad": "juegos",
   "venta": "juego",
@@ -318,6 +317,34 @@
   "nuevo": true
  },
  {
+  "codigo": 1157,
+  "categoria": "vajillas",
+  "tipo": "VAJILLA",
+  "modelo": "DARCI 12PZ",
+  "marca": "CROWN BACCARA",
+  "descripcion": "VAJILLA CROWN BACCARA MODELO DARCI DE CERÁMICA DE ALTA RESISTENCIA CON ACABADO ESMALTADO BRILLANTE, COLOR BLANCO CON NEGRO EN UN DISEÑO GEOMÉTRICO DE AROS CONCÉNTRICOS, 12 PIEZAS PARA 4 PERSONAS EN CONFIGURACIÓN DE SERVICIO DE TRES TIEMPOS (4 PLATOS TRINCHE DE 28 CM, 4 ENSALADEROS DE 21 CM, 4 BOWLS DE 550 ML Y 4 TAZAS DE 350 ML), CON BUENA RETENCIÓN DE TEMPERATURA Y FÁCIL LIMPIEZA.",
+  "precio": 1366.15,
+  "unidad": "juegos",
+  "venta": "juego",
+  "descuentos": [
+   {
+    "desde": 2,
+    "porcentaje": 15
+   }
+  ],
+  "estado": "disponible",
+  "material": "CERÁMICA",
+  "contenido": "12 PIEZAS",
+  "fotos": 6,
+  "nuevo": true,
+  "etiquetas": [
+   "BLANCO Y NEGRO",
+   "REGALO",
+   "NEGRA",
+   "BLANCA"
+  ]
+ },
+ {
   "codigo": 1165,
   "categoria": "vajillas",
   "tipo": "VAJILLA",
@@ -334,7 +361,6 @@
   "estado": "disponible",
   "material": "CERÁMICA",
   "contenido": "16 PIEZAS",
-  "fotos": 6,
-  "nuevo": true
+  "fotos": 6
  }
 ]
