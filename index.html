@@ -80,6 +80,7 @@
   .fila .v { width: 1px; height: 30px; background: #d4d4d4; }
   .fila .ico { width: 22px; height: 22px; }
   .vacio { padding: 18px; font-size: 14px; line-height: 1.4; }
+  .nota { grid-column: 1 / -1; padding: 6px 12px 0; font-size: 12px; line-height: 1.45; text-align: center; }
 
   .ficha { position: relative; display: grid; grid-template-columns: var(--foto) 1fr; gap: 16px; align-items: stretch; padding: 12px; min-height: calc(var(--foto) + 24px); }
   .ficha img, .ficha .sf { width: var(--foto); height: var(--foto); object-fit: cover; border-radius: 10px; background: #e6e6e6; }
@@ -196,9 +197,9 @@
 
   /* Se muestran 4 al azar cada vez que se toca la barra */
   var SUGERENCIAS = [
-    "batería de cocina", "vajilla bonita", "juego de cubiertos", "aceite",
-    "regalo", "vaso cubero", "tarro cervecero", "vajilla para 6 personas",
-    "juego para guardar", "copas para jugo", "refractarios", "frasco hermético", "conservas", 
+    "batería para inducción", "vajilla blanca", "refractario para panqué", "cuchillo para pan",
+    "regalo", "vaso cafetero", "olla express", "vajilla para 6 personas",
+    "juego para guardar", "copas para vino", "licuadora", "frasco hermético"
   ];
 
   /* Secciones del menú: [identificador, nombre, texto de ejemplo] */
@@ -259,19 +260,58 @@
     return mejor;
   }
   var STOP = ["para", "de", "del", "con", "sin", "el", "la", "los", "las", "un", "una", "y", "o", "en", "a", "por", "al", "que"];
+  var stem = function (w) { return w.length > 3 ? w.replace(/s$/, "") : w; };
+  /* Palabras que identifican una sección. Si el usuario escribe una de ellas, el resto de las palabras
+     se busca solo en esa sección. Agrega aquí sinónimos (sin acentos). */
+  var PALABRAS_CATEGORIA = {
+    vasos: ["vaso"], copas: ["copa"], jarras: ["jarra"], tarros: ["tarro"], servicio: ["servicio"], refractarios: ["refractario"],
+    vajillas: ["vajilla"], baterias: ["bateria"], sartenes: ["sarten"], cacerolas: ["cacerola"], cubiertos: ["cubierto"], accesorios: ["accesorio"]
+  };
+  var PALABRAS_AREA = { cristaleria: ["cristaleria", "cristal"], cocina: ["cocina"] };
+  var AREA_DE = {};
+  Object.keys(SECCIONES).forEach(function (a) { SECCIONES[a].items.forEach(function (i) { AREA_DE[i[0]] = a; }); });
+
+  function detectar(tokens) {
+    var hallado = null, coincide = function (lista, t) { return lista.some(function (w) { return stem(w) === t; }); };
+    tokens.forEach(function (tk, i) {
+      var t = stem(tk);
+      if (!hallado) Object.keys(PALABRAS_CATEGORIA).forEach(function (id) { if (!hallado && coincide(PALABRAS_CATEGORIA[id], t)) hallado = { tipo: "cat", id: id, i: i }; });
+    });
+    if (!hallado) tokens.forEach(function (tk, i) {
+      var t = stem(tk);
+      if (!hallado) Object.keys(PALABRAS_AREA).forEach(function (id) { if (!hallado && coincide(PALABRAS_AREA[id], t)) hallado = { tipo: "area", id: id, i: i }; });
+    });
+    if (!hallado) return null;
+    var area = hallado.tipo === "cat" ? AREA_DE[hallado.id] : hallado.id;
+    hallado.resto = tokens.filter(function (t, k) { return k !== hallado.i && !coincide(PALABRAS_AREA[area] || [], stem(t)); });
+    hallado.nombre = hallado.tipo === "area" ? SECCIONES[hallado.id].nombre
+      : SECCIONES[area].items.filter(function (x) { return x[0] === hallado.id; })[0][1].toLowerCase();
+    hallado.area = area;
+    return hallado;
+  }
+
   function buscar(texto) {
     var tokens = norm(texto).split(/[^a-z0-9]+/).filter(Boolean), todos = [], algunos = [];
     var clave = tokens.filter(function (t) { return STOP.indexOf(t) < 0; }); if (clave.length) tokens = clave;
-    if (!tokens.length) return { items: [], parcial: false };
-    datos.forEach(function (p) {
+    var sec = detectar(tokens), base = datos, nombre = "";
+    if (sec) {
+      tokens = sec.resto; nombre = sec.nombre;
+      base = datos.filter(function (p) { return sec.tipo === "cat" ? p.categoria === sec.id : AREA_DE[p.categoria] === sec.id; });
+    }
+    var disp = function (x) { return (x[0].estado || "disponible") === "disponible" ? 0 : 1; };
+    var ord = function (a) { return a.sort(function (x, y) { return disp(x) - disp(y) || y[1] - x[1]; }).map(function (x) { return x[0]; }); };
+    if (!tokens.length) {
+      if (!sec) return { items: [], total: 0, parcial: false, seccion: "" };
+      var todo = base.map(function (p) { return [p, 0]; }).sort(function (x, y) { return disp(x) - disp(y) || (x[0].orden || 999) - (y[0].orden || 999) || String(x[0].modelo).localeCompare(y[0].modelo); }).map(function (x) { return x[0]; });
+      return { items: todo.slice(0, MAX_RESULTADOS), total: todo.length, parcial: false, seccion: nombre };
+    }
+    base.forEach(function (p) {
       var suma = 0, cuantos = 0;
       tokens.forEach(function (t) { var x = puntos(p, t); if (x) { suma += x; cuantos++; } });
       if (cuantos === tokens.length) todos.push([p, suma]); else if (cuantos) algunos.push([p, suma + cuantos * 10]);
     });
-    var disp = function (x) { return (x[0].estado || "disponible") === "disponible" ? 0 : 1; };
-    var ord = function (a) { return a.sort(function (x, y) { return disp(x) - disp(y) || y[1] - x[1]; }).map(function (x) { return x[0]; }); };
     var lista = ord(todos.length ? todos : algunos);
-    return { items: lista.slice(0, MAX_RESULTADOS), total: lista.length, parcial: !todos.length };
+    return { items: lista.slice(0, MAX_RESULTADOS), total: lista.length, parcial: !todos.length, seccion: nombre };
   }
 
   /* ============ PIEZAS DE INTERFAZ ============ */
@@ -308,13 +348,15 @@
     return { html: mezclar(SUGERENCIAS).slice(0, 4).map(function (s) { return fila("button", "type=\"button\" data-q=\"" + esc(s) + "\"", s, null, ICO.flecha); }), tipo: "filas", linea: azar(LINEAS_BUSCAR) };
   }
   function vistaResultados(texto) {
-    var r = buscar(texto), n = r.items.length;
+    var r = buscar(texto), n = r.items.length, pre = r.seccion ? "En " + r.seccion + ": " : "", mas = r.total > n;
     if (!n) {
-      var o = ["<div class=\"vacio\">No encontramos «" + esc(texto) + "». Prueba con otra palabra o elige una sugerencia.</div>"];
+      var o = ["<div class=\"vacio\">No encontramos «" + esc(texto) + "»" + (r.seccion ? " en " + esc(r.seccion) : "") + ". Prueba con palabras más específicas, como el tipo de artículo, la marca o el material, o elige una sugerencia.</div>"];
       mezclar(SUGERENCIAS).slice(0, 2).forEach(function (s) { o.push(fila("button", "type=\"button\" data-q=\"" + esc(s) + "\"", s, null, ICO.flecha)); });
-      return { html: o, tipo: "filas", linea: "Sin resultados" };
+      return { html: o, tipo: "filas", linea: pre + "sin resultados, sé más específico" };
     }
-    return { html: r.items.map(ficha), tipo: "fichas", linea: r.parcial ? "Esto es lo más parecido" : r.total > n ? "Los " + n + " más relevantes" : n + (n === 1 ? " artículo encontrado" : " artículos encontrados") };
+    var f = r.items.map(ficha);
+    if (mas) f.push("<div class=\"nota\">Mostramos " + n + " de " + r.total + " coincidencias. Sé más específico: agrega la marca, el material o la medida para afinar tu búsqueda.</div>");
+    return { html: f, tipo: "fichas", linea: pre + (r.parcial ? "esto es lo más parecido" : mas ? r.total + " coincidencias, sé más específico" : n + (n === 1 ? " artículo encontrado" : " artículos encontrados")) };
   }
 
   /* ============ TRANSICIONES ============ */
