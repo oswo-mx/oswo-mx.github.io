@@ -184,12 +184,10 @@
   "precio": 321.67,
   "unidad": "juegos",
   "venta": "juego",
-  "descuentos": [
-   {
-    "desde": 8,
-    "porcentaje": 20
-   }
-  ],
+  "promocion": {
+   "articulo": 562,
+   "porcentaje": 20
+  },
   "estado": "disponible",
   "material": "VIDRIO",
   "contenido": "12 PIEZAS",
@@ -326,12 +324,10 @@
   "precio": 1366.15,
   "unidad": "juegos",
   "venta": "juego",
-  "descuentos": [
-   {
-    "desde": 2,
-    "porcentaje": 15
-   }
-  ],
+  "promocion": {
+   "articulo": 1157,
+   "porcentaje": 15
+  },
   "estado": "disponible",
   "material": "CERÁMICA",
   "contenido": "12 PIEZAS",
