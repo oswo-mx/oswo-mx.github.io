@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, minimum-scale=1, viewport-fit=cover">
 <script>
-(function () { var h = document.documentElement, p = location.search, directo = /[?&](q|menu|buscar)\b/.test(p), vuelta = false;
+(function () { var h = document.documentElement, p = location.search, directo = /[?&](q|menu|buscar|sec)\b/.test(p), vuelta = false;
   try { vuelta = !!sessionStorage.getItem("oswoVisto"); } catch (e) {}
   if (directo) h.classList.add("directo"); if (vuelta) h.classList.add("vuelta");
   if (!directo && !vuelta && !(window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches)) h.classList.add("pre"); })();
@@ -73,9 +73,9 @@
   .panel { display: flex; flex-direction: column; gap: 12px; }
   .panel[data-v="fichas"] { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 420px), 1fr)); gap: 14px; }
   .fila, .ficha, .vacio { background: var(--cristal); border: var(--borde); border-radius: var(--radio); box-shadow: var(--sombra); -webkit-backdrop-filter: blur(18px); backdrop-filter: blur(18px); transition: box-shadow .25s ease; }
-  .fila { display: grid; grid-template-columns: minmax(max-content, 44%) 1px minmax(0, 1fr) 26px; align-items: center; gap: 12px; min-height: 58px; padding: 0 18px; width: 100%; text-align: left; font-size: 15px; text-transform: uppercase; }
+  .fila { display: grid; grid-template-columns: minmax(max-content, 40%) 1px minmax(0, 1fr) 26px; align-items: center; gap: 12px; min-height: 58px; padding: 0 18px; width: 100%; text-align: left; font-size: 15px; text-transform: uppercase; }
   .fila.simple { grid-template-columns: 1fr 26px; }
-  .fila .l, .fila .r { min-width: 0; overflow-wrap: anywhere; }
+  .fila .l, .fila .r { min-width: 0; overflow-wrap: break-word; }
   .fila .l { white-space: nowrap; } .fila .r { font-size: 13px; }
   .fila .v { width: 1px; height: 30px; background: #d4d4d4; }
   .fila .ico { width: 22px; height: 22px; }
@@ -457,6 +457,7 @@
   if (par.get("q")) irBuscar(par.get("q"));
   else if (par.has("menu")) irMenu();
   else if (par.has("buscar")) { irSugerencias(); try { q.focus(); } catch (e) {} }
+  else if (SECCIONES[par.get("sec")]) { $("logo").setAttribute("aria-expanded", "true"); irSeccion(par.get("sec")); }
   else arrancar();
   try { sessionStorage.setItem("oswoVisto", "1"); } catch (e) {}
 })();
