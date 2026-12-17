@@ -19,7 +19,6 @@
   "capacidad_ml": 293,
   "material": "VIDRIO",
   "fotos": 4,
-  "nuevo": true,
   "etiquetas": [
    "CUVERO",
    "IMPRIMIR",
@@ -50,7 +49,6 @@
   "capacidad_ml": 1000,
   "material": "vidrio",
   "fotos": 5,
-  "nuevo": true,
   "etiquetas": [
    "CERVEZA",
    "CERBEZA",
@@ -81,7 +79,6 @@
   "capacidad_ml": 1100,
   "material": "VIDRIO",
   "fotos": 5,
-  "nuevo": true,
   "etiquetas": [
    "SALUD",
    "OFICINA",
@@ -108,9 +105,34 @@
   "capacidad_ml": 355,
   "material": "VIDRIO",
   "fotos": 6,
-  "nuevo": true,
   "etiquetas": [
    "NORMANDIA"
+  ]
+ },
+ {
+  "codigo": 223,
+  "categoria": "jarras",
+  "tipo": "DECANTER",
+  "modelo": "TORINO 1L",
+  "marca": "CRISTAR",
+  "descripcion": "MODELO TORINO, REFERENCIA 0724AL12, DECANTER FABRICADO EN VIDRIO DE ALTA CALIDAD, CAPACIDAD DE 1000 ML (1 LITRO / 33 4/5 OZ), DIMENSIONES APROXIMADAS DE 22 CM DE ALTO X 7.4 CM DE DIÁMETRO, PRESENTACIÓN DE 1 PIEZA, COLOR TRANSPARENTE, DISEÑO CLÁSICO Y ELEGANTE DE SILUETA ALARGADA, CUERPO ENSANCHADO EN LA PARTE INFERIOR, CUELLO ESTRECHO Y BOCA LIGERAMENTE ACAMPANADA, BASE CIRCULAR ESTABLE, SUPERFICIE LISA Y CRISTALINA QUE PERMITE APRECIAR EL COLOR DE LAS BEBIDAS, IDEAL PARA SERVIR VINO, AGUA, JUGOS Y OTRAS BEBIDAS, SU FORMATO PERMITE UNA PRESENTACIÓN SOFISTICADA EN MESAS, BARES Y REUNIONES, FACILITA EL SERVICIO DE BEBIDAS Y CONTRIBUYE A LA AIREACIÓN DEL VINO, PAÍS DE FABRICACIÓN: COLOMBIA.",
+  "precio": 60.4,
+  "unidad": "piezas",
+  "venta": "pieza",
+  "descuentos": [
+   {
+    "desde": 12,
+    "porcentaje": 10
+   }
+  ],
+  "estado": "disponible",
+  "material": "VIDRIO",
+  "fotos": 6,
+  "etiquetas": [
+   "JARRA",
+   "VINO",
+   "JUGO",
+   "DECANTADORA"
   ]
  },
  {
@@ -133,7 +155,6 @@
   "capacidad_ml": 1000,
   "material": "VIDRIO",
   "fotos": 6,
-  "nuevo": true,
   "etiquetas": [
    "CONSERVAS",
    "CONTENEDOR",
@@ -167,7 +188,6 @@
   "capacidad_ml": 500,
   "material": "VIDRIO",
   "fotos": 5,
-  "nuevo": true,
   "etiquetas": [
    "OLIVA",
    "VINAGRE",
@@ -192,7 +212,6 @@
   "material": "VIDRIO",
   "contenido": "12 PIEZAS",
   "fotos": 6,
-  "nuevo": true,
   "etiquetas": [
    "TAPA PLATICO",
    "TAPA PRESION",
@@ -219,7 +238,6 @@
   "capacidad_ml": 2200,
   "material": "ACERO VITRIFICADO",
   "fotos": 4,
-  "nuevo": true,
   "etiquetas": [
    "CAFETERA",
    "SILBADORA"
@@ -236,8 +254,7 @@
   "unidad": "piezas",
   "venta": "pieza",
   "estado": "disponible",
-  "fotos": 4,
-  "nuevo": true
+  "fotos": 4
  },
  {
   "codigo": 804,
@@ -251,8 +268,7 @@
   "venta": "juego",
   "estado": "disponible",
   "contenido": "24 PIEZAS",
-  "fotos": 4,
-  "nuevo": true
+  "fotos": 4
  },
  {
   "codigo": 949,
@@ -271,8 +287,7 @@
   "estado": "disponible",
   "material": "ACERO VITRIFICADO",
   "contenido": "9 PIEZAS",
-  "fotos": 6,
-  "nuevo": true
+  "fotos": 6
  },
  {
   "codigo": 1086,
@@ -292,7 +307,6 @@
   "material": "CUERPO DE ALUMINIO",
   "contenido": "18 PIEZAS",
   "fotos": 6,
-  "nuevo": true,
   "etiquetas": [
    "ROJO",
    "TAPA DE VIDRIO"
@@ -311,8 +325,31 @@
   "estado": "disponible",
   "material": "ACERO VITRIFICADO",
   "contenido": "3 PIEZAS",
-  "fotos": 4,
-  "nuevo": true
+  "fotos": 4
+ },
+ {
+  "codigo": 1156,
+  "categoria": "vajillas",
+  "tipo": "VAJILLA",
+  "modelo": "NEGRONI 16PZ",
+  "marca": "CROWN BACCARA",
+  "descripcion": "VAJILLA CROWN BACCARA MODELO NEGRONI DE CERÁMICA CON SUPERFICIE LISA Y ACABADO MATE SATINADO, COLOR NEGRO PROFUNDO EN UN DISEÑO MONOCROMÁTICO MINIMALISTA DE FORMAS REDONDEADAS Y LÍNEAS LIMPIAS SIN DECORACIONES, 16 PIEZAS PARA 4 PERSONAS (4 PLATOS TRINCHE DE 27 CM, 4 ENSALADEROS DE 20.5 CM, 4 BOWLS DE 500 ML Y 4 TAZAS DE 350 ML), COMPATIBLE CON MICROONDAS",
+  "precio": 1150.77,
+  "unidad": "juegos",
+  "venta": "juego",
+  "promocion": {
+   "articulo": 1156,
+   "porcentaje": 15
+  },
+  "estado": "disponible",
+  "material": "CERÁMICA",
+  "contenido": "16 PIEZAS",
+  "fotos": 6,
+  "etiquetas": [
+   "NEGRO",
+   "NEGRA",
+   "REGALO"
+  ]
  },
  {
   "codigo": 1157,
@@ -332,7 +369,6 @@
   "material": "CERÁMICA",
   "contenido": "12 PIEZAS",
   "fotos": 6,
-  "nuevo": true,
   "etiquetas": [
    "BLANCO Y NEGRO",
    "REGALO",
