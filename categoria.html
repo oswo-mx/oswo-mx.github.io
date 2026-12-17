@@ -2,107 +2,110 @@
 <html lang="es">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, minimum-scale=1, viewport-fit=cover">
+<script>
+(function () { try { if (sessionStorage.getItem("oswoVisto")) document.documentElement.classList.add("vuelta"); } catch (e) {} })();
+</script>
 <title>Catálogo | OSWO</title>
-<meta name="description" content="Catálogo OSWO: artículos de cristalería, cocina y mesa.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;600&display=swap" rel="stylesheet">
 <style>
-  /* Cambia colores, fuente e imágenes solo aquí */
+  /* ===== Fondo: por ahora blanco. Cuando elijas imagen, pon aquí las URLs ===== */
   :root {
-    --color-principal: #0071c4;
-    --color-texto: #ffffff;
-    --velo: rgba(10, 20, 30, .55);
-    --cristal: rgba(255, 255, 255, .14);
-    --cristal-borde: rgba(255, 255, 255, .28);
-    --fuente: 'Fredoka', system-ui, sans-serif;
-    --imagen-fondo: url("https://ik.imagekit.io/oswo/fondo1.webp?updatedAt=1796761527261");
-    --ancho-menu: 260px;
+    --fondo-v: none; --fondo-h: none; --velo: 0;
+    --azul: #0071c4; --gris: #666666;
+    --cristal: rgba(255, 255, 255, .78);
+    --borde: 1px solid rgba(255, 255, 255, .95);
+    --sombra: 0 4px 18px rgba(0, 0, 0, .07);
+    --sombra-h: 0 8px 26px rgba(0, 0, 0, .13);
+    --radio: 14px; --ancho: 920px; --foto: 120px;
   }
-  * { box-sizing: border-box; margin: 0; }
-  body { font-family: var(--fuente); color: var(--color-texto); background: #1b2630; line-height: 1.5; }
+  * { box-sizing: border-box; margin: 0; -webkit-tap-highlight-color: transparent; }
+  html { background: #fff; overflow-x: hidden; }
+  html { scrollbar-gutter: stable; }
+  @supports not (scrollbar-gutter: stable) { html { overflow-y: scroll; } }
+  body { font-family: 'Fredoka', system-ui, sans-serif; font-weight: 400; font-size: 15px; letter-spacing: .3px; color: var(--gris); text-transform: uppercase; min-height: 100vh; min-height: 100svh; overflow-x: hidden; overflow-x: clip; max-width: 100%; }
   a { color: inherit; text-decoration: none; }
-  :focus-visible { outline: 3px solid #fff; outline-offset: 3px; }
+  button, select { font: inherit; color: inherit; text-transform: inherit; letter-spacing: inherit; }
+  button { background: none; border: 0; cursor: pointer; }
+  :focus-visible { outline: 2px solid var(--azul); outline-offset: 3px; }
 
-  .fondo { position: fixed; top: 0; left: 0; width: 100%; height: 100vh; height: 100lvh; z-index: -1; background: var(--imagen-fondo) center / cover no-repeat; }
-  .fondo::after { content: ""; position: absolute; inset: 0; background: var(--velo); }
+  .fondo { position: fixed; top: 0; left: 0; width: 100%; height: 100vh; height: 100lvh; z-index: -1; background: #fff var(--fondo-h) center / cover no-repeat; }
+  @media (orientation: portrait) { .fondo { background-image: var(--fondo-v); } }
+  .fondo::after { content: ""; position: absolute; inset: 0; background: #000; opacity: var(--velo); }
 
-  .menu {
-    position: fixed; top: 0; left: 0; bottom: 0; width: var(--ancho-menu); z-index: 20;
-    display: flex; flex-direction: column; padding: 36px 28px;
-    background: var(--cristal); border-right: 1px solid var(--cristal-borde);
-    -webkit-backdrop-filter: blur(14px); backdrop-filter: blur(14px);
+  .barra {
+    position: fixed; z-index: 30; top: calc(env(safe-area-inset-top, 0px) + 14px); left: 50%;
+    width: min(calc(100% - 28px), var(--ancho)); height: 58px; transform: translateX(-50%);
+    display: flex; align-items: center; gap: 10px; padding: 0 18px;
+    background: var(--cristal); border: var(--borde); border-radius: var(--radio); box-shadow: var(--sombra);
+    -webkit-backdrop-filter: blur(18px); backdrop-filter: blur(18px);
   }
-  .menu .logo img { display: block; width: 140px; height: auto; }
-  .menu nav { margin-top: 56px; display: flex; flex-direction: column; gap: 6px; }
-  .menu nav a { padding: 10px 14px; border-left: 2px solid transparent; font-size: 1.1rem; opacity: .85; }
-  .menu nav a:hover { opacity: 1; border-left-color: rgba(255,255,255,.6); }
-  .menu nav a[aria-current="page"] { opacity: 1; font-weight: 500; border-left-color: #fff; }
-  .badge { display: inline-block; min-width: 22px; padding: 0 7px; margin-left: 6px; border-radius: 11px; background: var(--color-principal); color: #fff; font-size: .8rem; text-align: center; }
-  .menu .pie { margin-top: auto; font-size: .85rem; opacity: .7; }
+  .logo-btn { display: flex; flex: none; }
+  .logo-btn img { display: block; height: 24px; width: auto; }
+  .buscador { flex: 1; display: flex; align-items: center; justify-content: flex-end; height: 100%; min-width: 0; }
+  .ico { width: 24px; height: 24px; fill: none; stroke: #7a7a7a; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; flex: none; }
 
-  .barra { display: none; }
+  .pagina { width: min(calc(100% - 28px), var(--ancho)); margin: 0 auto; padding: calc(env(safe-area-inset-top, 0px) + 82px) 0 120px; }
+  .linea { position: relative; width: 88%; margin: 0 auto 22px; padding: 10px 0 12px; min-height: 46px; text-align: center; font-size: 16px; }
+  .linea::after { content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 1px; background: #cfcfcf; transform: scaleX(0); transition: transform .9s cubic-bezier(.22, 1, .36, 1); }
+  .linea.on::after { transform: scaleX(1); }
+  .linea span { display: inline-block; opacity: 0; transform: translateY(10px); transition: opacity .35s ease, transform .35s ease; }
+  .linea.ok span { opacity: 1; transform: none; transition: opacity .8s ease, transform .9s cubic-bezier(.22, 1, .36, 1); }
 
-  main { margin-left: var(--ancho-menu); min-height: 100vh; padding: 64px 48px; }
-  .contenido { max-width: 1100px; }
-  h1 { font-size: clamp(2.2rem, 5vw, 3.4rem); font-weight: 500; line-height: 1.12; }
-  .intro { margin-top: 14px; font-size: 1.1rem; opacity: .9; max-width: 44ch; }
+  /* Flecha y filtros */
+  .cab { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; margin-bottom: 14px; }
+  .atras, .filtros select, .chip, .btn { background: var(--cristal); border: var(--borde); border-radius: 12px; box-shadow: var(--sombra); -webkit-backdrop-filter: blur(18px); backdrop-filter: blur(18px); transition: box-shadow .25s ease; }
+  .atras { display: flex; align-items: center; justify-content: center; width: 46px; height: 46px; flex: none; }
+  .atras .ico { width: 22px; height: 22px; }
+  .filtros { display: flex; flex-wrap: wrap; gap: 10px; }
+  .filtros select, .chip { height: 40px; padding: 0 14px; font-size: 13px; color: var(--gris); max-width: 100%; }
+  .filtros select { appearance: none; -webkit-appearance: none; padding-right: 30px; background-image: linear-gradient(45deg, transparent 50%, #888 50%), linear-gradient(135deg, #888 50%, transparent 50%); background-position: calc(100% - 17px) 17px, calc(100% - 12px) 17px; background-size: 5px 5px; background-repeat: no-repeat; background-color: rgba(255, 255, 255, .78); }
+  .chip[aria-pressed="true"] { color: var(--azul); box-shadow: var(--sombra-h); }
+  @media (hover: hover) { .atras:hover, .chip:hover, .btn:hover, .filtros select:hover { box-shadow: var(--sombra-h); } }
 
-  .subsecciones { margin-top: 40px; display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
-  .sub {
-    display: flex; flex-direction: column; justify-content: flex-end; min-height: 150px; padding: 22px;
-    border-radius: 6px; background: var(--cristal); border: 1px solid var(--cristal-borde);
-    -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px);
+  @media (max-width: 899px) {
+    .cab { flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; padding: 4px 2px 14px; margin: -4px -2px 0; }
+    .cab::-webkit-scrollbar { display: none; }
+    .filtros { flex-wrap: nowrap; } .filtros select, .chip { flex: none; }
   }
-  .sub:hover { background: rgba(255,255,255,.26); }
-  .sub h2 { font-size: 1.4rem; font-weight: 500; }
-  .sub p { margin-top: 4px; font-size: .95rem; opacity: .8; }
 
+  /* Mosaico responsivo de microfichas */
+  .mos { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 420px), 1fr)); gap: 14px; }
+  .ficha, .vacio { background: var(--cristal); border: var(--borde); border-radius: var(--radio); box-shadow: var(--sombra); -webkit-backdrop-filter: blur(18px); backdrop-filter: blur(18px); transition: box-shadow .25s ease; }
+  .ficha { position: relative; display: grid; grid-template-columns: var(--foto) 1fr; gap: 16px; align-items: stretch; padding: 12px; min-height: calc(var(--foto) + 24px); }
+  .ficha img, .ficha .sf { width: var(--foto); height: var(--foto); object-fit: cover; border-radius: 10px; background: #e6e6e6; }
+  .ficha .tx { display: flex; flex-direction: column; min-width: 0; }
+  .ficha .c { font-size: 13px; }
+  .ficha .t { margin-top: 2px; font-size: 16px; line-height: 1.15; overflow-wrap: anywhere; }
+  .ficha .m { margin-top: 6px; font-size: 11px; line-height: 1.35; overflow-wrap: anywhere; }
+  .ficha .p { margin-top: auto; display: flex; align-items: baseline; gap: 2px; line-height: 1; }
+  .ficha .p b { font-size: 26px; font-weight: 400; } .ficha .p span { font-size: 13px; }
+  .ficha .ojo { position: absolute; right: 14px; bottom: 12px; display: flex; }
+  .ficha .ojo .ico { width: 26px; height: 26px; stroke: #b0b0b0; }
+  .ficha .et { position: absolute; top: 20px; left: 20px; padding: 3px 9px; font-size: 10px; color: var(--azul); background: rgba(255, 255, 255, .92); border-radius: 8px; box-shadow: var(--sombra); }
+  .ficha.apagada img { opacity: .55; }
+  @media (hover: hover) { .ficha:hover { box-shadow: var(--sombra-h); } }
+  .ficha:focus-visible { box-shadow: var(--sombra-h); }
+  .vacio { grid-column: 1 / -1; padding: 18px; font-size: 14px; line-height: 1.45; }
+  .vacio a { text-decoration: underline; }
+  .mas { grid-column: 1 / -1; display: flex; justify-content: center; }
+  .btn { display: flex; align-items: center; justify-content: center; min-width: 200px; min-height: 48px; padding: 0 22px; font-size: 14px; }
 
-  .volver { display: inline-block; margin-bottom: 14px; opacity: .8; }
-  .volver:hover { opacity: 1; }
-  .filtros { margin-top: 28px; display: flex; flex-wrap: wrap; gap: 10px; align-items: center; }
-  .filtros select, .filtros input[type=number] {
-    font: inherit; color: #fff; padding: 9px 12px; border-radius: 6px; max-width: 170px;
-    background: rgba(20,30,40,.55); border: 1px solid var(--cristal-borde);
-  }
-  .filtros option { color: #111; background: #fff; }
-  .filtros label { display: flex; gap: 6px; align-items: center; font-size: .95rem; }
-  .estado { margin-top: 18px; opacity: .85; }
-  .lista { margin-top: 20px; display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 16px; }
-  .art { display: flex; flex-direction: column; border-radius: 6px; overflow: hidden; background: var(--cristal); border: 1px solid var(--cristal-borde); -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px); }
-  .art.apagado { opacity: .7; }
-  .foto { position: relative; aspect-ratio: 1; background: rgba(255,255,255,.9); display: flex; align-items: center; justify-content: center; color: #8a97a3; }
-  .foto img { width: 100%; height: 100%; object-fit: contain; }
-  .marca { position: absolute; top: 10px; left: 10px; padding: 3px 10px; border-radius: 6px; background: var(--color-principal); color: #fff; font-size: .8rem; }
-  .cuerpo { padding: 16px; display: flex; flex-direction: column; gap: 6px; flex: 1; }
-  .cuerpo h2 { font-size: 1.15rem; font-weight: 500; }
-  .tipo { font-size: .9rem; opacity: .75; }
-  .precio { font-size: 1.4rem; font-weight: 500; }
-  .precio small { font-size: .85rem; opacity: .75; font-weight: 400; }
-  .tachado { text-decoration: line-through; opacity: .65; font-size: 1rem; margin-right: 6px; }
-  .nota { font-size: .88rem; opacity: .9; }
-  .promo { font-size: .9rem; padding: 8px 10px; border-radius: 6px; background: rgba(255,255,255,.16); }
-  .acciones { margin-top: auto; padding-top: 10px; }
-  .btn { display: block; text-align: center; padding: 10px; border-radius: 6px; background: var(--color-principal); color: #fff; font-weight: 500; }
-  .btn.sec { background: var(--cristal); border: 1px solid var(--cristal-borde); }
-  @media (max-width: 800px) {
-    .barra {
-      display: flex; align-items: center; justify-content: space-between;
-      position: fixed; top: 0; left: 0; right: 0; z-index: 30; padding: 12px 20px;
-      background: var(--cristal); border-bottom: 1px solid var(--cristal-borde);
-      -webkit-backdrop-filter: blur(14px); backdrop-filter: blur(14px);
-    }
-    .barra img { width: 96px; display: block; }
-    .barra button { background: none; border: 0; color: #fff; font: inherit; font-size: 1rem; padding: 8px 4px; cursor: pointer; }
-    .menu { transform: translateX(-100%); transition: transform .25s ease; padding-top: 80px; background: rgba(20, 30, 40, .82); }
-    .menu.abierto { transform: none; }
-    .menu .logo { display: none; }
-    .menu nav { margin-top: 0; }
-    main { margin-left: 0; padding: 96px 24px 48px; }
-  }
-  @media (prefers-reduced-motion: reduce) { .menu { transition: none; } }
+  .carro { position: fixed; z-index: 30; left: 16px; bottom: calc(env(safe-area-inset-bottom, 0px) + 22px); width: 54px; height: 54px; display: flex; align-items: center; justify-content: center; background: var(--cristal); border: var(--borde); border-radius: 12px; box-shadow: var(--sombra); -webkit-backdrop-filter: blur(18px); backdrop-filter: blur(18px); }
+  .carro[hidden] { display: none; }
+  .carro .ico { width: 30px; height: 30px; }
+  .carro b { position: absolute; top: -8px; right: -8px; min-width: 24px; height: 24px; padding: 0 6px; border-radius: 12px; background: var(--azul); color: #fff; font-size: 13px; font-weight: 600; display: flex; align-items: center; justify-content: center; }
+  @media (min-width: 900px) { .barra { height: 68px; top: 22px; } .logo-btn img { height: 30px; } .pagina { padding-top: 108px; } }
+  @media (min-width: 1100px) { .carro { top: 26px; bottom: auto; left: auto; right: max(20px, calc((100vw - var(--ancho)) / 2 - 300px)); width: 62px; height: 62px; } }
+
+  /* Animaciones: entran desde abajo una tras otra; salen hacia abajo empezando por la de abajo */
+  @keyframes entra-abajo { from { opacity: 0; transform: translateY(30px); } to { opacity: 1; transform: none; } }
+  @keyframes sale-abajo { to { opacity: 0; transform: translateY(30px); } }
+  .entra-abajo { animation: entra-abajo .6s cubic-bezier(.22, 1, .36, 1) both; }
+  .sale-abajo { animation: sale-abajo .35s ease forwards; }
+  @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation-duration: .01ms !important; animation-delay: 0s !important; transition: none !important; } }
 </style>
 </head>
 <body>
@@ -110,165 +113,134 @@
 <div class="fondo" role="presentation"></div>
 
 <header class="barra">
-  <a href="index.html" aria-label="OSWO, inicio"><img src="https://ik.imagekit.io/oswo/logoOSWObco.png" alt="OSWO"></a>
-  <button id="abrir" aria-expanded="false" aria-controls="menu">Menú</button>
+  <a class="logo-btn" href="index.html?menu=1" aria-label="Menú"><img src="https://ik.imagekit.io/oswo/logo%20oswo.png?updatedAt=1796721242894" alt="OSWO"></a>
+  <a class="buscador" href="index.html?buscar=1" aria-label="Buscar en el catálogo"><svg class="ico" viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5 21 21"/></svg></a>
 </header>
 
-<aside class="menu" id="menu">
-  <a class="logo" href="index.html" aria-label="OSWO, inicio"><img src="https://ik.imagekit.io/oswo/logoOSWObco.png" alt="OSWO"></a>
-  <nav aria-label="Secciones">
-    <a href="index.html">Inicio</a>
-    <a id="nav-cristaleria" href="cristaleria.html">Cristalería</a>
-    <a id="nav-cocina" href="cocina.html">Cocina</a>
-    <a href="carrito.html">Carrito <span id="badge" class="badge" hidden></span></a>
-    <a href="https://wa.me/525521133250?text=Hola%20OSWO">Contacto</a>
-  </nav>
-  <p class="pie">Cocina, mesa y cristalería</p>
-</aside>
-
-<main>
-  <div class="contenido">
-    <a class="volver" id="volver" href="index.html">&larr; Inicio</a>
-    <h1 id="titulo">Catálogo</h1>
-    <div class="filtros" id="filtros" hidden>
-      <select id="f-marca" aria-label="Marca"></select>
-      <select id="f-tipo" aria-label="Tipo"></select>
-      <input id="f-precio" type="number" min="0" placeholder="Precio máximo" aria-label="Precio máximo">
-      <label><input id="f-desc" type="checkbox"> Con descuento o promoción</label>
-      <label><input id="f-disp" type="checkbox"> Solo disponibles</label>
-      <select id="f-orden" aria-label="Ordenar">
-        <option value="orden">Orden del catálogo</option>
-        <option value="asc">Precio: menor a mayor</option>
-        <option value="desc">Precio: mayor a menor</option>
-      </select>
-    </div>
-    <p class="estado" id="estado">Cargando artículos…</p>
-    <div class="lista" id="lista"></div>
-  </div>
+<main class="pagina">
+  <div class="linea" id="linea"><span id="linea-t"></span></div>
+  <div class="cab" id="cab"></div>
+  <div class="mos" id="mos" aria-live="polite"></div>
 </main>
+<a class="carro" id="carro" href="carrito.html" aria-label="Ver carrito" hidden><svg class="ico" viewBox="0 0 24 24"><path d="M2.5 4h3l2.3 10.5h10.7L20.5 8H6.3"/><circle cx="9.5" cy="19" r="1.6"/><circle cx="17" cy="19" r="1.6"/></svg><b id="carro-n"></b></a>
 
 <script>
-  var boton = document.getElementById('abrir');
-  var menu = document.getElementById('menu');
-  boton.addEventListener('click', function () {
-    var abierto = menu.classList.toggle('abierto');
-    boton.setAttribute('aria-expanded', abierto);
-    boton.textContent = abierto ? 'Cerrar' : 'Menú';
-  });
+(function () {
+  "use strict";
+  /* ============ CONFIGURACIÓN (editable) ============ */
+  var IMG = { base: "https://ik.imagekit.io/oswo/", ext: "jpg" };
+  var WHATSAPP = "https://wa.me/525521133250?text=Hola%20OSWO";
+  var POR_PAGINA = 24; /* fichas que se muestran antes del botón "Ver más" */
+  var CATS = { vasos: ["Cristalería", "Vasos"], copas: ["Cristalería", "Copas"], jarras: ["Cristalería", "Jarras"], tarros: ["Cristalería", "Tarros"], servicio: ["Cristalería", "Servicio"], refractarios: ["Cristalería", "Refractarios"],
+    vajillas: ["Cocina", "Vajillas"], baterias: ["Cocina", "Baterías"], sartenes: ["Cocina", "Sartenes"], cacerolas: ["Cocina", "Cacerolas"], cubiertos: ["Cocina", "Cubiertos"], accesorios: ["Cocina", "Accesorios"] };
 
-  var WA = 'https://wa.me/525521133250?text=';
-  var IMAGENES = { base: 'https://ik.imagekit.io/oswo/', ext: 'jpg' };
-  var CATS = {
-    vasos: ['cristaleria', 'Vasos'], copas: ['cristaleria', 'Copas'], jarras: ['cristaleria', 'Jarras'],
-    tarros: ['cristaleria', 'Tarros'], servicio: ['cristaleria', 'Servicio'], refractarios: ['cristaleria', 'Refractarios'],
-    vajillas: ['cocina', 'Vajillas'], baterias: ['cocina', 'Baterías'], sartenes: ['cocina', 'Sartenes'],
-    cacerolas: ['cocina', 'Cacerolas'], cubiertos: ['cocina', 'Cubiertos'], accesorios: ['cocina', 'Accesorios']
-  };
   var $ = function (id) { return document.getElementById(id); };
-  var esc = function (t) { return String(t == null ? '' : t).replace(/[&<>"']/g, function (c) { return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]; }); };
-  var money = function (n) { return '$' + n.toLocaleString('es-MX', { minimumFractionDigits: 2, maximumFractionDigits: 2 }); };
-  var conDesc = function (p, pct) { return Math.round(p * (100 - pct)) / 100; };
-  var rango = { disponible: 0, por_llegar: 1, agotado: 2 };
+  var esc = function (t) { return String(t == null ? "" : t).replace(/[&<>"']/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]; }); };
+  var RAPIDO = window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches;
+  var pausa = function (ms) { return new Promise(function (r) { setTimeout(r, RAPIDO ? 0 : ms); }); };
+  var cab = $("cab"), mos = $("mos"), lin = $("linea"), lt = $("linea-t"), tl = 0, turno = 0;
+  var ICO = {
+    ojo: '<svg class="ico" viewBox="0 0 24 24"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg>',
+    atras: '<svg class="ico" viewBox="0 0 24 24"><path d="m15 5-7 7 7 7"/></svg>'
+  };
 
-  var cat = new URLSearchParams(location.search).get('c');
-  var info = CATS[cat];
-  var todos = [], porCodigo = {}, promosA = {};
-
-  function img(src, w) {
-    if (!src) return '';
-    return src.indexOf('ik.imagekit.io') > -1 ? src + (src.indexOf('?') > -1 ? '&' : '?') + 'tr=w-' + w : src;
+  function carritoN() { try { return Object.keys(JSON.parse(localStorage.getItem("oswoCarrito") || "{}")).length; } catch (e) { return 0; } }
+  function pintarCarro() { var n = carritoN(); $("carro").hidden = !n; $("carro-n").textContent = n; }
+  async function ponerLinea(t) {
+    var mi = ++tl; lin.classList.remove("ok");
+    await pausa(lt.textContent ? 380 : 0); if (mi !== tl) return;
+    lt.textContent = t; lin.classList.add("on", "ok");
   }
-  function primera(p) {
-    if (p.imagen) return p.imagen;
-    if (p.imagenes && p.imagenes.length) return p.imagenes[0];
-    var car = p.carpeta || (p.fotos ? p.codigo : '');
-    return car ? IMAGENES.base + car + '/' + car + '-1' + ((p.ext || IMAGENES.ext) ? '.' + (p.ext || IMAGENES.ext) : '') : '';
-  }
-  function estadoDe(p) { return p.estado || 'disponible'; }
-
-  function tarjeta(p) {
-    var est = estadoDe(p), h = '';
-    var f1 = primera(p);
-    var foto = f1 ? '<img src="' + esc(img(f1, 480)) + '" alt="' + esc(p.modelo) + '" loading="lazy">' : 'Sin foto';
-    var marca = est === 'agotado' ? 'Agotado' : est === 'por_llegar' ? 'Próximamente' : p.nuevo ? 'Nuevo' : '';
-    h += '<article class="art' + (est !== 'disponible' ? ' apagado' : '') + '"><div class="foto">' + foto + (marca ? '<span class="marca">' + marca + '</span>' : '') + '</div><div class="cuerpo">';
-    h += '<h2>' + esc(p.modelo) + '</h2><div class="tipo">' + esc(p.tipo) + (p.marca ? ' · ' + esc(p.marca) : '') + '</div>';
-    var ofertaJuego = (promosA[p.codigo] || []).filter(function (x) { return x.juego.codigo !== p.codigo && estadoDe(x.juego) === 'disponible'; })[0];
-    h += '<div class="precio">' + money(p.precio) + ' <small>/ ' + esc(p.unidad || 'pieza') + '</small></div>';
-    if (p.contenido) h += '<div class="nota">Incluye ' + esc(p.contenido) + '</div>';
-    if (p.capacidad_ml) h += '<div class="nota">' + p.capacidad_ml + ' ml' + (p.material ? ' · ' + esc(p.material) : '') + '</div>';
-    else if (p.material) h += '<div class="nota">' + esc(p.material) + '</div>';
-    if (est === 'por_llegar' && p.llegada) h += '<div class="nota">Llega aprox. el ' + new Date(p.llegada + 'T00:00').toLocaleDateString('es-MX', { day: 'numeric', month: 'long' }) + '</div>';
-    if (est === 'disponible') {
-      (p.descuentos || []).forEach(function (d) { h += '<div class="promo">' + d.desde + '+ ' + esc(p.unidad || 'piezas') + ': <b>' + money(conDesc(p.precio, d.porcentaje)) + '</b> c/u (' + d.porcentaje + '% menos)</div>'; });
-      if (p.promocion) {
-        var t = porCodigo[p.promocion.articulo];
-        if (t && estadoDe(t) === 'disponible') {
-          var pf = money(conDesc(t.precio, p.promocion.porcentaje));
-          h += '<div class="promo">' + (t.codigo === p.codigo ? 'Compra 2 y el segundo te queda en <b>' + pf + '</b>' : 'Con este juego, ' + esc(t.tipo) + ' ' + esc(t.modelo) + ' a <b>' + pf + '</b>') + '</div>';
-        }
-      }
-      if (ofertaJuego) h += '<div class="promo">Con el juego ' + esc(ofertaJuego.juego.modelo) + ': <b>' + money(conDesc(p.precio, ofertaJuego.pct)) + '</b></div>';
-    }
-    h += '<div class="acciones">';
-    if (est === 'disponible') h += '<a class="btn" href="articulo.html?codigo=' + p.codigo + '">Ver artículo</a>';
-    else h += '<a class="btn sec" href="' + WA + encodeURIComponent('Hola OSWO, me interesa el artículo ' + p.codigo + ' ' + p.modelo) + '">Preguntar por WhatsApp</a>';
-    return h + '</div></div></article>';
+  function precio(n) { var s = Number(n).toFixed(2).split("."); return "<b>" + Number(s[0]).toLocaleString("es-MX") + "</b><span>." + s[1] + "</span>"; }
+  function ficha(p) {
+    var est = p.estado || "disponible", et = est === "agotado" ? "Agotado" : est === "por_llegar" ? "Próximamente" : p.nuevo ? "Nuevo" : "";
+    var foto = p.fotos ? "<img src=\"" + IMG.base + p.codigo + "/" + p.codigo + "-1." + IMG.ext + "?tr=w-300\" alt=\"" + esc(p.tipo) + "\" loading=\"lazy\">" : "<div class=\"sf\"></div>";
+    return "<a class=\"ficha" + (est !== "disponible" ? " apagada" : "") + "\" href=\"articulo.html?codigo=" + esc(p.codigo) + "\">" + foto + (et ? "<span class=\"et\">" + et + "</span>" : "") +
+      "<div class=\"tx\"><div class=\"c\">" + esc(p.codigo) + "</div><div class=\"t\">" + esc(p.tipo) + "</div><div class=\"m\">" + esc(p.modelo) + (p.marca ? "<br>" + esc(p.marca) : "") + "</div>" +
+      "<div class=\"p\">" + precio(p.precio) + "</div></div><span class=\"ojo\">" + ICO.ojo + "</span></a>";
   }
 
-  function opciones(sel, titulo, valores) {
-    sel.innerHTML = '<option value="">' + titulo + '</option>' + valores.map(function (v) { return '<option>' + esc(v) + '</option>'; }).join('');
+  /* ============ SALIDA: las secciones bajan una tras otra y luego se abre la otra página ============ */
+  function salirA(url) {
+    var hijos = [cab].concat(Array.prototype.slice.call(mos.children)), n = hijos.length; lin.classList.remove("ok");
+    hijos.forEach(function (el, i) { el.classList.remove("entra-abajo"); el.classList.add("sale-abajo"); el.style.animationDelay = Math.min(n - 1 - i, 8) * 50 + "ms"; });
+    setTimeout(function () { location.href = url; }, RAPIDO ? 0 : Math.min(n - 1, 8) * 50 + 380);
   }
-  var unicos = function (campo, lista) { return lista.map(function (p) { return p[campo]; }).filter(function (v, i, a) { return v && a.indexOf(v) === i; }).sort(); };
+  document.addEventListener("click", function (e) {
+    var a = e.target.closest("a[href]");
+    if (!a || a.target === "_blank" || e.metaKey || e.ctrlKey || e.shiftKey || a.origin !== location.origin) return;
+    if (!a.closest(".barra, .cab, .mos, .carro")) return;
+    e.preventDefault(); salirA(a.href);
+  });
+  window.addEventListener("pageshow", function (e) {
+    pintarCarro();
+    if (e.persisted) { [cab].concat(Array.prototype.slice.call(mos.children)).forEach(function (el) { el.classList.remove("sale-abajo"); el.style.animationDelay = ""; }); lin.classList.add("ok"); }
+  });
+  try { sessionStorage.setItem("oswoVisto", "1"); } catch (e) {}
+  pintarCarro();
 
-  function pintar(base) {
-    var marca = $('f-marca').value, tipo = $('f-tipo').value, max = parseFloat($('f-precio').value);
-    var lista = base.filter(function (p) {
-      if (marca && p.marca !== marca) return false;
-      if (tipo && p.tipo !== tipo) return false;
-      if (!isNaN(max) && p.precio > max) return false;
-      if ($('f-desc').checked && !((p.descuentos || []).length || p.promocion)) return false;
-      if ($('f-disp').checked && estadoDe(p) !== 'disponible') return false;
-      return true;
+  /* ============ PÁGINA ============ */
+  var cat = new URLSearchParams(location.search).get("c"), info = CATS[cat];
+  function aviso(html) { mos.innerHTML = "<div class=\"vacio entra-abajo\">" + html + "</div>"; }
+  if (!info) { ponerLinea("Catálogo"); aviso("Elige una sección desde el <a href=\"index.html?menu=1\"><u>menú</u></a>."); return; }
+  var area = info[0].toLowerCase().replace("í", "i");
+  document.title = info[1] + " | OSWO";
+
+  var todos = [], f = { marca: "", tipo: "", orden: "", desc: false }, visibles = POR_PAGINA;
+  var disp = function (p) { return (p.estado || "disponible") === "disponible" ? 0 : 1; };
+
+  function filtrados() {
+    var l = todos.filter(function (p) {
+      return (!f.marca || p.marca === f.marca) && (!f.tipo || p.tipo === f.tipo) && (!f.desc || (p.descuentos || []).length || p.promocion);
     });
-    var o = $('f-orden').value;
-    lista.sort(function (a, b) {
-      var r = rango[estadoDe(a)] - rango[estadoDe(b)];
-      if (r) return r;
-      if (o === 'asc') return a.precio - b.precio;
-      if (o === 'desc') return b.precio - a.precio;
+    return l.sort(function (a, b) {
+      var d = disp(a) - disp(b); if (d) return d;
+      if (f.orden === "asc") return a.precio - b.precio;
+      if (f.orden === "desc") return b.precio - a.precio;
       return (a.orden || 999) - (b.orden || 999) || String(a.modelo).localeCompare(b.modelo);
     });
-    $('lista').innerHTML = lista.map(tarjeta).join('');
-    $('estado').textContent = lista.length ? lista.length + (lista.length === 1 ? ' artículo' : ' artículos') : 'No hay artículos con esos filtros. Prueba quitar alguno.';
+  }
+  function opciones(titulo, campo) {
+    var v = todos.map(function (p) { return p[campo]; }).filter(function (x, i, a) { return x && a.indexOf(x) === i; }).sort();
+    return v.length < 2 ? "" : "<select data-f=\"" + campo + "\" aria-label=\"" + titulo + "\"><option value=\"\">" + titulo + "</option>" + v.map(function (x) { return "<option" + (f[campo] === x ? " selected" : "") + ">" + esc(x) + "</option>"; }).join("") + "</select>";
+  }
+  function pintarCab() {
+    var fil = opciones("Todas las marcas", "marca") + opciones("Todos los tipos", "tipo");
+    if (todos.length > 1) fil += "<select data-f=\"orden\" aria-label=\"Ordenar\"><option value=\"\">Orden del catálogo</option><option value=\"asc\"" + (f.orden === "asc" ? " selected" : "") + ">Precio: menor a mayor</option><option value=\"desc\"" + (f.orden === "desc" ? " selected" : "") + ">Precio: mayor a menor</option></select>" +
+      "<button class=\"chip\" type=\"button\" data-chip aria-pressed=\"" + f.desc + "\">Con descuento</button>";
+    cab.innerHTML = "<a class=\"atras\" href=\"index.html?sec=" + area + "\" aria-label=\"Volver a " + esc(info[0]) + "\">" + ICO.atras + "</a>" + (fil ? "<div class=\"filtros\">" + fil + "</div>" : "");
+  }
+  function linea(n, total) { return info[1] + " · " + (n === total ? total + (total === 1 ? " artículo" : " artículos") : n + " de " + total + " artículos"); }
+  function entrar(els, desde) { els.forEach(function (el, i) { el.classList.add("entra-abajo"); el.style.animationDelay = Math.min(i, 10) * 80 + "ms"; }); }
+
+  async function pintar(primera) {
+    var mi = ++turno, hijos = Array.prototype.slice.call(mos.children), n = hijos.length, l = filtrados(), html = "";
+    if (n && !primera) {
+      hijos.forEach(function (el, i) { el.classList.remove("entra-abajo"); el.classList.add("sale-abajo"); el.style.animationDelay = Math.min(n - 1 - i, 8) * 50 + "ms"; });
+      await pausa(Math.min(n - 1, 8) * 50 + 380); if (mi !== turno) return;
+    }
+    ponerLinea(linea(l.length, todos.length));
+    if (!todos.length) html = "<div class=\"vacio\">Por ahora no tenemos artículos en " + esc(info[1].toLowerCase()) + ", pero pronto habrá novedades. <a href=\"" + WHATSAPP + "\" target=\"_blank\" rel=\"noopener\">Escríbenos por WhatsApp</a></div>";
+    else if (!l.length) html = "<div class=\"vacio\">Con esos filtros no hay artículos por ahora. Prueba quitando alguno y te mostramos más opciones.</div>";
+    else html = l.slice(0, visibles).map(ficha).join("") + (l.length > visibles ? "<div class=\"mas\"><button class=\"btn\" type=\"button\" data-mas>Ver más (" + (l.length - visibles) + ")</button></div>" : "");
+    mos.innerHTML = html; entrar(Array.prototype.slice.call(mos.children));
   }
 
-  if (!info) {
-    $('titulo').textContent = 'Categoría no encontrada';
-    $('estado').innerHTML = 'Elige una categoría desde <a href="cristaleria.html"><u>Cristalería</u></a> o <a href="cocina.html"><u>Cocina</u></a>.';
-  } else {
-    $('titulo').textContent = info[1];
-    document.title = info[1] + ' | OSWO';
-    $('nav-' + info[0]).setAttribute('aria-current', 'page');
-    $('volver').href = info[0] + '.html';
-    $('volver').innerHTML = '&larr; ' + (info[0] === 'cocina' ? 'Cocina' : 'Cristalería');
-    fetch('productos.json').then(function (r) { if (!r.ok) throw 0; return r.json(); }).then(function (datos) {
-      datos.forEach(function (p) { porCodigo[p.codigo] = p; });
-      datos.forEach(function (p) {
-        if (p.promocion) (promosA[p.promocion.articulo] = promosA[p.promocion.articulo] || []).push({ juego: p, pct: p.promocion.porcentaje });
-      });
-      todos = datos.filter(function (p) { return p.categoria === cat && estadoDe(p) !== 'descontinuado'; });
-      opciones($('f-marca'), 'Todas las marcas', unicos('marca', todos));
-      opciones($('f-tipo'), 'Todos los tipos', unicos('tipo', todos));
-      $('filtros').hidden = !todos.length;
-      ['f-marca', 'f-tipo', 'f-precio', 'f-desc', 'f-disp', 'f-orden'].forEach(function (id) {
-        $(id).addEventListener('input', function () { pintar(todos); });
-      });
-      if (!todos.length) $('estado').textContent = 'Pronto agregaremos artículos en esta categoría.';
-      else pintar(todos);
-    }).catch(function () { $('estado').textContent = 'No se pudo cargar el catálogo. Intenta de nuevo en unos minutos.'; });
-  }
-  (function () { try { var n = Object.keys(JSON.parse(localStorage.getItem('oswoCarrito') || '{}')).length, b = document.getElementById('badge'); if (n && b) { b.hidden = false; b.textContent = n; } } catch (e) {} })();
+  cab.addEventListener("change", function (e) { var s = e.target.closest("select[data-f]"); if (!s) return; f[s.dataset.f] = s.value; visibles = POR_PAGINA; pintar(); });
+  cab.addEventListener("click", function (e) { var c = e.target.closest("[data-chip]"); if (!c) return; f.desc = !f.desc; c.setAttribute("aria-pressed", f.desc); visibles = POR_PAGINA; pintar(); });
+  mos.addEventListener("click", function (e) {
+    if (!e.target.closest("[data-mas]")) return;
+    var l = filtrados(), antes = visibles; visibles += POR_PAGINA;
+    var b = mos.querySelector(".mas"); if (b) b.remove();
+    var tmp = document.createElement("div"); tmp.innerHTML = l.slice(antes, visibles).map(ficha).join("") + (l.length > visibles ? "<div class=\"mas\"><button class=\"btn\" type=\"button\" data-mas>Ver más (" + (l.length - visibles) + ")</button></div>" : "");
+    var nuevos = Array.prototype.slice.call(tmp.children); nuevos.forEach(function (el) { mos.appendChild(el); }); entrar(nuevos);
+  });
+
+  fetch("productos.json").then(function (r) { if (!r.ok) throw 0; return r.json(); }).then(function (d) {
+    todos = d.filter(function (p) { return p.categoria === cat && (p.estado || "disponible") !== "descontinuado"; });
+    pintarCab(); cab.classList.add("entra-abajo"); pintar(true);
+  }).catch(function () { pintarCab(); ponerLinea(info[1]); aviso("No pudimos cargar el catálogo en este momento. Intenta de nuevo en unos minutos o <a href=\"" + WHATSAPP + "\" target=\"_blank\" rel=\"noopener\">escríbenos por WhatsApp</a>."); });
+})();
 </script>
 </body>
 </html>
