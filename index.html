@@ -8,7 +8,7 @@
 window.OswoCompartir = (function () {
   "use strict";
   var TEXTOS = { titulo: "Compartir", copiar: "Copiar enlace", copiado: "Enlace copiado ✓", error: "No se pudo copiar", cerrar: "Cerrar" };
-  var COPIAR_MENSAJE = false; /* false: "Copiar enlace" copia solo el enlace; true: copia título, código, descripción y enlace */
+  var COPIAR_MENSAJE = true; /* true: "Copiar enlace" copia el mensaje completo (título, código y enlace); false: copia solo el enlace */
   var RAPIDO = window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches;
   var panel, fondo, info, bCopiar, enlaces, actual, origen, tCierra, tCopia;
   var ICO_X = '<svg class="ico" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></svg>';
@@ -566,7 +566,7 @@ window.OswoCompartir = (function () {
 </script>
 <script>
 document.getElementById("comp-barra").addEventListener("click", function (e) {
-  OswoCompartir.abrir(function () { return { titulo: "OSWO · Cristalería y cocina", detalle: "Catálogo de cristalería y artículos de cocina y mesa", url: "https://oswo-mx.github.io/" }; }, e.currentTarget);
+  OswoCompartir.abrir(function () { return { titulo: "OSWO · Cristalería y cocina", url: "https://oswo-mx.github.io/" }; }, e.currentTarget);
 });
 </script>
 </body>
