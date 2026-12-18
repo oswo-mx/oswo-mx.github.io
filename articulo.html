@@ -4,6 +4,79 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, minimum-scale=1, viewport-fit=cover">
 <script>
+/* ============ COMPARTIR: menú nativo en el móvil; panel con enlaces en PC ============ */
+window.OswoCompartir = (function () {
+  "use strict";
+  var TEXTOS = { titulo: "Compartir", copiar: "Copiar enlace", copiado: "Enlace copiado ✓", error: "No se pudo copiar", cerrar: "Cerrar" };
+  var COPIAR_MENSAJE = false; /* false: "Copiar enlace" copia solo el enlace; true: copia título, código, descripción y enlace */
+  var RAPIDO = window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches;
+  var panel, fondo, info, bCopiar, enlaces, actual, origen, tCierra, tCopia;
+  var ICO_X = '<svg class="ico" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></svg>';
+  var enc = encodeURIComponent;
+  var mensaje = function (d) { return [d.titulo, d.detalle, d.url].filter(Boolean).join("\n"); };
+
+  function copiar(t) {
+    if (navigator.clipboard && window.isSecureContext) return navigator.clipboard.writeText(t);
+    return new Promise(function (ok, no) {
+      var a = document.createElement("textarea"); a.value = t; a.setAttribute("readonly", "");
+      a.style.cssText = "position:fixed;top:0;left:0;opacity:0"; document.body.appendChild(a); a.select(); a.setSelectionRange(0, 99999);
+      var bien = false; try { bien = document.execCommand("copy"); } catch (e) {} a.remove(); bien ? ok() : no();
+    });
+  }
+
+  function crear() {
+    fondo = document.createElement("div"); fondo.className = "cp-fondo"; fondo.hidden = true;
+    panel = document.createElement("div"); panel.className = "cp-panel"; panel.hidden = true;
+    panel.setAttribute("role", "dialog"); panel.setAttribute("aria-modal", "true"); panel.setAttribute("aria-label", TEXTOS.titulo);
+    panel.innerHTML = '<h2>' + TEXTOS.titulo + '</h2><div class="cp-info"></div>' +
+      '<button class="comp cp-x" type="button" aria-label="' + TEXTOS.cerrar + '">' + ICO_X + '</button>' +
+      '<button class="cp-btn cp-copiar" type="button">' + TEXTOS.copiar + '</button>' +
+      '<div class="cp-red"><a class="cp-btn" data-r="wa" target="_blank" rel="noopener">WhatsApp</a><a class="cp-btn" data-r="fb" target="_blank" rel="noopener">Facebook</a>' +
+      '<a class="cp-btn" data-r="tg" target="_blank" rel="noopener">Telegram</a><a class="cp-btn" data-r="mail">Correo</a></div>';
+    document.body.appendChild(fondo); document.body.appendChild(panel);
+    info = panel.querySelector(".cp-info"); bCopiar = panel.querySelector(".cp-copiar");
+    enlaces = {}; Array.prototype.forEach.call(panel.querySelectorAll("[data-r]"), function (a) { enlaces[a.dataset.r] = a; a.addEventListener("click", function () { setTimeout(cerrar, 150); }); });
+    fondo.addEventListener("click", cerrar); panel.querySelector(".cp-x").addEventListener("click", cerrar);
+    bCopiar.addEventListener("click", function () {
+      copiar(COPIAR_MENSAJE ? mensaje(actual) : actual.url).then(function () { bCopiar.textContent = TEXTOS.copiado; clearTimeout(tCopia); tCopia = setTimeout(cerrar, 1100); })
+        .catch(function () { bCopiar.textContent = TEXTOS.error; });
+    });
+    document.addEventListener("keydown", function (e) { if (e.key === "Escape" && !panel.hidden) cerrar(); });
+  }
+
+  function abrirPanel(d) {
+    if (!panel) crear(); actual = d; clearTimeout(tCierra); clearTimeout(tCopia);
+    info.textContent = [d.titulo, d.detalle && d.detalle.split("\n")[0]].filter(Boolean).join(" · ");
+    bCopiar.textContent = TEXTOS.copiar;
+    var m = mensaje(d);
+    enlaces.wa.href = "https://wa.me/?text=" + enc(m);
+    enlaces.fb.href = "https://www.facebook.com/sharer/sharer.php?u=" + enc(d.url);
+    enlaces.tg.href = "https://t.me/share/url?url=" + enc(d.url) + "&text=" + enc([d.titulo, d.detalle].filter(Boolean).join("\n"));
+    enlaces.mail.href = "mailto:?subject=" + enc(d.titulo) + "&body=" + enc(m);
+    fondo.hidden = false; panel.hidden = false; void panel.offsetWidth; fondo.classList.add("on"); panel.classList.add("on"); bCopiar.focus({ preventScroll: true });
+  }
+
+  function cerrar() {
+    if (!panel || panel.hidden) return; clearTimeout(tCopia);
+    fondo.classList.remove("on"); panel.classList.remove("on");
+    tCierra = setTimeout(function () { fondo.hidden = true; panel.hidden = true; if (origen && origen.focus) origen.focus({ preventScroll: true }); }, RAPIDO ? 0 : 400);
+  }
+
+  /* datos: función que devuelve { titulo, detalle, url }; el móvil abre el menú nativo, PC el panel */
+  function abrir(datos, desde) {
+    var d = datos(); origen = desde;
+    if (navigator.share && window.matchMedia && matchMedia("(pointer: coarse)").matches) {
+      navigator.share({ title: d.titulo, text: [d.titulo, d.detalle].filter(Boolean).join("\n"), url: d.url })
+        .catch(function (e) { if (e && e.name === "AbortError") return; abrirPanel(d); });
+      return;
+    }
+    abrirPanel(d);
+  }
+  return { abrir: abrir, cerrar: cerrar };
+})();
+</script>
+
+<script>
 (function () { var h = document.documentElement;
   if (/[?&](q|menu|buscar)\b/.test(location.search)) h.classList.add("directo");
   try { if (sessionStorage.getItem("oswoVisto")) h.classList.add("vuelta"); } catch (e) {} })();
@@ -123,6 +196,28 @@
   .entra-abajo { animation: entra-abajo .6s cubic-bezier(.22, 1, .36, 1) both; }
   .sale-abajo { animation: sale-abajo .35s ease forwards; }
   @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation-duration: .01ms !important; animation-delay: 0s !important; transition: none !important; } }
+
+  /* ===== Compartir ===== */
+  .comp { display: flex; align-items: center; justify-content: center; flex: none; width: 40px; height: 40px; border-radius: 10px; transition: background .2s ease; }
+  .comp .ico { width: 20px; height: 20px; stroke: #9a9a9a; transition: stroke .2s ease; }
+  @media (hover: hover) { .comp:hover { background: rgba(0, 0, 0, .05); } .comp:hover .ico { stroke: var(--azul); } }
+  .cp-fondo { position: fixed; inset: 0; z-index: 60; background: rgba(0, 0, 0, .18); opacity: 0; transition: opacity .3s ease; }
+  .cp-fondo.on { opacity: 1; }
+  .cp-panel { position: fixed; z-index: 61; left: 50%; bottom: calc(env(safe-area-inset-bottom, 0px) + 16px); width: min(calc(100% - 28px), 380px); padding: 16px 18px 18px; transform: translate(-50%, 40px); opacity: 0; transition: transform .45s cubic-bezier(.22, 1, .36, 1), opacity .3s ease; background: rgba(255, 255, 255, .9); border: var(--borde); border-radius: var(--radio); box-shadow: var(--sombra-h); -webkit-backdrop-filter: blur(18px); backdrop-filter: blur(18px); }
+  .cp-panel.on { transform: translate(-50%, 0); opacity: 1; }
+  @media (min-width: 900px) { .cp-panel { bottom: auto; top: 50%; transform: translate(-50%, calc(-50% + 40px)); } .cp-panel.on { transform: translate(-50%, -50%); } }
+  .cp-panel[hidden], .cp-fondo[hidden] { display: none; }
+  .cp-panel h2 { font-size: 15px; font-weight: 400; margin: 0 0 4px; }
+  .cp-info { font-size: 11px; line-height: 1.4; padding-right: 40px; overflow-wrap: anywhere; }
+  .cp-x { position: absolute; top: 8px; right: 8px; }
+  .cp-panel button, .cp-panel a { font: inherit; color: inherit; text-transform: inherit; letter-spacing: inherit; }
+  .cp-btn { display: flex; align-items: center; justify-content: center; min-height: 48px; padding: 0 12px; text-align: center; font-size: 14px; background: rgba(255, 255, 255, .7); border: var(--borde); border-radius: 12px; box-shadow: var(--sombra); cursor: pointer; transition: box-shadow .25s ease; }
+  @media (hover: hover) { .cp-btn:hover { box-shadow: var(--sombra-h); } }
+  .cp-panel .cp-copiar { color: var(--azul); }
+  .cp-copiar { width: 100%; min-height: 54px; margin-top: 14px; font-size: 15px; color: var(--azul); border-color: rgba(0, 113, 196, .35); }
+  .cp-red { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 10px; }
+  .cp-panel :focus-visible { outline: 2px solid var(--azul); outline-offset: 3px; }
+  .prim { position: relative; } .prim .comp { position: absolute; top: 6px; right: 6px; } .prim .c, .prim .t { padding-right: 44px; }
 </style>
 </head>
 <body>
@@ -144,6 +239,9 @@
   var IMG = { base: "https://ik.imagekit.io/oswo/", ext: "jpg" };
   var AUTOPLAY_MS = 4000;
   var WA = "https://wa.me/525521133250?text=";
+  var SITIO = "https://oswo-mx.github.io/"; /* base de los enlaces que se comparten */
+  var compDatos = null;
+  document.addEventListener("click", function (e) { var b = e.target.closest("[data-comp]"); if (b && compDatos) OswoCompartir.abrir(compDatos, b); });
 
   var $ = function (id) { return document.getElementById(id); };
   var esc = function (t) { return String(t == null ? "" : t).replace(/[&<>"']/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]; }); };
@@ -218,7 +316,7 @@
         "<button class=\"carousel-btn\" id=\"btn-next\" aria-label=\"Siguiente\"><svg viewBox=\"0 0 24 24\"><polyline points=\"9 5 16 12 9 19\"></polyline></svg></button></div></div>"
       : "<div class=\"sf\">Sin foto</div>") + "</div></div>";
 
-    h += "<section class=\"caja\"><div class=\"c\">" + esc(p.codigo) + "</div><div class=\"t\">" + esc(frase(p.tipo)) + "</div>" +
+    h += "<section class=\"caja prim\"><button class=\"comp\" type=\"button\" data-comp aria-label=\"Compartir\"><svg class=\"ico\" viewBox=\"0 0 24 24\"><path d=\"M12 15V3M8 7l4-4 4 4M5 12v7a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-7\"/></svg></button><div class=\"c\">" + esc(p.codigo) + "</div><div class=\"t\">" + esc(frase(p.tipo)) + "</div>" +
       "<div class=\"m\">" + esc(frase(p.modelo)) + "</div>" + (p.marca ? "<div class=\"m\">" + esc(frase(p.marca)) + "</div>" : "") +
       "<div class=\"p\">" + grande(p.precio) + "<small>/" + esc(uni) + "</small></div></section>";
 
@@ -257,6 +355,10 @@
       (p.descripcion ? "<div class=\"txt desc\">" + esc(frase(p.descripcion)) + "</div>" : "") + "</section>";
 
     $("pagina").innerHTML = h;
+    compDatos = function () {
+      var desc = String(p.descripcion || "").replace(/\s+/g, " ").trim();
+      return { titulo: frase(p.tipo) + " " + p.modelo, detalle: "Código " + p.codigo + (desc ? "\n" + frase(desc) : ""), url: SITIO + "articulo.html?codigo=" + encodeURIComponent(p.codigo) };
+    };
     Array.prototype.forEach.call($("pagina").children, function (el, i) { el.classList.add("entra-abajo"); el.style.animationDelay = Math.min(i, 10) * 80 + "ms"; });
 
     if (p.fotos) { var u = []; for (var i = 1; i <= p.fotos; i++) u.push(IMG.base + p.codigo + "/" + p.codigo + "-" + i + "." + IMG.ext + "?tr=w-900"); carrusel(u); }
