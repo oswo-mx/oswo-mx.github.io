@@ -2,103 +2,123 @@
 <html lang="es">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Tu cotización | OSWO</title>
-<meta name="description" content="Tu cotización en OSWO: artículos, descuentos y total.">
+<meta name="viewport" content="width=device-width, initial-scale=1, minimum-scale=1, viewport-fit=cover">
+<title>Carrito | OSWO</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;600&display=swap" rel="stylesheet">
 <style>
-  /* Cambia colores, fuente e imágenes solo aquí */
+  /* ===== Fondo: por ahora blanco. Cuando elijas imagen, pon aquí las URLs ===== */
   :root {
-    --color-principal: #0071c4;
-    --color-texto: #ffffff;
-    --velo: rgba(10, 20, 30, .55);
-    --cristal: rgba(255, 255, 255, .14);
-    --cristal-borde: rgba(255, 255, 255, .28);
-    --fuente: 'Fredoka', system-ui, sans-serif;
-    --imagen-fondo: url("https://ik.imagekit.io/oswo/fondo1.webp?updatedAt=1796761527261");
-    --ancho-menu: 260px;
+    --fondo-v: none; --fondo-h: none; --velo: 0;
+    --azul: #0071c4; --gris: #666666;
+    --cristal: rgba(255, 255, 255, .78);
+    --borde: 1px solid rgba(255, 255, 255, .95);
+    --sombra: 0 4px 18px rgba(0, 0, 0, .07);
+    --sombra-h: 0 8px 26px rgba(0, 0, 0, .13);
+    --radio: 14px; --ancho: 920px; --foto: 96px;
   }
-  * { box-sizing: border-box; margin: 0; }
-  body { font-family: var(--fuente); color: var(--color-texto); background: #1b2630; line-height: 1.5; }
+  * { box-sizing: border-box; margin: 0; -webkit-tap-highlight-color: transparent; }
+  html { background: #fff; overflow-x: hidden; }
+  html { scrollbar-gutter: stable; }
+  @supports not (scrollbar-gutter: stable) { html { overflow-y: scroll; } }
+  body { font-family: 'Fredoka', system-ui, sans-serif; font-weight: 400; font-size: 15px; letter-spacing: .3px; color: var(--gris); text-transform: uppercase; min-height: 100vh; min-height: 100svh; overflow-x: hidden; overflow-x: clip; max-width: 100%; }
   a { color: inherit; text-decoration: none; }
-  :focus-visible { outline: 3px solid #fff; outline-offset: 3px; }
+  button { font: inherit; color: inherit; text-transform: inherit; letter-spacing: inherit; background: none; border: 0; cursor: pointer; }
+  [hidden] { display: none !important; }
+  :focus-visible { outline: 2px solid var(--azul); outline-offset: 3px; }
 
-  .fondo { position: fixed; top: 0; left: 0; width: 100%; height: 100vh; height: 100lvh; z-index: -1; background: var(--imagen-fondo) center / cover no-repeat; }
-  .fondo::after { content: ""; position: absolute; inset: 0; background: var(--velo); }
+  .fondo { position: fixed; top: 0; left: 0; width: 100%; height: 100vh; height: 100lvh; z-index: -1; background: #fff var(--fondo-h) center / cover no-repeat; }
+  @media (orientation: portrait) { .fondo { background-image: var(--fondo-v); } }
+  .fondo::after { content: ""; position: absolute; inset: 0; background: #000; opacity: var(--velo); }
 
-  .menu {
-    position: fixed; top: 0; left: 0; bottom: 0; width: var(--ancho-menu); z-index: 20;
-    display: flex; flex-direction: column; padding: 36px 28px;
-    background: var(--cristal); border-right: 1px solid var(--cristal-borde);
-    -webkit-backdrop-filter: blur(14px); backdrop-filter: blur(14px);
+  .barra {
+    position: fixed; z-index: 30; top: calc(env(safe-area-inset-top, 0px) + 14px); left: 50%;
+    width: min(calc(100% - 28px), var(--ancho)); height: 58px; transform: translateX(-50%);
+    display: flex; align-items: center; gap: 10px; padding: 0 18px;
+    background: var(--cristal); border: var(--borde); border-radius: var(--radio); box-shadow: var(--sombra);
+    -webkit-backdrop-filter: blur(18px); backdrop-filter: blur(18px);
   }
-  .menu .logo img { display: block; width: 140px; height: auto; }
-  .menu nav { margin-top: 56px; display: flex; flex-direction: column; gap: 6px; }
-  .menu nav a { padding: 10px 14px; border-left: 2px solid transparent; font-size: 1.1rem; opacity: .85; }
-  .menu nav a:hover { opacity: 1; border-left-color: rgba(255,255,255,.6); }
-  .menu nav a[aria-current="page"] { opacity: 1; font-weight: 500; border-left-color: #fff; }
-  .menu .pie { margin-top: auto; font-size: .85rem; opacity: .7; }
+  .logo-btn { display: flex; flex: none; }
+  .logo-btn img { display: block; height: 24px; width: auto; }
+  .buscador { flex: 1; display: flex; align-items: center; justify-content: flex-end; height: 100%; min-width: 0; }
+  .ico { width: 24px; height: 24px; fill: none; stroke: #7a7a7a; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; flex: none; }
 
-  .barra { display: none; }
+  .pagina { width: min(calc(100% - 28px), var(--ancho)); margin: 0 auto; padding: calc(env(safe-area-inset-top, 0px) + 82px) 0 60px; }
+  .linea { position: relative; width: 88%; margin: 0 auto 22px; padding: 10px 0 12px; min-height: 46px; text-align: center; font-size: 16px; }
+  .linea::after { content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 1px; background: #cfcfcf; transform: scaleX(0); transition: transform .9s cubic-bezier(.22, 1, .36, 1); }
+  .linea.on::after { transform: scaleX(1); }
+  .linea span { display: inline-block; opacity: 0; transform: translateY(10px); transition: opacity .35s ease, transform .35s ease; }
+  .linea.ok span { opacity: 1; transform: none; transition: opacity .8s ease, transform .9s cubic-bezier(.22, 1, .36, 1); }
 
-  main { margin-left: var(--ancho-menu); min-height: 100vh; padding: 64px 48px; }
-  .contenido { max-width: 1100px; }
-  h1 { font-size: clamp(2.2rem, 5vw, 3.4rem); font-weight: 500; line-height: 1.12; }
-  .intro { margin-top: 14px; font-size: 1.1rem; opacity: .9; max-width: 44ch; }
+  .art { display: flex; flex-direction: column; gap: 14px; }
+  .col { min-width: 0; }
 
-  .subsecciones { margin-top: 40px; display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
-  .sub {
-    display: flex; flex-direction: column; justify-content: flex-end; min-height: 150px; padding: 22px;
-    border-radius: 6px; background: var(--cristal); border: 1px solid var(--cristal-borde);
-    -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px);
-  }
-  .sub:hover { background: rgba(255,255,255,.26); }
-  .sub h2 { font-size: 1.4rem; font-weight: 500; }
-  .sub p { margin-top: 4px; font-size: .95rem; opacity: .8; }
+  .caja, .btn, .fc { background: var(--cristal); border: var(--borde); border-radius: var(--radio); box-shadow: var(--sombra); -webkit-backdrop-filter: blur(18px); backdrop-filter: blur(18px); }
+  .caja { padding: 16px 18px; }
+  .caja h2 { font-size: 15px; font-weight: 400; margin-bottom: 12px; }
+  .txt { font-size: 13px; line-height: 1.45; overflow-wrap: anywhere; } .txt a { text-decoration: underline; }
 
-
-  .badge { display: inline-block; min-width: 22px; padding: 0 7px; margin-left: 6px; border-radius: 11px; background: var(--color-principal); color: #fff; font-size: .8rem; text-align: center; }
-  .dos { display: grid; grid-template-columns: minmax(0, 1.6fr) minmax(0, 1fr); gap: 24px; margin-top: 24px; align-items: start; }
-  .caja { padding: 18px; border-radius: 6px; background: var(--cristal); border: 1px solid var(--cristal-borde); -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px); }
-  .art { display: flex; flex-wrap: wrap; gap: 12px 16px; align-items: center; justify-content: space-between; margin-bottom: 12px; }
-  .art h2 { font-size: 1.1rem; font-weight: 500; }
-  .art h2 a:hover { text-decoration: underline; }
-  .sub { font-size: .9rem; opacity: .8; margin-top: 2px; }
-  .sub b { font-weight: 500; }
+  /* ----- Ficha de cada artículo ----- */
+  .item { margin-bottom: 12px; }
+  .fc { position: relative; display: grid; grid-template-columns: var(--foto) minmax(0, 1fr); gap: 10px 14px; padding: 12px; transition: box-shadow .25s ease; }
+  @media (hover: hover) { .fc:hover { box-shadow: var(--sombra-h); } }
+  .fc .foto { display: block; width: var(--foto); height: var(--foto); border-radius: 10px; overflow: hidden; background: #e6e6e6; }
+  .fc .foto img { display: block; width: 100%; height: 100%; object-fit: cover; }
+  .fc .tx { display: flex; flex-direction: column; min-width: 0; padding-right: 40px; }
+  .fc .c { font-size: 13px; }
+  .fc .t { margin-top: 2px; font-size: 16px; line-height: 1.15; overflow-wrap: anywhere; }
+  .fc .m { margin-top: 6px; font-size: 11px; line-height: 1.35; overflow-wrap: anywhere; }
+  .fc .u { margin-top: auto; padding-top: 6px; font-size: 11px; line-height: 1.35; }
+  .fc .u b { font-weight: 400; color: var(--azul); }
+  .fc .fin { grid-column: 1 / -1; display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+  .fc .nodisp { grid-column: 1 / -1; font-size: 12px; line-height: 1.4; }
+  .x { position: absolute; top: 6px; right: 6px; width: 40px; height: 40px; display: flex; align-items: center; justify-content: center; border-radius: 10px; transition: background .2s ease; }
+  .x .ico { width: 20px; height: 20px; stroke: #9a9a9a; transition: stroke .2s ease; }
+  @media (hover: hover) { .x:hover { background: rgba(0, 0, 0, .05); } .x:hover .ico { stroke: var(--azul); } }
   .cant { display: flex; align-items: center; gap: 6px; }
-  .cant button, .cant input { height: 38px; border-radius: 6px; font: inherit; color: #fff; background: rgba(20,30,40,.55); border: 1px solid var(--cristal-borde); }
-  .cant button { width: 38px; font-size: 1.2rem; cursor: pointer; }
-  .cant input { width: 74px; text-align: center; }
-  .lin { min-width: 110px; text-align: right; font-size: 1.15rem; font-weight: 500; }
-  .quitar { background: none; border: 0; color: #fff; opacity: .7; font: inherit; font-size: .9rem; cursor: pointer; text-decoration: underline; }
-  .sug { margin-bottom: 12px; padding: 12px 16px; border-radius: 6px; background: rgba(255,255,255,.16); font-size: .95rem; display: flex; gap: 12px; flex-wrap: wrap; align-items: center; justify-content: space-between; }
-  .resumen h2 { font-size: 1.2rem; font-weight: 500; margin-bottom: 12px; }
-  .fila { display: flex; justify-content: space-between; margin-top: 6px; }
-  .fila.total { margin-top: 14px; padding-top: 12px; border-top: 1px solid var(--cristal-borde); font-size: 1.1rem; }
-  .fila.total b { font-size: 1.7rem; font-weight: 500; }
-  .nota { margin-top: 12px; font-size: .85rem; opacity: .8; }
-  .btn { display: block; width: 100%; margin-top: 12px; padding: 12px; border-radius: 6px; border: 0; font: inherit; font-weight: 500; text-align: center; cursor: pointer; background: var(--color-principal); color: #fff; }
-  .btn.sec { background: var(--cristal); border: 1px solid var(--cristal-borde); }
-  .btn.chico { width: auto; margin: 0; padding: 8px 16px; }
-  @media (max-width: 900px) { .dos { grid-template-columns: 1fr; } }
-  @media (max-width: 800px) {
-    .barra {
-      display: flex; align-items: center; justify-content: space-between;
-      position: fixed; top: 0; left: 0; right: 0; z-index: 30; padding: 12px 20px;
-      background: var(--cristal); border-bottom: 1px solid var(--cristal-borde);
-      -webkit-backdrop-filter: blur(14px); backdrop-filter: blur(14px);
-    }
-    .barra img { width: 96px; display: block; }
-    .barra button { background: none; border: 0; color: #fff; font: inherit; font-size: 1rem; padding: 8px 4px; cursor: pointer; }
-    .menu { transform: translateX(-100%); transition: transform .25s ease; padding-top: 80px; background: rgba(20, 30, 40, .82); }
-    .menu.abierto { transform: none; }
-    .menu .logo { display: none; }
-    .menu nav { margin-top: 0; }
-    main { margin-left: 0; padding: 96px 24px 48px; }
+  .cant button, .cant input { height: 44px; text-align: center; font: inherit; font-size: 18px; color: var(--gris); background: rgba(255, 255, 255, .6); border: var(--borde); border-radius: 12px; box-shadow: var(--sombra); outline: 0; -moz-appearance: textfield; }
+  .cant button { width: 44px; }
+  .cant input { width: 64px; }
+  .cant input::-webkit-outer-spin-button, .cant input::-webkit-inner-spin-button { -webkit-appearance: none; margin: 0; }
+  .cant button:focus-visible, .cant input:focus-visible { outline: 2px solid var(--azul); }
+  .sub { display: flex; align-items: baseline; gap: 2px; line-height: 1; }
+  .sub b { font-size: 26px; font-weight: 400; } .sub span { font-size: 13px; }
+
+  /* ----- Sugerencias de promoción ----- */
+  .sug { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px 14px; padding: 14px 16px; font-size: 13px; line-height: 1.4; }
+  .sug b { font-weight: 400; color: var(--azul); }
+  .sug button { min-height: 40px; padding: 0 16px; border: var(--borde); border-radius: 12px; background: rgba(255, 255, 255, .6); box-shadow: var(--sombra); font-size: 14px; transition: box-shadow .25s ease; }
+  @media (hover: hover) { .sug button:hover { box-shadow: var(--sombra-h); } }
+
+  /* ----- Resumen ----- */
+  .fila { display: flex; justify-content: space-between; align-items: baseline; margin-top: 8px; font-size: 14px; }
+  .fila.total { margin-top: 14px; padding-top: 12px; border-top: 1px solid #e3e3e3; }
+  .fila.total .sub b { font-size: 28px; } .fila.total .sub span { font-size: 15px; }
+  .nota { margin-top: 12px; font-size: 11px; line-height: 1.4; }
+  .btn { display: flex; align-items: center; justify-content: center; width: 100%; min-height: 54px; margin-top: 12px; padding: 0 16px; font-size: 15px; text-align: center; transition: box-shadow .25s ease; }
+  @media (hover: hover) { .btn:hover { box-shadow: var(--sombra-h); } }
+  .btn:focus-visible { box-shadow: var(--sombra-h); }
+  .btn.azul { color: var(--azul); border-color: rgba(0, 113, 196, .35); margin-top: 16px; }
+
+  @media (min-width: 600px) { :root { --foto: 120px; } }
+  @media (min-width: 900px) {
+    .barra { height: 68px; top: 22px; } .logo-btn img { height: 30px; } .pagina { padding-top: 108px; }
+    .art { display: grid; grid-template-columns: minmax(0, 1fr) 320px; gap: 18px; align-items: start; }
+    .art.sola { grid-template-columns: minmax(0, 1fr); }
+    .art > .resumen { position: sticky; top: 108px; }
   }
-  @media (prefers-reduced-motion: reduce) { .menu { transition: none; } }
+
+  /* ----- Animaciones ----- */
+  @keyframes entra-abajo { from { opacity: 0; transform: translateY(30px); } to { opacity: 1; transform: none; } }
+  @keyframes sale-abajo { to { opacity: 0; transform: translateY(30px); } }
+  @keyframes sale-lado { to { opacity: 0; transform: translateX(115%); } }
+  @keyframes latido { 0% { transform: scale(1); } 40% { transform: scale(1.07); } 100% { transform: scale(1); } }
+  .entra-abajo { animation: entra-abajo .6s cubic-bezier(.22, 1, .36, 1) both; }
+  .sale-abajo { animation: sale-abajo .35s ease forwards; }
+  .sale-lado { animation: sale-lado .4s cubic-bezier(.55, 0, .75, .3) forwards; pointer-events: none; }
+  .latido { animation: latido .35s ease; transform-origin: right center; }
+  @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation-duration: .01ms !important; animation-delay: 0s !important; transition: none !important; } }
 </style>
 </head>
 <body>
@@ -106,64 +126,74 @@
 <div class="fondo" role="presentation"></div>
 
 <header class="barra">
-  <a href="index.html" aria-label="OSWO, inicio"><img src="https://ik.imagekit.io/oswo/logoOSWObco.png" alt="OSWO"></a>
-  <button id="abrir" aria-expanded="false" aria-controls="menu">Menú</button>
+  <a class="logo-btn" href="index.html?menu=1" aria-label="Menú"><img src="https://ik.imagekit.io/oswo/logo%20oswo.png?updatedAt=1796721242894" alt="OSWO"></a>
+  <a class="buscador" href="index.html?buscar=1" aria-label="Buscar en el catálogo"><svg class="ico" viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5 21 21"/></svg></a>
 </header>
 
-<aside class="menu" id="menu">
-  <a class="logo" href="index.html" aria-label="OSWO, inicio"><img src="https://ik.imagekit.io/oswo/logoOSWObco.png" alt="OSWO"></a>
-  <nav aria-label="Secciones">
-    <a href="index.html">Inicio</a>
-    <a href="cristaleria.html">Cristalería</a>
-    <a href="cocina.html">Cocina</a>
-    <a href="carrito.html" aria-current="page">Carrito <span id="badge" class="badge" hidden></span></a>
-    <a href="https://wa.me/525521133250?text=Hola%20OSWO">Contacto</a>
-  </nav>
-  <p class="pie">Cocina, mesa y cristalería</p>
-</aside>
-
-<main>
-  <div class="contenido">
-    <h1>Tu cotización</h1>
-    <p class="intro" id="estado">Cargando…</p>
-    <div class="dos" id="vista" hidden>
+<main class="pagina">
+  <div class="linea" id="linea"><span id="linea-t"></span></div>
+  <div class="art" id="pagina">
+    <div class="col">
       <div id="lista"></div>
-      <aside class="caja resumen">
-        <h2>Resumen</h2>
-        <div class="fila"><span>Artículos</span><span id="n-art"></span></div>
-        <div class="fila"><span>Piezas</span><span id="n-pzas"></span></div>
-        <div class="fila" id="f-ahorro" hidden><span>Ahorras</span><span id="ahorro"></span></div>
-        <div class="fila total"><span>Total estimado</span><b id="total"></b></div>
-        <a class="btn" id="enviar" target="_blank" rel="noopener">Enviar cotización por WhatsApp</a>
-        <a class="btn sec" href="index.html">Seguir comprando</a>
-        <button class="btn sec" id="vaciar">Vaciar cotización</button>
-        <p class="nota">Precios y existencias sujetos a confirmación. Los descuentos por cantidad y las promociones se aplican automáticamente.</p>
-      </aside>
+      <div id="sugs"></div>
+      <div class="caja txt anim" id="vacio" hidden></div>
     </div>
+    <aside class="caja resumen anim" id="resumen" hidden>
+      <h2>Resumen</h2>
+      <div class="fila"><span>Artículos</span><span id="n-art"></span></div>
+      <div class="fila"><span>Piezas</span><span id="n-pzas"></span></div>
+      <div class="fila" id="f-ahorro" hidden><span>Ahorras</span><span id="ahorro"></span></div>
+      <div class="fila total"><span>Total estimado</span><div class="sub" id="total"></div></div>
+      <a class="btn azul" id="enviar" target="_blank" rel="noopener">Enviar por whatsapp</a>
+      <a class="btn" id="seguir" href="index.html?menu=1">Seguir viendo</a>
+      <button class="btn" id="vaciar" type="button">Vaciar carrito</button>
+      <p class="nota">Precios y existencias sujetos a confirmación. Los descuentos por cantidad y las promociones se aplican solos.</p>
+    </aside>
   </div>
 </main>
 
 <script>
-  var boton = document.getElementById('abrir'), menu = document.getElementById('menu');
-  boton.addEventListener('click', function () {
-    var a = menu.classList.toggle('abierto');
-    boton.setAttribute('aria-expanded', a); boton.textContent = a ? 'Cerrar' : 'Menú';
-  });
+(function () {
+  "use strict";
+  /* ============ CONFIGURACIÓN ============ */
+  var IMG = { base: "https://ik.imagekit.io/oswo/", ext: "jpg" };
+  var WA = "https://wa.me/525521133250?text=";
+  var TEXTOS = {
+    titulo: "Tu carrito",
+    vacioLinea: "Tu carrito está vacío",
+    vacio: "Aún no has agregado nada. Elige artículos desde la <a href=\"index.html?menu=1\"><u>página principal</u></a>.",
+    noDisponible: "Este artículo ya no está disponible y no se suma al total.",
+    confirmar: "Toca otra vez para confirmar",
+    vaciar: "Vaciar carrito",
+    error: "No se pudo cargar tu carrito. Intenta de nuevo en unos minutos."
+  };
+  var PASO_SALIDA_LADO = 70; /* ms entre fichas al vaciar el carrito */
 
-  var WA = 'https://wa.me/525521133250?text=';
   var $ = function (id) { return document.getElementById(id); };
-  var esc = function (t) { return String(t == null ? '' : t).replace(/[&<>"']/g, function (c) { return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]; }); };
-  var money = function (n) { return '$' + n.toLocaleString('es-MX', { minimumFractionDigits: 2, maximumFractionDigits: 2 }); };
-  var conDesc = function (p, pct) { return Math.round(p * (100 - pct)) / 100; };
+  var esc = function (t) { return String(t == null ? "" : t).replace(/[&<>"']/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]; }); };
   var redondea = function (n) { return Math.round(n * 100) / 100; };
-  var disp = function (p) { return p && (p.estado || 'disponible') === 'disponible'; };
+  var conDesc = function (p, pct) { return Math.round(p * (100 - pct)) / 100; };
+  var dinero = function (n) { return "$" + n.toLocaleString("es-MX", { minimumFractionDigits: 2, maximumFractionDigits: 2 }); };
+  var grande = function (n) { var s = Number(n).toFixed(2).split("."); return "<b>" + Number(s[0]).toLocaleString("es-MX") + "</b><span>." + s[1] + "</span>"; };
+  var disp = function (p) { return p && (p.estado || "disponible") === "disponible"; };
+  var RAPIDO = window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches;
+  var pausa = function (ms) { return new Promise(function (r) { setTimeout(r, RAPIDO ? 0 : ms); }); };
+  var ICO_X = "<svg class=\"ico\" viewBox=\"0 0 24 24\"><path d=\"M6 6l12 12M18 6 6 18\"/></svg>";
 
-  function leer() { try { return JSON.parse(localStorage.getItem('oswoCarrito') || '{}'); } catch (e) { return {}; } }
-  function guardar(c) { try { localStorage.setItem('oswoCarrito', JSON.stringify(c)); } catch (e) {} badge(); }
-  function badge() { var n = Object.keys(leer()).length; $('badge').hidden = !n; $('badge').textContent = n; }
+  function leer() { try { return JSON.parse(localStorage.getItem("oswoCarrito") || "{}"); } catch (e) { return {}; } }
+  function guardar(c) { try { localStorage.setItem("oswoCarrito", JSON.stringify(c)); } catch (e) {} }
+  function reinicia(el, clase) { el.classList.remove(clase); void el.offsetWidth; el.classList.add(clase); }
 
-  var datos = [], porCodigo = {};
+  var datos = [], porCodigo = {}, tl = 0, lin = $("linea"), lt = $("linea-t"), lista = $("lista"), sugs = $("sugs");
 
+  async function ponerLinea(t) {
+    if (lt.textContent === t) { lin.classList.add("on", "ok"); return; }
+    var mi = ++tl; lin.classList.remove("ok");
+    await pausa(lt.textContent ? 380 : 0); if (mi !== tl) return;
+    lt.textContent = t; lin.classList.add("on", "ok");
+  }
+
+  /* ============ CÁLCULO (descuentos y promociones) ============ */
   function pctTier(p, q) { var m = 0; (p.descuentos || []).forEach(function (d) { if (q >= d.desde && d.porcentaje > m) m = d.porcentaje; }); return m; }
 
   function calcular(c) {
@@ -173,7 +203,7 @@
       if (!disp(p)) { noDisp.push(k); return; }
       lineas.push({ p: p, q: q });
       if (p.promocion) {
-        var n = p.promocion.articulo === p.codigo ? Math.floor(q / 2) : q;
+        var n = String(p.promocion.articulo) === String(p.codigo) ? Math.floor(q / 2) : q;
         if (n > 0) (promos[p.promocion.articulo] = promos[p.promocion.articulo] || []).push({ n: n, pct: p.promocion.porcentaje, de: p });
       }
     });
@@ -192,69 +222,179 @@
     var sug = [];
     lineas.forEach(function (l) {
       var pr = l.p.promocion;
-      if (pr && pr.articulo !== l.p.codigo && !c[pr.articulo] && disp(porCodigo[pr.articulo])) sug.push({ juego: l.p, t: porCodigo[pr.articulo], pct: pr.porcentaje });
+      if (pr && String(pr.articulo) !== String(l.p.codigo) && !c[pr.articulo] && disp(porCodigo[pr.articulo]) && !sug.some(function (s) { return String(s.t.codigo) === String(pr.articulo); }))
+        sug.push({ juego: l.p, t: porCodigo[pr.articulo], pct: pr.porcentaje });
     });
     return { lineas: lineas, noDisp: noDisp, total: redondea(total), ahorro: redondea(ahorro), pzas: pzas, sug: sug };
   }
 
-  function pintar() {
-    var c = leer(), r = calcular(c), h = '';
-    if (!Object.keys(c).length) {
-      $('vista').hidden = true; $('estado').hidden = false;
-      $('estado').innerHTML = 'Tu cotización está vacía. Elige artículos desde <a href="cristaleria.html"><u>Cristalería</u></a> o <a href="cocina.html"><u>Cocina</u></a>.';
-      return;
-    }
-    $('estado').hidden = true; $('vista').hidden = false;
-    r.lineas.forEach(function (l) {
-      var p = l.p, nota = [];
-      if (l.tier) nota.push(l.tier + '% por cantidad');
-      l.promo.forEach(function (x) { nota.push(x.n + ' a ' + money(x.u) + ' por tu ' + esc(x.de.tipo)); });
-      h += '<div class="caja art"><div><h2><a href="articulo.html?codigo=' + p.codigo + '">' + esc(p.modelo) + '</a></h2>' +
-        '<div class="sub">' + esc(p.tipo) + ' · código ' + p.codigo + '</div>' +
-        '<div class="sub">' + money(l.ut) + ' c/u' + (nota.length ? ' · <b>' + nota.join(' · ') + '</b>' : '') + '</div></div>' +
-        '<div class="cant" data-c="' + p.codigo + '"><button data-a="menos" aria-label="Quitar una">&minus;</button><input type="number" min="1" value="' + l.q + '" aria-label="Cantidad"><button data-a="mas" aria-label="Agregar una">+</button></div>' +
-        '<div class="lin">' + money(l.sub) + '</div><button class="quitar" data-q="' + p.codigo + '">Quitar</button></div>';
-    });
-    r.noDisp.forEach(function (k) {
-      var p = porCodigo[k];
-      h += '<div class="caja art"><div><h2>' + esc(p ? p.modelo : 'Artículo ' + k) + '</h2><div class="sub">Ya no está disponible y no se suma al total.</div></div><button class="quitar" data-q="' + k + '">Quitar</button></div>';
-    });
-    r.sug.forEach(function (x) {
-      h += '<div class="sug"><span>Con tu juego ' + esc(x.juego.modelo) + ', ' + esc(x.t.tipo) + ' ' + esc(x.t.modelo) + ' a <b>' + money(conDesc(x.t.precio, x.pct)) + '</b></span><button class="btn chico" data-s="' + x.t.codigo + '">Agregar</button></div>';
-    });
-    $('lista').innerHTML = h;
-    $('n-art').textContent = r.lineas.length; $('n-pzas').textContent = r.pzas;
-    $('f-ahorro').hidden = r.ahorro <= 0; $('ahorro').textContent = money(r.ahorro);
-    $('total').textContent = money(r.total);
-    var t = 'Hola OSWO, quiero cotizar:\n' + r.lineas.map(function (l) {
-      return '• ' + l.q + ' x ' + l.p.modelo + ' (código ' + l.p.codigo + ') - ' + money(l.sub);
-    }).join('\n') + '\nTotal estimado: ' + money(r.total);
-    $('enviar').href = WA + encodeURIComponent(t);
-    $('enviar').style.display = r.lineas.length ? '' : 'none';
+  /* ============ FICHAS ============ */
+  function notaLinea(l) {
+    var n = [];
+    if (l.tier) n.push(l.tier + "% por cantidad");
+    l.promo.forEach(function (x) { n.push(x.n + " a " + dinero(x.u) + " por tu " + esc(x.de.tipo)); });
+    return dinero(l.ut) + " c/u" + (n.length ? " · <b>" + n.join(" · ") + "</b>" : "");
+  }
+  function itemHtml(l) {
+    var p = l.p, foto = p.fotos ? "<img src=\"" + IMG.base + p.codigo + "/" + p.codigo + "-1." + IMG.ext + "?tr=w-300\" alt=\"" + esc(p.tipo) + "\" loading=\"lazy\">" : "";
+    return "<div class=\"item anim\" data-c=\"" + esc(p.codigo) + "\"><div class=\"fc\">" +
+      "<a class=\"foto\" href=\"articulo.html?codigo=" + esc(p.codigo) + "\">" + foto + "</a>" +
+      "<div class=\"tx\"><div class=\"c\">" + esc(p.codigo) + "</div><div class=\"t\">" + esc(p.tipo) + "</div>" +
+      "<div class=\"m\">" + esc(p.modelo) + (p.marca ? "<br>" + esc(p.marca) : "") + "</div><div class=\"u\">" + notaLinea(l) + "</div></div>" +
+      "<div class=\"fin\"><div class=\"cant\"><button type=\"button\" data-a=\"menos\" aria-label=\"Quitar una\">&minus;</button>" +
+      "<input type=\"number\" min=\"1\" value=\"" + l.q + "\" inputmode=\"numeric\" aria-label=\"Cantidad\"><button type=\"button\" data-a=\"mas\" aria-label=\"Agregar una\">+</button></div>" +
+      "<div class=\"sub\">" + grande(l.sub) + "</div></div>" +
+      "<button class=\"x\" type=\"button\" data-x=\"" + esc(p.codigo) + "\" aria-label=\"Eliminar del carrito\">" + ICO_X + "</button></div></div>";
+  }
+  function itemNoDisp(k) {
+    var p = porCodigo[k];
+    return "<div class=\"item anim\" data-c=\"" + esc(k) + "\" data-nd=\"1\"><div class=\"fc\"><div class=\"tx\" style=\"grid-column:1/-1\"><div class=\"c\">" + esc(k) + "</div>" +
+      "<div class=\"t\">" + esc(p ? p.tipo : "Artículo") + "</div>" + (p ? "<div class=\"m\">" + esc(p.modelo) + "</div>" : "") + "</div>" +
+      "<div class=\"nodisp\">" + TEXTOS.noDisponible + "</div>" +
+      "<button class=\"x\" type=\"button\" data-x=\"" + esc(k) + "\" aria-label=\"Eliminar del carrito\">" + ICO_X + "</button></div></div>";
+  }
+  function sugHtml(x) {
+    return "<div class=\"caja sug anim\" data-s=\"" + esc(x.t.codigo) + "\"><span>Con tu juego " + esc(x.juego.modelo) + ", " + esc(x.t.tipo) + " " + esc(x.t.modelo) + " a <b>" + dinero(conDesc(x.t.precio, x.pct)) + "</b></span>" +
+      "<button type=\"button\" data-s=\"" + esc(x.t.codigo) + "\">Agregar</button></div>";
   }
 
-  $('lista').addEventListener('click', function (e) {
-    var b = e.target.closest('button'); if (!b) return;
-    var c = leer(), k;
-    if (b.dataset.q) { delete c[b.dataset.q]; }
-    else if (b.dataset.s) { c[b.dataset.s] = 1; }
-    else if (b.dataset.a) { k = b.parentNode.dataset.c; c[k] = Math.max(1, (c[k] || 1) + (b.dataset.a === 'mas' ? 1 : -1)); }
-    else return;
-    guardar(c); pintar();
+  /* Salida lateral: la ficha se desliza a la derecha y luego se cierra el hueco */
+  function quitarItem(el, despues, retraso) {
+    if (!el || el.dataset.sale) return; el.dataset.sale = "1";
+    el.classList.remove("entra-abajo"); el.style.animationDelay = (retraso || 0) + "ms"; el.classList.add("sale-lado");
+    setTimeout(function () {
+      el.style.height = el.offsetHeight + "px"; el.style.overflow = "hidden"; void el.offsetHeight;
+      el.style.transition = "height .3s ease, margin .3s ease"; el.style.height = "0"; el.style.marginBottom = "0";
+      setTimeout(function () { el.remove(); if (despues) despues(); }, RAPIDO ? 0 : 320);
+    }, RAPIDO ? 0 : 400 + (retraso || 0));
+  }
+  function entrar(el, retraso) { el.classList.add("entra-abajo"); el.style.animationDelay = (retraso || 0) + "ms"; }
+
+  /* ============ PINTAR ============ */
+  function vivos() { return Array.prototype.filter.call(lista.querySelectorAll(".item"), function (e) { return !e.dataset.sale; }); }
+
+  function actualizar() {
+    var c = leer(), r = calcular(c), n = r.lineas.length + r.noDisp.length, mapa = {};
+    r.lineas.forEach(function (l) { mapa[l.p.codigo] = l; });
+    vivos().forEach(function (el) {
+      var l = mapa[el.dataset.c]; if (!l) return;
+      var inp = el.querySelector("input"); if (document.activeElement !== inp) inp.value = l.q;
+      el.querySelector(".u").innerHTML = notaLinea(l);
+      var s = el.querySelector(".sub"), nuevo = grande(l.sub); if (s.innerHTML !== nuevo) { s.innerHTML = nuevo; reinicia(s, "latido"); }
+    });
+    $("n-art").textContent = r.lineas.length; $("n-pzas").textContent = r.pzas;
+    $("f-ahorro").hidden = r.ahorro <= 0; $("ahorro").textContent = dinero(r.ahorro);
+    var tot = $("total"), tn = grande(r.total); if (tot.innerHTML !== tn) { tot.innerHTML = tn; reinicia(tot, "latido"); }
+    var t = "Hola OSWO, quiero cotizar:\n" + r.lineas.map(function (l) { return "• " + l.q + " x " + l.p.modelo + " (código " + l.p.codigo + ") - " + dinero(l.sub); }).join("\n") + "\nTotal estimado: " + dinero(r.total);
+    $("enviar").href = WA + encodeURIComponent(t); $("enviar").hidden = !r.lineas.length;
+    sincronizarSugs(r.sug);
+    if (n) ponerLinea(TEXTOS.titulo + " · " + n + (n === 1 ? " artículo" : " artículos"));
+    return r;
+  }
+
+  function sincronizarSugs(deseadas) {
+    var quiero = {}; deseadas.forEach(function (x) { quiero[x.t.codigo] = x; });
+    Array.prototype.forEach.call(sugs.children, function (el) { if (el.dataset.sale) return; if (!quiero[el.dataset.s]) quitarItem(el); else delete quiero[el.dataset.s]; });
+    Object.keys(quiero).forEach(function (k) {
+      var d = document.createElement("div"); d.innerHTML = sugHtml(quiero[k]); var el = d.firstChild;
+      el.style.marginBottom = "12px"; sugs.appendChild(el); entrar(el, 0);
+    });
+  }
+
+  function mostrarVacio(animar) {
+    $("pagina").classList.add("sola"); $("resumen").hidden = true;
+    var v = $("vacio"); v.innerHTML = TEXTOS.vacio; v.hidden = false; v.classList.remove("sale-abajo"); if (animar) entrar(v, 0);
+    ponerLinea(TEXTOS.vacioLinea);
+  }
+  function mostrarResumen() { var rs = $("resumen"); $("pagina").classList.remove("sola"); $("vacio").hidden = true; rs.hidden = false; rs.classList.remove("sale-abajo"); }
+
+  /* Construye todo desde cero (al entrar y al volver con el botón "atrás") */
+  function construir() {
+    var c = leer(), r = calcular(c); lista.innerHTML = ""; sugs.innerHTML = ""; tl++;
+    if (!r.lineas.length && !r.noDisp.length) { mostrarVacio(true); return; }
+    mostrarResumen();
+    lista.innerHTML = r.lineas.map(itemHtml).join("") + r.noDisp.map(itemNoDisp).join("");
+    Array.prototype.forEach.call(lista.children, function (el, i) { entrar(el, Math.min(i, 10) * 80); });
+    actualizar();
+    var extra = lista.children.length;
+    Array.prototype.forEach.call(sugs.children, function (el, i) { el.style.animationDelay = Math.min(extra + i, 10) * 80 + "ms"; });
+    var rs = $("resumen"); rs.classList.remove("entra-abajo"); void rs.offsetWidth; entrar(rs, Math.min(extra, 10) * 80);
+  }
+
+  /* ============ ACCIONES ============ */
+  function eliminar(k, retraso) {
+    var c = leer(); delete c[k]; guardar(c);
+    var vacio = !Object.keys(c).length;
+    if (vacio) { var rs = $("resumen"); rs.classList.remove("entra-abajo"); rs.style.animationDelay = ""; rs.classList.add("sale-abajo"); }
+    quitarItem(lista.querySelector("[data-c=\"" + k + "\"]"), function () { if (!Object.keys(leer()).length) mostrarVacio(true); }, retraso);
+    if (!vacio) actualizar(); else { Array.prototype.forEach.call(sugs.children, function (el) { quitarItem(el); }); }
+  }
+
+  function agregarSug(k) {
+    var c = leer(); c[k] = 1; guardar(c);
+    var r = calcular(c), l = r.lineas.filter(function (x) { return String(x.p.codigo) === String(k); })[0]; if (!l) return;
+    var d = document.createElement("div"); d.innerHTML = itemHtml(l); var el = d.firstChild;
+    var sig = vivos().filter(function (e) { return Number(e.dataset.c) > Number(k); })[0];
+    lista.insertBefore(el, sig || null); entrar(el, 0);
+    actualizar();
+  }
+
+  function cambiarCantidad(k, q) {
+    q = Math.min(99999, Math.max(1, q)); var c = leer(); if (!c[k]) return; c[k] = q; guardar(c); actualizar();
+  }
+
+  $("pagina").addEventListener("click", function (e) {
+    var b = e.target.closest("button"); if (!b) return;
+    var item = b.closest(".item");
+    if (b.dataset.x) eliminar(b.dataset.x);
+    else if (b.dataset.s) agregarSug(b.dataset.s);
+    else if (b.dataset.a && item) { var c = leer(), k = item.dataset.c; cambiarCantidad(k, (c[k] || 1) + (b.dataset.a === "mas" ? 1 : -1)); }
   });
-  $('lista').addEventListener('change', function (e) {
-    var w = e.target.parentNode; if (!w.dataset || !w.dataset.c) return;
-    var c = leer(); c[w.dataset.c] = Math.max(1, parseInt(e.target.value, 10) || 1); guardar(c); pintar();
+  $("pagina").addEventListener("input", function (e) {
+    var item = e.target.closest(".item"); if (!item || e.target.tagName !== "INPUT") return;
+    var q = parseInt(e.target.value, 10); if (q >= 1) cambiarCantidad(item.dataset.c, q);
   });
-  $('vaciar').addEventListener('click', function () {
-    if ($('vaciar').dataset.seguro) { guardar({}); delete $('vaciar').dataset.seguro; $('vaciar').textContent = 'Vaciar cotización'; pintar(); }
-    else { $('vaciar').dataset.seguro = 1; $('vaciar').textContent = 'Toca otra vez para confirmar'; setTimeout(function () { delete $('vaciar').dataset.seguro; $('vaciar').textContent = 'Vaciar cotización'; }, 3000); }
+  $("pagina").addEventListener("change", function (e) {
+    var item = e.target.closest(".item"); if (!item || e.target.tagName !== "INPUT") return;
+    cambiarCantidad(item.dataset.c, parseInt(e.target.value, 10) || 1); e.target.value = leer()[item.dataset.c] || 1;
   });
 
-  badge();
-  fetch('productos.json').then(function (r) { if (!r.ok) throw 0; return r.json(); }).then(function (d) {
-    datos = d; d.forEach(function (p) { porCodigo[p.codigo] = p; }); pintar();
-  }).catch(function () { $('estado').textContent = 'No se pudo cargar tu cotización. Intenta de nuevo en unos minutos.'; });
+  var vaciar = $("vaciar"), tVaciar = 0;
+  vaciar.addEventListener("click", function () {
+    if (vaciar.dataset.seguro) {
+      clearTimeout(tVaciar); delete vaciar.dataset.seguro; vaciar.textContent = TEXTOS.vaciar;
+      var its = vivos(), rs = $("resumen"); guardar({});
+      rs.classList.remove("entra-abajo"); rs.style.animationDelay = ""; rs.classList.add("sale-abajo");
+      Array.prototype.forEach.call(sugs.children, function (el) { quitarItem(el); });
+      its.forEach(function (el, i) { quitarItem(el, i === its.length - 1 ? function () { mostrarVacio(true); } : null, i * PASO_SALIDA_LADO); });
+    } else {
+      vaciar.dataset.seguro = 1; vaciar.textContent = TEXTOS.confirmar;
+      tVaciar = setTimeout(function () { delete vaciar.dataset.seguro; vaciar.textContent = TEXTOS.vaciar; }, 3000);
+    }
+  });
+
+  /* ============ SALIDA DE LA PÁGINA: las secciones bajan, empezando por la de abajo ============ */
+  function salirA(url) {
+    var els = Array.prototype.filter.call(document.querySelectorAll("#pagina .anim"), function (e) { return !e.hidden && !e.dataset.sale; }), n = els.length; lin.classList.remove("ok");
+    if (!n) { location.href = url; return; }
+    els.forEach(function (el, i) { el.classList.remove("entra-abajo"); el.classList.add("sale-abajo"); el.style.animationDelay = Math.min(n - 1 - i, 8) * 50 + "ms"; });
+    setTimeout(function () { location.href = url; }, RAPIDO ? 0 : Math.min(n - 1, 8) * 50 + 380);
+  }
+  document.addEventListener("click", function (e) {
+    var a = e.target.closest("a[href]");
+    if (!a || a.target === "_blank" || e.metaKey || e.ctrlKey || e.shiftKey || a.origin !== location.origin) return;
+    if (!a.closest(".barra, #pagina")) return;
+    e.preventDefault(); salirA(a.href);
+  });
+
+  try { sessionStorage.setItem("oswoVisto", "1"); } catch (e) {}
+  window.addEventListener("pageshow", function (e) {
+    if (e.persisted && datos.length) { Array.prototype.forEach.call(document.querySelectorAll(".sale-abajo"), function (el) { el.classList.remove("sale-abajo"); }); construir(); }
+  });
+  fetch("productos.json").then(function (r) { if (!r.ok) throw 0; return r.json(); }).then(function (d) {
+    datos = d; d.forEach(function (p) { porCodigo[p.codigo] = p; }); construir();
+  }).catch(function () { $("vacio").hidden = false; $("vacio").textContent = TEXTOS.error; $("pagina").classList.add("sola"); entrar($("vacio"), 0); });
+})();
 </script>
 </body>
 </html>
