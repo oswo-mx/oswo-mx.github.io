@@ -99,6 +99,10 @@
 
   .carro { position: fixed; z-index: 30; left: 16px; bottom: calc(env(safe-area-inset-bottom, 0px) + 22px); width: 54px; height: 54px; display: flex; align-items: center; justify-content: center; background: var(--cristal); border: var(--borde); border-radius: 12px; box-shadow: var(--sombra); -webkit-backdrop-filter: blur(18px); backdrop-filter: blur(18px); }
   .carro[hidden] { display: none; }
+  @keyframes carro-entra { 0% { opacity: 0; transform: translateY(26px) scale(.4); } 55% { opacity: 1; transform: translateY(-5px) scale(1.12); } 100% { opacity: 1; transform: none; } }
+  @keyframes num-salta { 0% { transform: scale(1); } 35% { transform: scale(1.6); } 65% { transform: scale(.88); } 100% { transform: scale(1); } }
+  .carro:not([hidden]) { animation: carro-entra .7s cubic-bezier(.22, 1, .36, 1) both; }
+  .carro b.salta { animation: num-salta .45s ease; }
   .carro .ico { width: 30px; height: 30px; }
   .carro b { position: absolute; top: -8px; right: -8px; min-width: 24px; height: 24px; padding: 0 6px; border-radius: 12px; background: var(--azul); color: #fff; font-size: 13px; font-weight: 600; display: flex; align-items: center; justify-content: center; }
 
@@ -166,7 +170,8 @@
   }
   function leer() { try { return JSON.parse(localStorage.getItem("oswoCarrito") || "{}"); } catch (e) { return {}; } }
   function guardar(c) { try { localStorage.setItem("oswoCarrito", JSON.stringify(c)); } catch (e) {} pintarCarro(); }
-  function pintarCarro() { var n = Object.keys(leer()).length; $("carro").hidden = !n; $("carro-n").textContent = n; }
+  var carroPrev = -1;
+  function pintarCarro() { var n = Object.keys(leer()).length, c = $("carro"), b = $("carro-n"); c.hidden = !n; if (n) { b.textContent = n; if (carroPrev > 0 && n !== carroPrev) { b.classList.remove("salta"); void b.offsetWidth; b.classList.add("salta"); } } carroPrev = n; }
 
 
   /* ============ CARRUSEL ============ */
