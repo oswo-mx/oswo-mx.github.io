@@ -8,7 +8,7 @@
 window.OswoCompartir = (function () {
   "use strict";
   var TEXTOS = { titulo: "Compartir", copiar: "Copiar enlace", copiado: "Enlace copiado ✓", error: "No se pudo copiar", cerrar: "Cerrar" };
-  var COPIAR_MENSAJE = false; /* false: "Copiar enlace" copia solo el enlace; true: copia título, código, descripción y enlace */
+  var COPIAR_MENSAJE = true; /* true: "Copiar enlace" copia el mensaje completo (título, código y enlace); false: copia solo el enlace */
   var RAPIDO = window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches;
   var panel, fondo, info, bCopiar, enlaces, actual, origen, tCierra, tCopia;
   var ICO_X = '<svg class="ico" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></svg>';
@@ -240,6 +240,7 @@ window.OswoCompartir = (function () {
   var AUTOPLAY_MS = 4000;
   var WA = "https://wa.me/525521133250?text=";
   var SITIO = "https://oswo-mx.github.io/"; /* base de los enlaces que se comparten */
+  var INCLUIR_DESCRIPCION = false; /* true: al compartir se agrega la descripción del artículo */
   var compDatos = null;
   document.addEventListener("click", function (e) { var b = e.target.closest("[data-comp]"); if (b && compDatos) OswoCompartir.abrir(compDatos, b); });
 
@@ -357,7 +358,7 @@ window.OswoCompartir = (function () {
     $("pagina").innerHTML = h;
     compDatos = function () {
       var desc = String(p.descripcion || "").replace(/\s+/g, " ").trim();
-      return { titulo: frase(p.tipo) + " " + p.modelo, detalle: "Código " + p.codigo + (desc ? "\n" + frase(desc) : ""), url: SITIO + "articulo.html?codigo=" + encodeURIComponent(p.codigo) };
+      return { titulo: frase(p.tipo) + " " + p.modelo, detalle: "Código " + p.codigo + (INCLUIR_DESCRIPCION && desc ? "\n" + frase(desc) : ""), url: SITIO + "articulo.html?codigo=" + encodeURIComponent(p.codigo) };
     };
     Array.prototype.forEach.call($("pagina").children, function (el, i) { el.classList.add("entra-abajo"); el.style.animationDelay = Math.min(i, 10) * 80 + "ms"; });
 
