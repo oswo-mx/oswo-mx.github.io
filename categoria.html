@@ -145,6 +145,11 @@ window.OswoCompartir = (function () {
   .buscador { flex: none; padding: 0 0 0 4px; }
   :root { --foto: 96px; }
 
+  /* ===== Flecha para volver al menú ===== */
+  .atras { display: flex; align-items: center; justify-content: center; width: 46px; height: 46px; margin-bottom: 14px; background: var(--cristal); border: var(--borde); border-radius: 12px; box-shadow: var(--sombra); -webkit-backdrop-filter: blur(18px); backdrop-filter: blur(18px); transition: box-shadow .25s ease; }
+  .atras .ico { width: 22px; height: 22px; }
+  @media (hover: hover) { .atras:hover { box-shadow: var(--sombra-h); } }
+
   /* ===== Mosaico de fichas (las mismas del inicio, más compactas) ===== */
   .mosaico { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 12px; }
   .caja, .ficha { background: var(--cristal); border: var(--borde); border-radius: var(--radio); box-shadow: var(--sombra); -webkit-backdrop-filter: blur(18px); backdrop-filter: blur(18px); }
@@ -274,7 +279,13 @@ window.OswoCompartir = (function () {
       "<div class=\"t\">" + esc(p.tipo) + "</div><div class=\"m\">" + esc(p.modelo) + (p.marca ? "<br>" + esc(p.marca) : "") + "</div>" +
       "<div class=\"p\">" + precio(p.precio) + "</div></div><span class=\"ojo\">" + OJO + "</span></a>";
   }
-  function aviso(t) { pagina.innerHTML = "<div class=\"caja anim\">" + t + "</div>"; pagina.firstChild.classList.add("entra-abajo"); }
+  /* Flecha: vuelve al menú, directo a la lista de su área (Cristalería o Cocina) */
+  function atras() {
+    var area = CATS[id] ? CATS[id][0].toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "") : "";
+    return "<a class=\"atras anim\" href=\"index.html?" + (area ? "sec=" + area : "menu=1") + "\" aria-label=\"Volver al menú\"><svg class=\"ico\" viewBox=\"0 0 24 24\"><path d=\"m15 5-7 7 7 7\"/></svg></a>";
+  }
+  function entrar() { Array.prototype.forEach.call(pagina.querySelectorAll(".anim"), function (el, i) { el.classList.add("entra-abajo"); el.style.animationDelay = Math.min(i, 12) * PASO_ENTRADA + "ms"; }); }
+  function aviso(t) { pagina.innerHTML = atras() + "<div class=\"caja anim\">" + t + "</div>"; entrar(); }
 
   var id = (new URLSearchParams(location.search).get("c") || "").toLowerCase();
   var nombre = CATS[id] ? CATS[id][0] + " · " + CATS[id][1] : AREAS[id] || "";
@@ -289,8 +300,8 @@ window.OswoCompartir = (function () {
       return CATS[id] ? p.categoria === id : (CATS[p.categoria] && CATS[p.categoria][0].toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "") === id);
     }).sort(function (x, y) { return (x.orden || 999) - (y.orden || 999) || String(x.modelo).localeCompare(String(y.modelo)); });
     if (!lista.length) { aviso(TEXTOS.vacia); return; }
-    pagina.innerHTML = "<div class=\"mosaico\">" + lista.map(ficha).join("") + "</div>";
-    Array.prototype.forEach.call(pagina.querySelectorAll(".ficha"), function (el, i) { el.classList.add("entra-abajo"); el.style.animationDelay = Math.min(i, 12) * PASO_ENTRADA + "ms"; });
+    pagina.innerHTML = atras() + "<div class=\"mosaico\">" + lista.map(ficha).join("") + "</div>";
+    entrar();
   }).catch(function () { aviso(TEXTOS.error); });
 })();
 </script>
