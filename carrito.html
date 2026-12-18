@@ -99,6 +99,7 @@
   .btn { display: flex; align-items: center; justify-content: center; width: 100%; min-height: 54px; margin-top: 12px; padding: 0 16px; font-size: 15px; text-align: center; transition: box-shadow .25s ease; }
   @media (hover: hover) { .btn:hover { box-shadow: var(--sombra-h); } }
   .btn:focus-visible { box-shadow: var(--sombra-h); }
+  .entrega { margin-top: 14px; font-size: 12px; line-height: 1.5; text-align: center; }
   .btn.azul { color: var(--azul); border-color: rgba(0, 113, 196, .35); margin-top: 16px; }
 
   @media (min-width: 600px) { :root { --foto: 120px; } }
@@ -145,6 +146,7 @@
       <div class="fila" id="f-ahorro" hidden><span>Ahorras</span><span id="ahorro"></span></div>
       <div class="fila total"><span>Total estimado</span><div class="sub" id="total"></div></div>
       <a class="btn azul" id="enviar" target="_blank" rel="noopener">Enviar por whatsapp</a>
+      <p class="entrega" id="entrega"></p>
       <a class="btn" id="seguir" href="index.html?menu=1">Seguir viendo</a>
       <button class="btn" id="vaciar" type="button">Vaciar carrito</button>
       <p class="nota">Precios y existencias sujetos a confirmación. Los descuentos por cantidad y las promociones se aplican solos.</p>
@@ -167,6 +169,10 @@
     vaciar: "Vaciar carrito",
     error: "No se pudo cargar tu carrito. Intenta de nuevo en unos minutos."
   };
+  var HORA_LIMITE = 16; /* desde esta hora (24 h) el pedido cuenta para pasado mañana */
+  var TEXTO_ENTREGA = "MANDE SU PEDIDO HOY Y RECIBA EL";
+  var DIAS = ["domingo", "lunes", "martes", "miércoles", "jueves", "viernes", "sábado"];
+  var MESES = ["enero", "febrero", "marzo", "abril", "mayo", "junio", "julio", "agosto", "septiembre", "octubre", "noviembre", "diciembre"];
   var PASO_SALIDA_LADO = 70; /* ms entre fichas al vaciar el carrito */
 
   var $ = function (id) { return document.getElementById(id); };
@@ -191,6 +197,12 @@
     var mi = ++tl; lin.classList.remove("ok");
     await pausa(lt.textContent ? 380 : 0); if (mi !== tl) return;
     lt.textContent = t; lin.classList.add("on", "ok");
+  }
+
+  /* Entrega: el día siguiente (pasado mañana si ya pasó la hora límite); si cae en domingo, el lunes */
+  function pintarEntrega() {
+    var d = new Date(); d.setDate(d.getDate() + (d.getHours() >= HORA_LIMITE ? 2 : 1)); if (d.getDay() === 0) d.setDate(d.getDate() + 1);
+    $("entrega").innerHTML = TEXTO_ENTREGA + "<br>" + DIAS[d.getDay()] + ", " + d.getDate() + " de " + MESES[d.getMonth()];
   }
 
   /* ============ CÁLCULO (descuentos y promociones) ============ */
@@ -287,7 +299,7 @@
     var tot = $("total"), tn = grande(r.total); if (tot.innerHTML !== tn) { tot.innerHTML = tn; reinicia(tot, "latido"); }
     var t = "Hola OSWO, quiero cotizar:\n" + r.lineas.map(function (l) { return "• " + l.q + " x " + l.p.modelo + " (código " + l.p.codigo + ") - " + dinero(l.sub); }).join("\n") + "\nTotal estimado: " + dinero(r.total);
     $("enviar").href = WA + encodeURIComponent(t); $("enviar").hidden = !r.lineas.length;
-    sincronizarSugs(r.sug);
+    sincronizarSugs(r.sug); pintarEntrega();
     if (n) ponerLinea(TEXTOS.titulo + " · " + n + (n === 1 ? " artículo" : " artículos"));
     return r;
   }
