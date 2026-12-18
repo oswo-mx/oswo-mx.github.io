@@ -83,6 +83,7 @@
   .btn { display: flex; align-items: center; justify-content: center; width: 100%; min-height: 54px; padding: 0 16px; font-size: 15px; text-align: center; transition: box-shadow .25s ease; }
   @media (hover: hover) { .btn:hover { box-shadow: var(--sombra-h); } }
   .btn:focus-visible { box-shadow: var(--sombra-h); }
+  .btn.azul { border-color: rgba(0, 113, 196, .35); }
 
   /* Carrusel (tu código, con fotos desde ImageKit) */
   .marco { overflow: hidden; }
@@ -97,14 +98,14 @@
   .carousel-btn svg { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 2.5; stroke-linecap: round; stroke-linejoin: round; }
   .carousel-btn:hover, .carousel-btn:active { background: rgba(255, 255, 255, 0.9); border-color: #0071c4; color: #0071c4; }
 
-  .carro { position: fixed; z-index: 30; left: 16px; bottom: calc(env(safe-area-inset-bottom, 0px) + 22px); width: 54px; height: 54px; display: flex; align-items: center; justify-content: center; background: var(--cristal); border: var(--borde); border-radius: 12px; box-shadow: var(--sombra); -webkit-backdrop-filter: blur(18px); backdrop-filter: blur(18px); }
+  .carro { position: fixed; z-index: 30; right: 16px; bottom: calc(env(safe-area-inset-bottom, 0px) + 22px); width: 54px; height: 54px; display: flex; align-items: center; justify-content: center; background: var(--cristal); border: var(--borde); border-radius: 12px; box-shadow: var(--sombra); -webkit-backdrop-filter: blur(18px); backdrop-filter: blur(18px); }
   .carro[hidden] { display: none; }
   @keyframes carro-entra { 0% { opacity: 0; transform: translateY(26px) scale(.4); } 55% { opacity: 1; transform: translateY(-5px) scale(1.12); } 100% { opacity: 1; transform: none; } }
   @keyframes num-salta { 0% { transform: scale(1); } 35% { transform: scale(1.6); } 65% { transform: scale(.88); } 100% { transform: scale(1); } }
   .carro:not([hidden]) { animation: carro-entra .7s cubic-bezier(.22, 1, .36, 1) both; }
   .carro b.salta { animation: num-salta .45s ease; }
   .carro .ico { width: 30px; height: 30px; }
-  .carro b { position: absolute; top: -8px; right: -8px; min-width: 24px; height: 24px; padding: 0 6px; border-radius: 12px; background: var(--azul); color: #fff; font-size: 13px; font-weight: 600; display: flex; align-items: center; justify-content: center; }
+  .carro b { position: absolute; top: 50%; right: calc(100% + 8px); margin-top: -12px; min-width: 24px; height: 24px; padding: 0 6px; border-radius: 12px; background: var(--azul); color: #fff; font-size: 13px; font-weight: 600; display: flex; align-items: center; justify-content: center; }
 
   @media (min-width: 900px) {
     .barra { height: 68px; top: 22px; } .logo-btn img { height: 30px; } .pagina { padding-top: 108px; }
@@ -112,7 +113,7 @@
     .art > .izq { grid-column: 1; grid-row: 1 / span 8; position: sticky; top: 108px; }
     .art > :not(.izq) { grid-column: 2; }
   }
-  @media (min-width: 1100px) { .carro { top: 26px; bottom: auto; left: auto; right: max(20px, calc((100vw - var(--ancho)) / 2 - 300px)); width: 62px; height: 62px; } }
+  @media (min-width: 1100px) { .carro { top: 22px; bottom: auto; left: auto; right: max(20px, calc((100vw - var(--ancho)) / 2 - 300px)); width: 68px; height: 68px; } .carro b { top: -8px; right: -8px; margin-top: 0; } }
 
   /* Animaciones: entran desde abajo una tras otra; salen hacia abajo empezando por la de abajo */
   @keyframes entra-abajo { from { opacity: 0; transform: translateY(30px); } to { opacity: 1; transform: none; } }
@@ -224,7 +225,7 @@
         "<input id=\"cant\" type=\"number\" min=\"1\" value=\"1\" inputmode=\"numeric\" aria-label=\"Cantidad\">" +
         "<button type=\"button\" id=\"mas\" aria-label=\"Agregar una\">+</button><button type=\"button\" id=\"menos\" aria-label=\"Quitar una\">&minus;</button></div>" +
         "<div class=\"tot\">Total estimado<div class=\"n\" id=\"total\"></div><div class=\"peq\" id=\"info\"></div></div></div></section>" +
-        "<a class=\"btn\" id=\"wa\" target=\"_blank\" rel=\"noopener\">Pedir por whatsapp</a><button class=\"btn\" id=\"add\" type=\"button\">Agregar a carrito</button>";
+        "<a class=\"btn azul\" id=\"wa\" target=\"_blank\" rel=\"noopener\">Preguntar por whatsapp</a><button class=\"btn azul\" id=\"add\" type=\"button\">Agregar a carrito</button>";
     } else {
       var msg = est === "agotado" ? "Este artículo está agotado por ahora." : est === "por_llegar" ? "Próximamente" + (p.llegada ? ": llega aprox. el " + new Date(p.llegada + "T00:00").toLocaleDateString("es-MX", { day: "numeric", month: "long" }) + "." : ".") : "Este artículo ya no está disponible.";
       h += "<section class=\"caja\"><h2>" + esc(msg) + "</h2><div class=\"txt\">Escríbenos y te avisamos o te sugerimos uno similar.</div></section>" +
