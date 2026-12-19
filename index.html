@@ -124,9 +124,11 @@ window.OswoCompartir = (function () {
   .barra.entra { animation: baja .8s cubic-bezier(.22, 1, .36, 1) both; }
   .logo-btn { display: flex; flex: none; }
   .logo-btn img { display: block; height: 24px; width: auto; }
-  .buscador { flex: 1; display: flex; align-items: center; min-width: 0; height: 100%; }
+  .buscador { flex: 1; display: flex; align-items: center; align-self: center; min-width: 0; height: 40px; padding-left: 4px; background: rgba(0, 0, 0, .035); border: 1px solid rgba(0, 0, 0, .045); border-radius: 12px; transition: background .25s ease, border-color .25s ease; }
+  .buscador:focus-within { background: rgba(0, 0, 0, .05); border-color: rgba(0, 113, 196, .3); }
   .buscador input { flex: 1; min-width: 0; height: 100%; padding: 0 10px; background: none; border: 0; outline: 0; color: var(--gris); font: inherit; font-size: 16px; text-transform: uppercase; }
   .buscador input::-webkit-search-cancel-button { display: none; }
+  .buscador input::placeholder { color: #9a9a9a; opacity: 1; }
   .buscador button { display: flex; padding: 6px; }
   .ico { width: 24px; height: 24px; fill: none; stroke: #7a7a7a; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; flex: none; }
   .pre .barra { opacity: 0; pointer-events: none; }
@@ -170,7 +172,7 @@ window.OswoCompartir = (function () {
   .ficha .ojo .ico { width: 26px; height: 26px; stroke: #b0b0b0; }
   .panel[data-v="filas"] .ficha { margin-top: 6px; }
   @media (min-width: 900px) {
-    .barra { height: 68px; top: 22px; } .logo-btn img { height: 30px; } .pagina { padding-top: 108px; }
+    .barra { height: 68px; top: 22px; } .logo-btn img { height: 30px; } .pagina { padding-top: 108px; } .buscador { height: 44px; }
     .panel[data-v="filas"] { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
     .panel[data-v="filas"] .ficha, .vacio { grid-column: 1 / -1; }
   }
@@ -227,20 +229,22 @@ window.OswoCompartir = (function () {
   @media (min-width: 900px) { @supports (height: 100svh) { .mapa { --resto: max(calc(100svh - 190px), 240px); } } }
   @media (orientation: portrait) { .mapa { --r: .7132; aspect-ratio: 756 / 1060; } .mapa-h { display: none; } }
   @media (orientation: landscape) { .mapa-v { display: none; } }
+  .mapa.entra-abajo { animation-duration: 1s; }
   .mapa-i { position: absolute; inset: 0; }
   .mapa-i img { display: block; width: 100%; height: 100%; object-fit: cover; -webkit-user-select: none; user-select: none; }
-  .pt { position: absolute; z-index: 2; width: 48px; height: 48px; margin: -24px 0 0 -24px; padding: 0; background: none; border: 0; cursor: pointer; animation: pt-entra .5s cubic-bezier(.34, 1.56, .64, 1) both; animation-delay: calc(.7s + var(--i) * .12s); }
+  .pt { position: absolute; z-index: 2; width: 48px; height: 48px; margin: -24px 0 0 -24px; padding: 0; background: none; border: 0; cursor: pointer; animation: pt-entra .8s cubic-bezier(.34, 1.56, .64, 1) both; animation-delay: calc(1.1s + var(--i) * .22s); }
   .pt::before, .pt::after { content: ""; position: absolute; left: 50%; top: 50%; width: 16px; height: 16px; margin: -8px 0 0 -8px; border-radius: 50%; }
   .pt::before { background: #fff; box-shadow: 0 0 0 1.5px rgba(0, 0, 0, .12), 0 2px 8px rgba(0, 0, 0, .35); transition: transform .25s ease; }
-  .pt::after { border: 2px solid #fff; opacity: 0; animation: pt-pulso 2.6s ease-out infinite; animation-delay: calc(1.8s + var(--i) * .35s); }
+  .pt::after { border: 2px solid #fff; opacity: 0; animation: pt-pulso 3.6s ease-out infinite; animation-delay: calc(2.8s + var(--i) * .45s); }
   .pt.sel::before { transform: scale(1.3); } .pt.sel::after { display: none; }
   @media (hover: hover) { .pt:hover::before { transform: scale(1.25); } }
   .pt:focus-visible { outline: 2px solid #fff; outline-offset: -6px; border-radius: 50%; }
-  .globo { position: absolute; z-index: 3; left: 0; top: 0; display: flex; align-items: center; gap: 6px; min-height: 40px; padding: 0 8px 0 14px; white-space: nowrap; font-size: 14px; text-transform: uppercase; color: var(--gris); background: rgba(255, 255, 255, .96); border: var(--borde); border-radius: 12px; box-shadow: var(--sombra-h); opacity: 0; transform: scale(.8); pointer-events: none; transition: opacity .22s ease, transform .32s cubic-bezier(.34, 1.56, .64, 1); }
+  .globo { position: absolute; z-index: 3; left: 0; top: 0; display: flex; align-items: center; gap: 6px; min-height: 40px; padding: 0 8px 0 14px; white-space: nowrap; font-size: 14px; text-transform: uppercase; color: var(--gris); background: rgba(255, 255, 255, .96); border: var(--borde); border-radius: 12px; box-shadow: var(--sombra-h); opacity: 0; transform: scale(.8); pointer-events: none; transition: opacity .38s ease, transform .55s cubic-bezier(.34, 1.56, .64, 1); }
   .globo.on { opacity: 1; transform: none; pointer-events: auto; }
   .globo .ico { width: 20px; height: 20px; }
   .globo::after { content: ""; position: absolute; left: var(--px, 50%); bottom: -5px; width: 10px; height: 10px; background: rgba(255, 255, 255, .96); transform: translateX(-50%) rotate(45deg); box-shadow: 3px 3px 5px rgba(0, 0, 0, .07); }
   .globo.abajo::after { bottom: auto; top: -5px; box-shadow: -3px -3px 5px rgba(0, 0, 0, .05); }
+  @media (max-width: 359px) { .barra { padding: 0 12px; gap: 6px; } .buscador input { padding: 0 6px; font-size: 14px; } }
   @keyframes pt-entra { from { opacity: 0; transform: scale(.2); } to { opacity: 1; transform: none; } }
   @keyframes pt-pulso { 0% { opacity: .9; transform: scale(1); } 70%, 100% { opacity: 0; transform: scale(2.6); } }
   @media (prefers-reduced-motion: reduce) { .pt::after { display: none; } }
@@ -254,7 +258,7 @@ window.OswoCompartir = (function () {
 <header class="barra" id="barra">
   <button class="logo-btn" id="logo" type="button" aria-expanded="false" aria-label="Abrir menú"><img id="logo-img" src="https://ik.imagekit.io/oswo/logo%20oswo.png?updatedAt=1796721242894" alt="OSWO"></button>
   <form class="buscador" id="form" role="search">
-    <input id="q" type="search" autocomplete="off" enterkeyhint="search" aria-label="Buscar en el catálogo">
+    <input id="q" type="search" placeholder="BUSCAR" autocomplete="off" enterkeyhint="search" aria-label="Buscar en el catálogo">
     <button type="submit" aria-label="Buscar"><svg class="ico" viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5 21 21"/></svg></button>
   </form>
   <button class="comp" id="comp-barra" type="button" aria-label="Compartir"><svg class="ico" viewBox="0 0 24 24"><path d="M12 15V3M8 7l4-4 4 4M5 12v7a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-7"/></svg></button>
