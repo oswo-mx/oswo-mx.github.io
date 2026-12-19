@@ -46,7 +46,10 @@
   var CATS = ['vasos','copas','jarras','tarros','servicio','refractarios','vajillas','baterias','sartenes','cacerolas','cubiertos','accesorios'];
   var ESTADOS = ['disponible','agotado','por_llegar','descontinuado'];
   var REQ = ['codigo','categoria','tipo','modelo','descripcion','venta','unidad','precio'];
-  var CONOCIDOS = ['codigo','categoria','tipo','modelo','marca','descripcion','venta','unidad','precio','estado','llegada','desde_1','desc_1','desde_2','desc_2','desde_3','desc_3','promo_articulo','promo_pct','capacidad_ml','material','contenido','fotos','ext','destacado','nuevo','etiquetas','orden'];
+  var CONOCIDOS = ['codigo','categoria','tipo','modelo','marca','descripcion','venta','unidad','precio','estado','llegada','desde_1','desc_1','desde_2','desc_2','desde_3','desc_3','promo_articulo','promo_pct','capacidad_ml','material','contenido','fotos','ext','destacado','nuevo','etiquetas','orden','grupo'];
+  /* Grupos de cada categoría y su orden. Mantener igual que GRUPOS en categoria.html */
+  var GRUPOS = { tarros: ['Vidrio', 'Cerámica', 'Juegos'] };
+  var sinAcento = function (t) { return String(t).normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().trim(); };
   var $ = function (id) { return document.getElementById(id); };
   var resultado = [];
 
@@ -87,7 +90,7 @@
     filas.slice(1).forEach(function (f, i) {
       var r = {}, fila = i + 2, ref = 'Fila ' + fila + ': ';
       enc.forEach(function (h, k) { r[h] = (f[k] || '').trim(); });
-      ['marca', 'estado', 'llegada', 'material', 'contenido', 'ext', 'etiquetas', 'destacado', 'nuevo'].forEach(function (h) { if (r[h] === '0') r[h] = ''; });
+      ['marca', 'estado', 'llegada', 'material', 'contenido', 'ext', 'etiquetas', 'destacado', 'nuevo', 'grupo'].forEach(function (h) { if (r[h] === '0') r[h] = ''; });
       ['desde_1', 'desc_1', 'desde_2', 'desc_2', 'desde_3', 'desc_3', 'promo_articulo', 'promo_pct', 'capacidad_ml', 'fotos'].forEach(function (h) { if (num(r[h]) === 0) r[h] = ''; });
       if (!r.codigo) return;
       var cod = num(r.codigo);
@@ -124,6 +127,11 @@
       if (est === 'por_llegar' && !r.llegada) avisos.push(ref + 'por_llegar sin fecha de llegada.');
       ['capacidad_ml', 'orden'].forEach(function (c) { var v = num(r[c]); if (v !== null) { if (isNaN(v)) errores.push(ref + c + ' no es número.'); else p[c] = v; } });
       if (r.material) p.material = r.material;
+      if (r.grupo) {
+        var lg = GRUPOS[cat] || [], canon = lg.filter(function (g) { return sinAcento(g) === sinAcento(r.grupo); })[0];
+        if (canon) p.grupo = canon;
+        else { p.grupo = r.grupo; avisos.push(ref + 'el grupo "' + r.grupo + '" no está en la lista de ' + cat + (lg.length ? ' (' + lg.join(', ') + ')' : ' (esa categoría no tiene lista)') + '; se mostrará después de los grupos de la lista.'); }
+      }
       if (r.contenido) p.contenido = r.contenido;
       var fo = num(r.fotos);
       if (fo === null) avisos.push(ref + 'código ' + cod + ' sin fotos (se mostrará "Sin foto").');
