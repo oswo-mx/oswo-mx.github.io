@@ -82,7 +82,7 @@ window.OswoCompartir = (function () {
   if (directo) h.classList.add("directo"); if (vuelta) h.classList.add("vuelta");
   if (!directo && !vuelta && !(window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches)) h.classList.add("pre"); })();
 </script>
-<title>OSWO | Cristalería</title>
+<title>OSWO | Cristalería y cocina</title>
 <link rel="icon" type="image/png" href="https://ik.imagekit.io/oswo/LOGOoswo512a.png">
 <link rel="apple-touch-icon" href="https://ik.imagekit.io/oswo/LOGOoswo512a.png">
 <meta name="description" content="Catálogo OSWO: cristalería y artículos de cocina y mesa en CDMX y Estado de México.">
@@ -145,6 +145,9 @@ window.OswoCompartir = (function () {
   .linea::after { content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 1px; background: #cfcfcf; transform: scaleX(0); transition: transform .9s cubic-bezier(.22, 1, .36, 1); }
   .linea.on::after { transform: scaleX(1); }
   .linea span { display: inline-block; opacity: 0; transform: translateY(10px); transition: opacity .35s ease, transform .35s ease; }
+  @media (max-width: 899px) { .linea { display: flex; align-items: center; justify-content: center; min-height: 72px; line-height: 1.25; } }
+  @media (max-width: 359px) { .linea { font-size: 14px; } }
+  .linea.chica { font-size: 14px; } .linea.chica2 { font-size: 13px; }
   .linea.ok span { opacity: 1; transform: none; transition: opacity .8s ease, transform .9s cubic-bezier(.22, 1, .36, 1); }
 
   .panel { display: flex; flex-direction: column; gap: 12px; }
@@ -223,8 +226,8 @@ window.OswoCompartir = (function () {
 
   /* ===== Ficha con imagen y puntos del inicio ===== */
   .pagina:has(.panel[data-v="mapa"]) { padding-bottom: 24px; }
-  .mapa { --resto: max(calc(100vh - 170px), 240px); --r: 1.7778; position: relative; width: min(100%, calc(var(--resto) * var(--r))); aspect-ratio: 1344 / 756; margin: 0 auto; overflow: hidden; background: #ececec; border: var(--borde); border-radius: var(--radio); box-shadow: var(--sombra); }
-  @supports (height: 100svh) { .mapa { --resto: max(calc(100svh - 170px), 240px); } }
+  .mapa { --resto: max(calc(100vh - 198px), 240px); --r: 1.7778; position: relative; width: min(100%, calc(var(--resto) * var(--r))); aspect-ratio: 1344 / 756; margin: 0 auto; overflow: hidden; background: #ececec; border: var(--borde); border-radius: var(--radio); box-shadow: var(--sombra); }
+  @supports (height: 100svh) { .mapa { --resto: max(calc(100svh - 198px), 240px); } }
   @media (min-width: 900px) { .mapa { --resto: max(calc(100vh - 190px), 240px); } }
   @media (min-width: 900px) { @supports (height: 100svh) { .mapa { --resto: max(calc(100svh - 190px), 240px); } } }
   @media (orientation: portrait) { .mapa { --r: .7132; aspect-ratio: 756 / 1060; } .mapa-h { display: none; } }
@@ -309,13 +312,13 @@ window.OswoCompartir = (function () {
      Mañana: 5:00 a 11:59 · Tarde: 12:00 a 18:59 · Noche: 19:00 a 4:59 */
   var FRASES = {
     manana: [
-      "Descubre nuestras novedades.",
-      "Elige y empieza a crear.",
-      "El amor también tiene sabor. ",
-      "Encuentra la pieza que le faltaba a tu cocina.",
-      "Primer paso hacia comidas extraordinarias.",
-      "Cocinar más rico: empieza aquí.",
-      "Las mejores comidas de tu casa.",
+      "Descubre nuestras novedades y equipa tu cocina hoy.",
+      "Explora, elige y empieza a crear.",
+      "Descubre todo lo que tu cocina puede hacer.",
+      "Entra y encuentra la pieza que le faltaba a tu cocina.",
+      "Da el primer paso hacia comidas extraordinarias.",
+      "Cocina más rico y con menos esfuerzo: empieza aquí.",
+      "Aquí empiezan las mejores comidas de tu casa.",
       "¿Buscas algo en especial? Encuéntralo aquí.",
       "Escribe lo que necesitas y te lo mostramos.",
       "Encuentra tu utensilio ideal en segundos.",
@@ -339,7 +342,7 @@ window.OswoCompartir = (function () {
     noche: [
       "Precios irresistibles por tiempo limitado.",
       "No esperes más: tu cocina lo merece.",
-      "¿Estas pensando en esa receta, que necesitas?.",
+      "Descuentos calientes, recetas aún más ricas.",
       "Tu próxima receta estrella empieza en este catálogo.",
       "¿Antojo de cocinar algo nuevo? Nosotros ponemos los utensilios.",
       "Entra, inspira tu cocina y déjate sorprender.",
@@ -350,6 +353,7 @@ window.OswoCompartir = (function () {
       "Dinos qué te falta en la cocina."
     ]
   };
+  var TIEMPO_ENTRADA_MAPA = 600; /* milisegundos después de que aparece el saludo para que entre la ficha con imagen */
   var TIEMPO_SALUDO = 3500; /* milisegundos que se ve el saludo antes de la frase; 0 = mostrar solo la frase */
 
   /* Se muestran 4 al azar cada vez que se toca la barra */
@@ -401,7 +405,7 @@ window.OswoCompartir = (function () {
     datos = j.filter(function (p) { return (p.estado || "disponible") !== "descontinuado"; }).map(function (p) {
       var pal = function (t) { return norm(t).split(/[^a-z0-9]+/).filter(Boolean); };
       p._i = [[pal(p.tipo), 5], [pal(p.modelo), 5], [pal((p.etiquetas || []).join(" ")), 4], [pal(p.marca), 3], [pal(p.categoria), 3],
-              [pal(p.material), 2], [pal(p.contenido), 2], [pal(p.descripcion), 1], [[String(p.codigo)], 6]];
+              [pal(p.material), 2], [pal(p.contenido), 2], [pal(p.grupo || (p.venta === "juego" ? "juegos" : "")), 2], [pal(p.descripcion), 1], [[String(p.codigo)], 6]];
       return p;
     });
   }).catch(function () { datos = []; });
@@ -529,6 +533,10 @@ window.OswoCompartir = (function () {
     var mi = ++tl; lin.classList.remove("ok");
     await pausa(lt.textContent ? 380 : 0); if (mi !== tl) return;
     lt.textContent = t; lin.classList.add("on", "ok");
+    /* si el texto pide más de dos renglones, reduce un poco la letra para que no empuje lo de abajo */
+    lin.classList.remove("chica", "chica2");
+    var dos = function () { return lt.offsetHeight <= 2 * parseFloat(getComputedStyle(lt).lineHeight) + 2; };
+    if (!dos()) { lin.classList.add("chica"); if (!dos()) lin.classList.add("chica2"); }
   }
   /* ---- Ficha con imagen y puntos ---- */
   var abierto = null;
@@ -561,10 +569,11 @@ window.OswoCompartir = (function () {
     void g.offsetWidth; g.classList.add("on"); pt.classList.add("sel"); abierto = { pt: pt, g: g };
   }
   function mostrarInicio() {
-    ponerMapa();
     var t0 = turno, frase = function () { ponerLinea(azar(FRASES[GRUPO])); };
-    if (TIEMPO_SALUDO > 0) { ponerLinea(SALUDO); setTimeout(function () { if (estado === "inicio" && turno === t0) frase(); }, TIEMPO_SALUDO); }
-    else frase();
+    /* la ficha con imagen entra después de que aparece el saludo */
+    var conMapa = function () { setTimeout(function () { if (estado === "inicio" && turno === t0) ponerMapa(); }, TIEMPO_ENTRADA_MAPA); };
+    if (TIEMPO_SALUDO > 0) { ponerLinea(SALUDO).then(conMapa); setTimeout(function () { if (estado === "inicio" && turno === t0) frase(); }, TIEMPO_SALUDO); }
+    else ponerLinea(azar(FRASES[GRUPO])).then(conMapa);
   }
   async function mostrar(vista) {
     var mi = ++turno; cerrarGlobo();
