@@ -218,6 +218,32 @@ window.OswoCompartir = (function () {
   .cp-copiar { width: 100%; min-height: 54px; margin-top: 14px; font-size: 15px; color: var(--azul); border-color: rgba(0, 113, 196, .35); }
   .cp-red { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 10px; }
   .cp-panel :focus-visible { outline: 2px solid var(--azul); outline-offset: 3px; }
+
+  /* ===== Ficha con imagen y puntos del inicio ===== */
+  .pagina:has(.panel[data-v="mapa"]) { padding-bottom: 24px; }
+  .mapa { --resto: max(calc(100vh - 170px), 240px); --r: 1.7778; position: relative; width: min(100%, calc(var(--resto) * var(--r))); aspect-ratio: 1344 / 756; margin: 0 auto; overflow: hidden; background: #ececec; border: var(--borde); border-radius: var(--radio); box-shadow: var(--sombra); }
+  @supports (height: 100svh) { .mapa { --resto: max(calc(100svh - 170px), 240px); } }
+  @media (min-width: 900px) { .mapa { --resto: max(calc(100vh - 190px), 240px); } }
+  @media (min-width: 900px) { @supports (height: 100svh) { .mapa { --resto: max(calc(100svh - 190px), 240px); } } }
+  @media (orientation: portrait) { .mapa { --r: .7132; aspect-ratio: 756 / 1060; } .mapa-h { display: none; } }
+  @media (orientation: landscape) { .mapa-v { display: none; } }
+  .mapa-i { position: absolute; inset: 0; }
+  .mapa-i img { display: block; width: 100%; height: 100%; object-fit: cover; -webkit-user-select: none; user-select: none; }
+  .pt { position: absolute; z-index: 2; width: 48px; height: 48px; margin: -24px 0 0 -24px; padding: 0; background: none; border: 0; cursor: pointer; animation: pt-entra .5s cubic-bezier(.34, 1.56, .64, 1) both; animation-delay: calc(.7s + var(--i) * .12s); }
+  .pt::before, .pt::after { content: ""; position: absolute; left: 50%; top: 50%; width: 16px; height: 16px; margin: -8px 0 0 -8px; border-radius: 50%; }
+  .pt::before { background: #fff; box-shadow: 0 0 0 1.5px rgba(0, 0, 0, .12), 0 2px 8px rgba(0, 0, 0, .35); transition: transform .25s ease; }
+  .pt::after { border: 2px solid #fff; opacity: 0; animation: pt-pulso 2.6s ease-out infinite; animation-delay: calc(1.8s + var(--i) * .35s); }
+  .pt.sel::before { transform: scale(1.3); } .pt.sel::after { display: none; }
+  @media (hover: hover) { .pt:hover::before { transform: scale(1.25); } }
+  .pt:focus-visible { outline: 2px solid #fff; outline-offset: -6px; border-radius: 50%; }
+  .globo { position: absolute; z-index: 3; left: 0; top: 0; display: flex; align-items: center; gap: 6px; min-height: 40px; padding: 0 8px 0 14px; white-space: nowrap; font-size: 14px; text-transform: uppercase; color: var(--gris); background: rgba(255, 255, 255, .96); border: var(--borde); border-radius: 12px; box-shadow: var(--sombra-h); opacity: 0; transform: scale(.8); pointer-events: none; transition: opacity .22s ease, transform .32s cubic-bezier(.34, 1.56, .64, 1); }
+  .globo.on { opacity: 1; transform: none; pointer-events: auto; }
+  .globo .ico { width: 20px; height: 20px; }
+  .globo::after { content: ""; position: absolute; left: var(--px, 50%); bottom: -5px; width: 10px; height: 10px; background: rgba(255, 255, 255, .96); transform: translateX(-50%) rotate(45deg); box-shadow: 3px 3px 5px rgba(0, 0, 0, .07); }
+  .globo.abajo::after { bottom: auto; top: -5px; box-shadow: -3px -3px 5px rgba(0, 0, 0, .05); }
+  @keyframes pt-entra { from { opacity: 0; transform: scale(.2); } to { opacity: 1; transform: none; } }
+  @keyframes pt-pulso { 0% { opacity: .9; transform: scale(1); } 70%, 100% { opacity: 0; transform: scale(2.6); } }
+  @media (prefers-reduced-motion: reduce) { .pt::after { display: none; } }
 </style>
 </head>
 <body>
@@ -247,6 +273,19 @@ window.OswoCompartir = (function () {
   var IMG = { base: "https://ik.imagekit.io/oswo/", ext: "jpg" };
   var WHATSAPP = "https://wa.me/525521133250?text=Hola%20OSWO";
   var CAPA_POR_HORA = false; /* pon true cuando uses imagen de fondo: capa negra de 25% a 50% según la hora */
+  /* Ficha con imagen del inicio. Posiciones en % dentro de la imagen: [izquierda, arriba]. v = vertical, h = horizontal. */
+  var MAPA = {
+    v: { img: "https://ik.imagekit.io/oswo/MAPA/mapaVERTI.jpg?tr=w-900" },
+    h: { img: "https://ik.imagekit.io/oswo/MAPA/mapaHORIZ.jpg?tr=w-1400" },
+    alt: "Mesa servida con vajilla, vasos, copas, tazas y cubiertos"
+  };
+  var PUNTOS = [
+    { id: "copas",     nombre: "Copas",     v: [73.28, 41.79], h: [63.17, 19.18] },
+    { id: "tarros",    nombre: "Tarros",    v: [51.58, 51.88], h: [48.65, 31.89] },
+    { id: "vasos",     nombre: "Vasos",     v: [83.60, 60.38], h: [76.42, 39.68] },
+    { id: "vajillas",  nombre: "Vajillas",  v: [26.86, 67.83], h: [26.34, 66.14] },
+    { id: "cubiertos", nombre: "Cubiertos", v: [70.50, 85.19], h: [65.85, 79.51] }
+  ];
   var MAX_RESULTADOS = 6; /* máximo de fichas que muestra una búsqueda */
   /* Mensajes de la búsqueda (editables). Se reemplazan {n}, {total}, {sec} y {txt} */
   var TEXTOS = {
@@ -487,13 +526,44 @@ window.OswoCompartir = (function () {
     await pausa(lt.textContent ? 380 : 0); if (mi !== tl) return;
     lt.textContent = t; lin.classList.add("on", "ok");
   }
+  /* ---- Ficha con imagen y puntos ---- */
+  var abierto = null;
+  function mapaHtml() {
+    return "<div class=\"mapa\">" + ["v", "h"].map(function (o) {
+      return "<div class=\"mapa-i mapa-" + o + "\"><img src=\"" + MAPA[o].img + "\" alt=\"" + esc(MAPA.alt) + "\" draggable=\"false\">" + PUNTOS.map(function (p, i) {
+        return "<button class=\"pt\" type=\"button\" style=\"left:" + p[o][0] + "%;top:" + p[o][1] + "%;--i:" + i + "\" data-x=\"" + p[o][0] + "\" data-y=\"" + p[o][1] + "\" data-href=\"categoria.html?c=" + p.id + "\" data-n=\"" + esc(p.nombre) + "\" aria-label=\"" + esc(p.nombre) + "\"></button>";
+      }).join("") + "<a class=\"globo\" tabindex=\"-1\"></a></div>";
+    }).join("") + "</div>";
+  }
+  function ponerMapa() {
+    if (panel.children.length) return;
+    panel.dataset.v = "mapa"; panel.innerHTML = mapaHtml();
+    Array.prototype.forEach.call(panel.children, function (el) { el.classList.add("entra-abajo"); });
+  }
+  function cerrarGlobo() {
+    if (!abierto) return;
+    abierto.g.classList.remove("on"); abierto.pt.classList.remove("sel"); abierto = null;
+  }
+  function tocarPunto(pt) {
+    if (abierto && abierto.pt === pt) { salirA(new URL(pt.dataset.href, location.href).href); return; }
+    cerrarGlobo();
+    var cont = pt.closest(".mapa-i"), g = cont.querySelector(".globo");
+    g.href = pt.dataset.href; g.innerHTML = "<span>" + esc(pt.dataset.n) + "</span>" + ICO.chev;
+    var W = cont.clientWidth, H = cont.clientHeight, gw = g.offsetWidth, gh = g.offsetHeight;
+    var px = parseFloat(pt.dataset.x) / 100 * W, py = parseFloat(pt.dataset.y) / 100 * H;
+    var arriba = py - gh - 16 >= 6, left = Math.max(6, Math.min(px - gw / 2, W - gw - 6)), top = arriba ? py - gh - 16 : py + 16;
+    g.style.left = left + "px"; g.style.top = top + "px"; g.style.setProperty("--px", (px - left) + "px");
+    g.style.transformOrigin = (px - left) + "px " + (arriba ? gh + 5 : -5) + "px"; g.classList.toggle("abajo", !arriba);
+    void g.offsetWidth; g.classList.add("on"); pt.classList.add("sel"); abierto = { pt: pt, g: g };
+  }
   function mostrarInicio() {
+    ponerMapa();
     var t0 = turno, frase = function () { ponerLinea(azar(FRASES[GRUPO])); };
     if (TIEMPO_SALUDO > 0) { ponerLinea(SALUDO); setTimeout(function () { if (estado === "inicio" && turno === t0) frase(); }, TIEMPO_SALUDO); }
     else frase();
   }
   async function mostrar(vista) {
-    var mi = ++turno;
+    var mi = ++turno; cerrarGlobo();
     if (vista) ponerLinea(vista.linea);
     var hijos = Array.prototype.slice.call(panel.children), n = hijos.length;
     if (n) {
@@ -518,6 +588,7 @@ window.OswoCompartir = (function () {
 
   /* ============ ANIMACIÓN DE INICIO ============ */
   function arrancar() {
+    try { new Image().src = MAPA[window.matchMedia("(orientation: portrait)").matches ? "v" : "h"].img; } catch (e) {}
     if (!INTRO) { mostrarInicio(); return; }
     var vuelo = $("vuelo"), img = vuelo.querySelector("img"), dest = $("logo-img");
     dest.style.visibility = "hidden";
@@ -543,12 +614,16 @@ window.OswoCompartir = (function () {
     setTimeout(function () { location.href = url; }, RAPIDO ? 0 : Math.min(n - 1, 8) * 50 + 380);
   }
   panel.addEventListener("click", function (e) {
+    var pt = e.target.closest(".pt"); if (pt) { tocarPunto(pt); return; }
     var b = e.target.closest("[data-sec],[data-q]");
     if (b) { if (b.dataset.sec) irSeccion(b.dataset.sec); else irBuscar(b.dataset.q); return; }
     var l = e.target.closest("a[href]");
     if (l && l.target !== "_blank" && !e.metaKey && !e.ctrlKey && !e.shiftKey) { e.preventDefault(); salirA(l.href); }
   });
   $("carro").addEventListener("click", function (e) { e.preventDefault(); salirA(this.href); });
+  document.addEventListener("click", function (e) { if (abierto && !e.target.closest(".pt, .globo")) cerrarGlobo(); });
+  document.addEventListener("keydown", function (e) { if (e.key === "Escape") cerrarGlobo(); });
+  var anchoAntes = window.innerWidth; window.addEventListener("resize", function () { if (window.innerWidth !== anchoAntes) { anchoAntes = window.innerWidth; cerrarGlobo(); } });
   document.addEventListener("keydown", function (e) { if (e.key === "Escape" && estado !== "inicio") { q.value = ""; irInicio(); } });
   window.addEventListener("pageshow", function (e) {
     pintarCarro();
