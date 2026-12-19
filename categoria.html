@@ -150,6 +150,11 @@ window.OswoCompartir = (function () {
   .atras .ico { width: 22px; height: 22px; }
   @media (hover: hover) { .atras:hover { box-shadow: var(--sombra-h); } }
 
+  /* ===== Etiqueta de grupo ===== */
+  .grupo { grid-column: 1 / -1; display: flex; align-items: center; gap: 12px; margin: 12px 4px 0; font-size: 13px; }
+  .grupo::after { content: ""; flex: 1; height: 1px; background: #cfcfcf; }
+  .mosaico > .grupo:first-child { margin-top: 0; }
+
   /* ===== Mosaico de fichas (las mismas del inicio, más compactas) ===== */
   .mosaico { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 12px; }
   .caja, .ficha { background: var(--cristal); border: var(--borde); border-radius: var(--radio); box-shadow: var(--sombra); -webkit-backdrop-filter: blur(18px); backdrop-filter: blur(18px); }
@@ -226,6 +231,11 @@ window.OswoCompartir = (function () {
     error: "No se pudo cargar el catálogo. Intenta de nuevo en unos minutos."
   };
   var PASO_ENTRADA = 80; /* ms entre fichas al entrar */
+  /* Orden de los grupos de cada categoría (el artículo lleva su grupo en el campo "grupo").
+     Los grupos que no estén en la lista salen después, en orden alfabético; los artículos sin grupo, al final.
+     Si la lista incluye "Juegos", los juegos sin grupo caen ahí. Mantener igual que GRUPOS en convertidor.html. */
+  var GRUPOS = { tarros: ["Vidrio", "Cerámica", "Juegos"] };
+  var TEXTO_OTROS = "Otros"; /* título del bloque sin grupo, cuando hay otros grupos en la categoría */
 
   var $ = function (id) { return document.getElementById(id); };
   var esc = function (t) { return String(t == null ? "" : t).replace(/[&<>"']/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]; }); };
@@ -287,6 +297,28 @@ window.OswoCompartir = (function () {
   function entrar() { Array.prototype.forEach.call(pagina.querySelectorAll(".anim"), function (el, i) { el.classList.add("entra-abajo"); el.style.animationDelay = Math.min(i, 12) * PASO_ENTRADA + "ms"; }); }
   function aviso(t) { pagina.innerHTML = atras() + "<div class=\"caja anim\">" + t + "</div>"; entrar(); }
 
+  /* ---- Grupos: ordena la lista y pone el título de cada grupo ---- */
+  var sn = function (t) { return String(t || "").normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase().trim(); };
+  function ordenarPorGrupos(lista) {
+    if (!CATS[id]) return lista.map(ficha).join(""); /* vista de un área completa: sin grupos */
+    var conf = GRUPOS[id] || [], idx = function (g) { for (var i = 0; i < conf.length; i++) if (sn(conf[i]) === sn(g)) return i; return -1; };
+    var info = lista.map(function (p) {
+      var g = p.grupo || (p.venta === "juego" && idx("Juegos") >= 0 ? "Juegos" : ""), i = g ? idx(g) : -1;
+      return { p: p, g: g ? (i >= 0 ? conf[i] : g) : "", r: i };
+    });
+    var hay = info.some(function (x) { return x.g; });
+    if (!hay) return lista.map(ficha).join("");
+    var otros = info.map(function (x) { return x.g; }).filter(function (g, k, a) { return g && idx(g) < 0 && a.indexOf(g) === k; }).sort(function (a, b) { return sn(a).localeCompare(sn(b)); });
+    info.forEach(function (x) { x.r = !x.g ? 1e6 : x.r >= 0 ? x.r : 1e3 + otros.indexOf(x.g); });
+    info.sort(function (a, b) { return a.r - b.r || (a.p.orden || 999) - (b.p.orden || 999) || String(a.p.modelo).localeCompare(String(b.p.modelo)); });
+    var html = "", ultimo = null;
+    info.forEach(function (x) {
+      if (x.r !== ultimo) { ultimo = x.r; html += "<div class=\"grupo anim\"><span>" + esc(x.g || TEXTO_OTROS) + "</span></div>"; }
+      html += ficha(x.p);
+    });
+    return html;
+  }
+
   var id = (new URLSearchParams(location.search).get("c") || "").toLowerCase();
   var nombre = CATS[id] ? CATS[id][0] + " · " + CATS[id][1] : AREAS[id] || "";
   var compDatos = function () { return { titulo: "OSWO · " + nombre, detalle: "", url: SITIO + "categoria.html?c=" + encodeURIComponent(id) }; };
@@ -300,7 +332,7 @@ window.OswoCompartir = (function () {
       return CATS[id] ? p.categoria === id : (CATS[p.categoria] && CATS[p.categoria][0].toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "") === id);
     }).sort(function (x, y) { return (x.orden || 999) - (y.orden || 999) || String(x.modelo).localeCompare(String(y.modelo)); });
     if (!lista.length) { aviso(TEXTOS.vacia); return; }
-    pagina.innerHTML = atras() + "<div class=\"mosaico\">" + lista.map(ficha).join("") + "</div>";
+    pagina.innerHTML = atras() + "<div class=\"mosaico\">" + ordenarPorGrupos(lista) + "</div>";
     entrar();
   }).catch(function () { aviso(TEXTOS.error); });
 })();
