@@ -18,7 +18,8 @@
   "estado": "disponible",
   "capacidad_ml": 293,
   "material": "VIDRIO",
-  "fotos": 6,
+  "grupo": "CUBEROS",
+  "fotos": 4,
   "etiquetas": [
    "CUVERO",
    "IMPRIMIR",
@@ -47,7 +48,8 @@
   ],
   "estado": "disponible",
   "capacidad_ml": 1000,
-  "material": "vidrio",
+  "material": "VIDRIO",
+  "grupo": "CERVECEROS",
   "fotos": 5,
   "etiquetas": [
    "CERVEZA",
@@ -78,6 +80,7 @@
   "estado": "disponible",
   "capacidad_ml": 1100,
   "material": "VIDRIO",
+  "grupo": "BOTELLAS",
   "fotos": 5,
   "etiquetas": [
    "SALUD",
@@ -104,6 +107,7 @@
   "estado": "disponible",
   "capacidad_ml": 355,
   "material": "VIDRIO",
+  "grupo": "AGUA",
   "fotos": 6,
   "etiquetas": [
    "NORMANDIA"
@@ -127,6 +131,7 @@
   ],
   "estado": "disponible",
   "material": "VIDRIO",
+  "grupo": "DECANTADORAS",
   "fotos": 6,
   "etiquetas": [
    "JARRA",
@@ -154,6 +159,7 @@
   "estado": "disponible",
   "capacidad_ml": 1000,
   "material": "VIDRIO",
+  "grupo": "FRASCOS",
   "fotos": 6,
   "etiquetas": [
    "CONSERVAS",
@@ -187,6 +193,7 @@
   "estado": "disponible",
   "capacidad_ml": 500,
   "material": "VIDRIO",
+  "grupo": "ACEITERAS",
   "fotos": 5,
   "etiquetas": [
    "OLIVA",
@@ -210,6 +217,7 @@
   },
   "estado": "disponible",
   "material": "VIDRIO",
+  "grupo": "CONTENEDORES",
   "contenido": "12 PIEZAS",
   "fotos": 6,
   "etiquetas": [
@@ -237,6 +245,7 @@
   "estado": "disponible",
   "capacidad_ml": 2200,
   "material": "ACERO VITRIFICADO",
+  "grupo": "TETERAS",
   "fotos": 4,
   "etiquetas": [
    "CAFETERA",
@@ -254,6 +263,7 @@
   "unidad": "piezas",
   "venta": "pieza",
   "estado": "disponible",
+  "grupo": "LICUADORAS",
   "fotos": 4
  },
  {
@@ -267,6 +277,7 @@
   "unidad": "juegos",
   "venta": "juego",
   "estado": "disponible",
+  "grupo": "JUEGOS",
   "contenido": "24 PIEZAS",
   "fotos": 4
  },
@@ -286,6 +297,7 @@
   },
   "estado": "disponible",
   "material": "ACERO VITRIFICADO",
+  "grupo": "ACERO VITRIFICADO",
   "contenido": "9 PIEZAS",
   "fotos": 6
  },
@@ -305,6 +317,7 @@
   },
   "estado": "disponible",
   "material": "CUERPO DE ALUMINIO",
+  "grupo": "ALUMINIO",
   "contenido": "18 PIEZAS",
   "fotos": 6,
   "etiquetas": [
@@ -324,6 +337,7 @@
   "venta": "juego",
   "estado": "disponible",
   "material": "ACERO VITRIFICADO",
+  "grupo": "JUEGOS",
   "contenido": "3 PIEZAS",
   "fotos": 4
  },
@@ -343,6 +357,7 @@
   },
   "estado": "disponible",
   "material": "CERÁMICA",
+  "grupo": "CERÁMICA",
   "contenido": "16 PIEZAS",
   "fotos": 6,
   "etiquetas": [
@@ -367,6 +382,7 @@
   },
   "estado": "disponible",
   "material": "CERÁMICA",
+  "grupo": "CERÁMICA",
   "contenido": "12 PIEZAS",
   "fotos": 6,
   "etiquetas": [
@@ -392,6 +408,7 @@
   },
   "estado": "disponible",
   "material": "CERÁMICA",
+  "grupo": "CERÁMICA",
   "contenido": "16 PIEZAS",
   "fotos": 6
  }
