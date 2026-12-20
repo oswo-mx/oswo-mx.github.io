@@ -9,13 +9,13 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;600&display=swap" rel="stylesheet">
+<script>var FONDO_ANIMADO = true; /* true = fondo en movimiento; false = fondo quieto */ if (!FONDO_ANIMADO) document.documentElement.classList.add("fondo-quieto");</script>
 <style>
   /* ===== Fondo: por ahora blanco. Cuando elijas imagen, pon aquí las URLs ===== */
   :root {
-    --fondo-v: none; --fondo-h: none; --velo: 0;
     --azul: #0071c4; --gris: #666666;
-    --cristal: rgba(255, 255, 255, .78);
-    --borde: 1px solid rgba(255, 255, 255, .95);
+    --cristal: #ffffff;
+    --borde: 1px solid #d6d6d6;
     --sombra: 0 4px 18px rgba(0, 0, 0, .07);
     --sombra-h: 0 8px 26px rgba(0, 0, 0, .13);
     --radio: 14px; --ancho: 920px; --foto: 96px;
@@ -30,16 +30,25 @@
   [hidden] { display: none !important; }
   :focus-visible { outline: 2px solid var(--azul); outline-offset: 3px; }
 
-  .fondo { position: fixed; top: 0; left: 0; width: 100%; height: 100vh; height: 100lvh; z-index: -1; background: #fff var(--fondo-h) center / cover no-repeat; }
-  @media (orientation: portrait) { .fondo { background-image: var(--fondo-v); } }
-  .fondo::after { content: ""; position: absolute; inset: 0; background: #000; opacity: var(--velo); }
+  /* ===== Fondo aurora (4 colores). Para apagar la animación: FONDO_ANIMADO = false al inicio de la página ===== */
+  .fondo { position: fixed; top: 0; left: 0; width: 100%; height: 100vh; height: 100lvh; z-index: -1; background: #fff; overflow: hidden; pointer-events: none; }
+  .orb { position: absolute; border-radius: 50%; width: 64vmax; height: 64vmax; will-change: transform; }
+  .orb-1 { top: -30vmax; left: -34vmax; background: radial-gradient(circle, rgba(0, 113, 196, .34) 0%, rgba(0, 113, 196, 0) 68%); animation: diag-1 17s ease-in-out infinite alternate; }
+  .orb-2 { top: -26vmax; right: -34vmax; background: radial-gradient(circle, rgba(45, 212, 191, .34) 0%, rgba(45, 212, 191, 0) 68%); animation: diag-2 23s ease-in-out infinite alternate; }
+  .orb-3 { bottom: -30vmax; left: -30vmax; background: radial-gradient(circle, rgba(251, 113, 133, .28) 0%, rgba(251, 113, 133, 0) 68%); animation: diag-3 29s ease-in-out infinite alternate; }
+  .orb-4 { bottom: -26vmax; right: -32vmax; background: radial-gradient(circle, rgba(251, 191, 36, .28) 0%, rgba(251, 191, 36, 0) 68%); animation: diag-4 31s ease-in-out infinite alternate; }
+  @keyframes diag-1 { 0% { transform: translate3d(0, 0, 0) scale(1); } 50% { transform: translate3d(20vw, 26vh, 0) scale(1.1); } 100% { transform: translate3d(44vw, 62vh, 0) scale(.95); } }
+  @keyframes diag-2 { 0% { transform: translate3d(0, 0, 0) scale(1.05); } 50% { transform: translate3d(-20vw, 30vh, 0) scale(.92); } 100% { transform: translate3d(-44vw, 64vh, 0) scale(1.12); } }
+  @keyframes diag-3 { 0% { transform: translate3d(0, 0, 0) scale(.95); } 50% { transform: translate3d(16vw, -32vh, 0) scale(1.08); } 100% { transform: translate3d(40vw, -64vh, 0) scale(1); } }
+  @keyframes diag-4 { 0% { transform: translate3d(0, 0, 0) scale(1.06); } 50% { transform: translate3d(-16vw, -34vh, 0) scale(.94); } 100% { transform: translate3d(-42vw, -62vh, 0) scale(1.1); } }
+  .fondo-quieto .orb { animation: none; }
+  @media (prefers-reduced-motion: reduce) { .orb { animation: none; } }
 
   .barra {
     position: fixed; z-index: 30; top: calc(env(safe-area-inset-top, 0px) + 14px); left: 50%;
     width: min(calc(100% - 28px), var(--ancho)); height: 58px; transform: translateX(-50%);
     display: flex; align-items: center; gap: 10px; padding: 0 18px;
     background: var(--cristal); border: var(--borde); border-radius: var(--radio); box-shadow: var(--sombra);
-    -webkit-backdrop-filter: blur(18px); backdrop-filter: blur(18px);
   }
   .logo-btn { display: flex; flex: none; }
   .logo-btn img { display: block; height: 24px; width: auto; }
@@ -56,7 +65,7 @@
   .art { display: flex; flex-direction: column; gap: 14px; }
   .col { min-width: 0; }
 
-  .caja, .btn, .fc { background: var(--cristal); border: var(--borde); border-radius: var(--radio); box-shadow: var(--sombra); -webkit-backdrop-filter: blur(18px); backdrop-filter: blur(18px); }
+  .caja, .btn, .fc { background: var(--cristal); border: var(--borde); border-radius: var(--radio); box-shadow: var(--sombra); }
   .caja { padding: 16px 18px; }
   .caja h2 { font-size: 15px; font-weight: 400; margin-bottom: 12px; }
   .txt { font-size: 13px; line-height: 1.45; overflow-wrap: anywhere; } .txt a { text-decoration: underline; }
@@ -77,9 +86,9 @@
   .fc .nodisp { grid-column: 1 / -1; font-size: 12px; line-height: 1.4; }
   .x { position: absolute; top: 6px; right: 6px; width: 40px; height: 40px; display: flex; align-items: center; justify-content: center; border-radius: 10px; transition: background .2s ease; }
   .x .ico { width: 20px; height: 20px; stroke: #9a9a9a; transition: stroke .2s ease; }
-  @media (hover: hover) { .x:hover { background: rgba(0, 0, 0, .05); } .x:hover .ico { stroke: var(--azul); } }
+  @media (hover: hover) { .x:hover { background: #f2f2f2; } .x:hover .ico { stroke: var(--azul); } }
   .cant { display: flex; align-items: center; gap: 6px; }
-  .cant button, .cant input { height: 44px; text-align: center; font: inherit; font-size: 18px; color: var(--gris); background: rgba(255, 255, 255, .6); border: var(--borde); border-radius: 12px; box-shadow: var(--sombra); outline: 0; -moz-appearance: textfield; }
+  .cant button, .cant input { height: 44px; text-align: center; font: inherit; font-size: 18px; color: var(--gris); background: #fff; border: 1px solid #c8c8c8; border-radius: 12px; box-shadow: var(--sombra); outline: 0; -moz-appearance: textfield; }
   .cant button { width: 44px; }
   .cant input { width: 64px; }
   .cant input::-webkit-outer-spin-button, .cant input::-webkit-inner-spin-button { -webkit-appearance: none; margin: 0; }
@@ -90,7 +99,7 @@
   /* ----- Sugerencias de promoción ----- */
   .sug { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px 14px; padding: 14px 16px; font-size: 13px; line-height: 1.4; }
   .sug b { font-weight: 400; color: var(--azul); }
-  .sug button { min-height: 40px; padding: 0 16px; border: var(--borde); border-radius: 12px; background: rgba(255, 255, 255, .6); box-shadow: var(--sombra); font-size: 14px; transition: box-shadow .25s ease; }
+  .sug button { min-height: 40px; padding: 0 16px; border: var(--borde); border-radius: 12px; background: #fff; box-shadow: var(--sombra); font-size: 14px; transition: box-shadow .25s ease; }
   @media (hover: hover) { .sug button:hover { box-shadow: var(--sombra-h); } }
 
   /* ----- Resumen ----- */
@@ -102,7 +111,7 @@
   @media (hover: hover) { .btn:hover { box-shadow: var(--sombra-h); } }
   .btn:focus-visible { box-shadow: var(--sombra-h); }
   .entrega { margin-top: 14px; font-size: 12px; line-height: 1.5; text-align: center; }
-  .btn.azul { color: var(--azul); border-color: rgba(0, 113, 196, .35); margin-top: 16px; }
+  .btn.azul { color: var(--azul); border-color: #a6cde9; margin-top: 16px; }
 
   @media (min-width: 600px) { :root { --foto: 120px; } }
   @media (min-width: 900px) {
@@ -126,7 +135,7 @@
 </head>
 <body>
 
-<div class="fondo" role="presentation"></div>
+<div class="fondo" aria-hidden="true"><div class="orb orb-1"></div><div class="orb orb-2"></div><div class="orb orb-3"></div><div class="orb orb-4"></div></div>
 
 <header class="barra">
   <a class="logo-btn" href="index.html?menu=1" aria-label="Menú"><img src="https://ik.imagekit.io/oswo/logo%20oswo.png?updatedAt=1796721242894" alt="OSWO"></a>
