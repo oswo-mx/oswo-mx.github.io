@@ -89,13 +89,13 @@ window.OswoCompartir = (function () {
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;600&display=swap" rel="stylesheet">
+<script>var FONDO_ANIMADO = true; /* true = fondo en movimiento; false = fondo quieto */ if (!FONDO_ANIMADO) document.documentElement.classList.add("fondo-quieto");</script>
 <style>
   /* ===== Fondo: por ahora blanco. Cuando elijas imagen, pon aquí las URLs ===== */
   :root {
-    --fondo-v: none; --fondo-h: none; --velo: 0;
     --azul: #0071c4; --gris: #666666;
-    --cristal: rgba(255, 255, 255, .78);
-    --borde: 1px solid rgba(255, 255, 255, .95);
+    --cristal: #ffffff;
+    --borde: 1px solid #d6d6d6;
     --sombra: 0 4px 18px rgba(0, 0, 0, .07);
     --sombra-h: 0 8px 26px rgba(0, 0, 0, .13);
     --radio: 14px; --ancho: 920px; --foto: 120px;
@@ -109,9 +109,19 @@ window.OswoCompartir = (function () {
   button { font: inherit; color: inherit; text-transform: inherit; letter-spacing: inherit; background: none; border: 0; cursor: pointer; }
   :focus-visible { outline: 2px solid var(--azul); outline-offset: 3px; }
 
-  .fondo { position: fixed; top: 0; left: 0; width: 100%; height: 100vh; height: 100lvh; z-index: -1; background: #fff var(--fondo-h) center / cover no-repeat; }
-  @media (orientation: portrait) { .fondo { background-image: var(--fondo-v); } }
-  .fondo::after { content: ""; position: absolute; inset: 0; background: #000; opacity: var(--velo); }
+  /* ===== Fondo aurora (4 colores). Para apagar la animación: FONDO_ANIMADO = false al inicio de la página ===== */
+  .fondo { position: fixed; top: 0; left: 0; width: 100%; height: 100vh; height: 100lvh; z-index: -1; background: #fff; overflow: hidden; pointer-events: none; }
+  .orb { position: absolute; border-radius: 50%; width: 64vmax; height: 64vmax; will-change: transform; }
+  .orb-1 { top: -30vmax; left: -34vmax; background: radial-gradient(circle, rgba(0, 113, 196, .34) 0%, rgba(0, 113, 196, 0) 68%); animation: diag-1 17s ease-in-out infinite alternate; }
+  .orb-2 { top: -26vmax; right: -34vmax; background: radial-gradient(circle, rgba(45, 212, 191, .34) 0%, rgba(45, 212, 191, 0) 68%); animation: diag-2 23s ease-in-out infinite alternate; }
+  .orb-3 { bottom: -30vmax; left: -30vmax; background: radial-gradient(circle, rgba(251, 113, 133, .28) 0%, rgba(251, 113, 133, 0) 68%); animation: diag-3 29s ease-in-out infinite alternate; }
+  .orb-4 { bottom: -26vmax; right: -32vmax; background: radial-gradient(circle, rgba(251, 191, 36, .28) 0%, rgba(251, 191, 36, 0) 68%); animation: diag-4 31s ease-in-out infinite alternate; }
+  @keyframes diag-1 { 0% { transform: translate3d(0, 0, 0) scale(1); } 50% { transform: translate3d(20vw, 26vh, 0) scale(1.1); } 100% { transform: translate3d(44vw, 62vh, 0) scale(.95); } }
+  @keyframes diag-2 { 0% { transform: translate3d(0, 0, 0) scale(1.05); } 50% { transform: translate3d(-20vw, 30vh, 0) scale(.92); } 100% { transform: translate3d(-44vw, 64vh, 0) scale(1.12); } }
+  @keyframes diag-3 { 0% { transform: translate3d(0, 0, 0) scale(.95); } 50% { transform: translate3d(16vw, -32vh, 0) scale(1.08); } 100% { transform: translate3d(40vw, -64vh, 0) scale(1); } }
+  @keyframes diag-4 { 0% { transform: translate3d(0, 0, 0) scale(1.06); } 50% { transform: translate3d(-16vw, -34vh, 0) scale(.94); } 100% { transform: translate3d(-42vw, -62vh, 0) scale(1.1); } }
+  .fondo-quieto .orb { animation: none; }
+  @media (prefers-reduced-motion: reduce) { .orb { animation: none; } }
 
   /* Barra fija */
   .barra {
@@ -119,13 +129,12 @@ window.OswoCompartir = (function () {
     width: min(calc(100% - 28px), var(--ancho)); height: 58px; transform: translateX(-50%);
     display: flex; align-items: center; gap: 10px; padding: 0 18px;
     background: var(--cristal); border: var(--borde); border-radius: var(--radio); box-shadow: var(--sombra);
-    -webkit-backdrop-filter: blur(18px); backdrop-filter: blur(18px);
   }
   .barra.entra { animation: baja .8s cubic-bezier(.22, 1, .36, 1) both; }
   .logo-btn { display: flex; flex: none; }
   .logo-btn img { display: block; height: 24px; width: auto; }
-  .buscador { flex: 1; display: flex; align-items: center; align-self: center; min-width: 0; height: 40px; padding-left: 4px; background: rgba(0, 0, 0, .035); border: 1px solid rgba(0, 0, 0, .045); border-radius: 12px; transition: background .25s ease, border-color .25s ease; }
-  .buscador:focus-within { background: rgba(0, 0, 0, .05); border-color: rgba(0, 113, 196, .3); }
+  .buscador { flex: 1; display: flex; align-items: center; align-self: center; min-width: 0; height: 40px; padding-left: 4px; background: #f4f4f4; border: 1px solid #e0e0e0; border-radius: 12px; transition: background .25s ease, border-color .25s ease; }
+  .buscador:focus-within { background: #efefef; border-color: #a6cde9; }
   .buscador input { flex: 1; min-width: 0; height: 100%; padding: 0 10px; background: none; border: 0; outline: 0; color: var(--gris); font: inherit; font-size: 16px; text-transform: uppercase; }
   .buscador input::-webkit-search-cancel-button { display: none; }
   .buscador input::placeholder { color: #9a9a9a; opacity: 1; }
@@ -152,7 +161,7 @@ window.OswoCompartir = (function () {
 
   .panel { display: flex; flex-direction: column; gap: 12px; }
   .panel[data-v="fichas"] { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 420px), 1fr)); gap: 14px; }
-  .fila, .ficha, .vacio { background: var(--cristal); border: var(--borde); border-radius: var(--radio); box-shadow: var(--sombra); -webkit-backdrop-filter: blur(18px); backdrop-filter: blur(18px); transition: box-shadow .25s ease; }
+  .fila, .ficha, .vacio { background: var(--cristal); border: var(--borde); border-radius: var(--radio); box-shadow: var(--sombra); transition: box-shadow .25s ease; }
   .fila { display: grid; grid-template-columns: minmax(max-content, 40%) 1px minmax(0, 1fr) 26px; align-items: center; gap: 12px; min-height: 58px; padding: 0 18px; width: 100%; text-align: left; font-size: 15px; text-transform: uppercase; }
   .fila.simple { grid-template-columns: 1fr 26px; }
   .fila .l, .fila .r { min-width: 0; overflow-wrap: break-word; }
@@ -183,7 +192,7 @@ window.OswoCompartir = (function () {
   .fila:focus-visible, .ficha:focus-visible { box-shadow: var(--sombra-h); }
 
   /* Carrito: abajo a la izquierda en móvil, arriba a la derecha en PC */
-  .carro { position: fixed; z-index: 30; right: 16px; bottom: calc(env(safe-area-inset-bottom, 0px) + 22px); width: 54px; height: 54px; display: flex; align-items: center; justify-content: center; background: var(--cristal); border: var(--borde); border-radius: 12px; box-shadow: var(--sombra); -webkit-backdrop-filter: blur(18px); backdrop-filter: blur(18px); }
+  .carro { position: fixed; z-index: 30; right: 16px; bottom: calc(env(safe-area-inset-bottom, 0px) + 22px); width: 54px; height: 54px; display: flex; align-items: center; justify-content: center; background: var(--cristal); border: var(--borde); border-radius: 12px; box-shadow: var(--sombra); }
   .carro[hidden] { display: none; }
   @keyframes carro-entra { 0% { opacity: 0; transform: translateY(26px) scale(.4); } 55% { opacity: 1; transform: translateY(-5px) scale(1.12); } 100% { opacity: 1; transform: none; } }
   @keyframes num-salta { 0% { transform: scale(1); } 35% { transform: scale(1.6); } 65% { transform: scale(.88); } 100% { transform: scale(1); } }
@@ -206,10 +215,10 @@ window.OswoCompartir = (function () {
   /* ===== Compartir ===== */
   .comp { display: flex; align-items: center; justify-content: center; flex: none; width: 40px; height: 40px; border-radius: 10px; transition: background .2s ease; }
   .comp .ico { width: 20px; height: 20px; stroke: #9a9a9a; transition: stroke .2s ease; }
-  @media (hover: hover) { .comp:hover { background: rgba(0, 0, 0, .05); } .comp:hover .ico { stroke: var(--azul); } }
+  @media (hover: hover) { .comp:hover { background: #f2f2f2; } .comp:hover .ico { stroke: var(--azul); } }
   .cp-fondo { position: fixed; inset: 0; z-index: 60; background: rgba(0, 0, 0, .18); opacity: 0; transition: opacity .3s ease; }
   .cp-fondo.on { opacity: 1; }
-  .cp-panel { position: fixed; z-index: 61; left: 50%; bottom: calc(env(safe-area-inset-bottom, 0px) + 16px); width: min(calc(100% - 28px), 380px); padding: 16px 18px 18px; transform: translate(-50%, 40px); opacity: 0; transition: transform .45s cubic-bezier(.22, 1, .36, 1), opacity .3s ease; background: rgba(255, 255, 255, .9); border: var(--borde); border-radius: var(--radio); box-shadow: var(--sombra-h); -webkit-backdrop-filter: blur(18px); backdrop-filter: blur(18px); }
+  .cp-panel { position: fixed; z-index: 61; left: 50%; bottom: calc(env(safe-area-inset-bottom, 0px) + 16px); width: min(calc(100% - 28px), 380px); padding: 16px 18px 18px; transform: translate(-50%, 40px); opacity: 0; transition: transform .45s cubic-bezier(.22, 1, .36, 1), opacity .3s ease; background: #fff; border: var(--borde); border-radius: var(--radio); box-shadow: var(--sombra-h); }
   .cp-panel.on { transform: translate(-50%, 0); opacity: 1; }
   @media (min-width: 900px) { .cp-panel { bottom: auto; top: 50%; transform: translate(-50%, calc(-50% + 40px)); } .cp-panel.on { transform: translate(-50%, -50%); } }
   .cp-panel[hidden], .cp-fondo[hidden] { display: none; }
@@ -217,10 +226,10 @@ window.OswoCompartir = (function () {
   .cp-info { font-size: 11px; line-height: 1.4; padding-right: 40px; overflow-wrap: anywhere; }
   .cp-x { position: absolute; top: 8px; right: 8px; }
   .cp-panel button, .cp-panel a { font: inherit; color: inherit; text-transform: inherit; letter-spacing: inherit; }
-  .cp-btn { display: flex; align-items: center; justify-content: center; min-height: 48px; padding: 0 12px; text-align: center; font-size: 14px; background: rgba(255, 255, 255, .7); border: var(--borde); border-radius: 12px; box-shadow: var(--sombra); cursor: pointer; transition: box-shadow .25s ease; }
+  .cp-btn { display: flex; align-items: center; justify-content: center; min-height: 48px; padding: 0 12px; text-align: center; font-size: 14px; background: #fff; border: var(--borde); border-radius: 12px; box-shadow: var(--sombra); cursor: pointer; transition: box-shadow .25s ease; }
   @media (hover: hover) { .cp-btn:hover { box-shadow: var(--sombra-h); } }
   .cp-panel .cp-copiar { color: var(--azul); }
-  .cp-copiar { width: 100%; min-height: 54px; margin-top: 14px; font-size: 15px; color: var(--azul); border-color: rgba(0, 113, 196, .35); }
+  .cp-copiar { width: 100%; min-height: 54px; margin-top: 14px; font-size: 15px; color: var(--azul); border-color: #a6cde9; }
   .cp-red { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 10px; }
   .cp-panel :focus-visible { outline: 2px solid var(--azul); outline-offset: 3px; }
 
@@ -242,10 +251,10 @@ window.OswoCompartir = (function () {
   .pt.sel::before { transform: scale(1.3); } .pt.sel::after { display: none; }
   @media (hover: hover) { .pt:hover::before { transform: scale(1.25); } }
   .pt:focus-visible { outline: 2px solid #fff; outline-offset: -6px; border-radius: 50%; }
-  .globo { position: absolute; z-index: 3; left: 0; top: 0; display: flex; align-items: center; gap: 6px; min-height: 40px; padding: 0 8px 0 14px; white-space: nowrap; font-size: 14px; text-transform: uppercase; color: var(--gris); background: rgba(255, 255, 255, .96); border: var(--borde); border-radius: 12px; box-shadow: var(--sombra-h); opacity: 0; transform: scale(.8); pointer-events: none; transition: opacity .38s ease, transform .55s cubic-bezier(.34, 1.56, .64, 1); }
+  .globo { position: absolute; z-index: 3; left: 0; top: 0; display: flex; align-items: center; gap: 6px; min-height: 40px; padding: 0 8px 0 14px; white-space: nowrap; font-size: 14px; text-transform: uppercase; color: var(--gris); background: #fff; border: var(--borde); border-radius: 12px; box-shadow: var(--sombra-h); opacity: 0; transform: scale(.8); pointer-events: none; transition: opacity .38s ease, transform .55s cubic-bezier(.34, 1.56, .64, 1); }
   .globo.on { opacity: 1; transform: none; pointer-events: auto; }
   .globo .ico { width: 20px; height: 20px; }
-  .globo::after { content: ""; position: absolute; left: var(--px, 50%); bottom: -5px; width: 10px; height: 10px; background: rgba(255, 255, 255, .96); transform: translateX(-50%) rotate(45deg); box-shadow: 3px 3px 5px rgba(0, 0, 0, .07); }
+  .globo::after { content: ""; position: absolute; left: var(--px, 50%); bottom: -5px; width: 10px; height: 10px; background: #fff; transform: translateX(-50%) rotate(45deg); box-shadow: 3px 3px 5px rgba(0, 0, 0, .07); }
   .globo.abajo::after { bottom: auto; top: -5px; box-shadow: -3px -3px 5px rgba(0, 0, 0, .05); }
   @media (max-width: 359px) { .barra { padding: 0 12px; gap: 6px; } .buscador input { padding: 0 6px; font-size: 14px; } }
   @keyframes pt-entra { from { opacity: 0; transform: scale(.2); } to { opacity: 1; transform: none; } }
@@ -255,7 +264,7 @@ window.OswoCompartir = (function () {
 </head>
 <body>
 
-<div class="fondo" role="presentation"></div>
+<div class="fondo" aria-hidden="true"><div class="orb orb-1"></div><div class="orb orb-2"></div><div class="orb orb-3"></div><div class="orb orb-4"></div></div>
 <div class="vuelo" id="vuelo" aria-hidden="true"><img src="https://ik.imagekit.io/oswo/logo%20oswo.png?updatedAt=1796721242894" alt=""></div>
 
 <header class="barra" id="barra">
