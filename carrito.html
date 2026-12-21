@@ -50,9 +50,16 @@
     display: flex; align-items: center; gap: 10px; padding: 0 18px;
     background: var(--cristal); border: var(--borde); border-radius: var(--radio); box-shadow: var(--sombra);
   }
-  .logo-btn { display: flex; flex: none; }
+  .logo-btn { display: flex; flex: none; align-self: stretch; align-items: center; padding: 0 8px; margin: 0 -8px; }
   .logo-btn img { display: block; height: 24px; width: auto; }
-  .buscador { flex: none; display: flex; align-items: center; justify-content: center; align-self: center; width: 40px; height: 40px; margin-left: auto; margin-right: -8px; padding: 0; border-radius: 10px; }
+  .buscador { flex: 1; display: flex; align-items: center; align-self: center; min-width: 0; height: 40px; padding-left: 4px; background: #f4f4f4; border: 1px solid #e0e0e0; border-radius: 12px; transition: background .25s ease, border-color .25s ease; }
+  .buscador:focus-within { background: #efefef; border-color: #a6cde9; }
+  .buscador input { flex: 1; min-width: 0; height: 100%; padding: 0 10px; background: none; border: 0; outline: 0; color: var(--gris); font: inherit; font-size: 16px; text-transform: uppercase; }
+  .buscador input::-webkit-search-cancel-button { display: none; }
+  .buscador input::placeholder { color: #7a7a7a; opacity: 1; }
+  .buscador button { display: flex; padding: 6px; border-radius: 8px; }
+  @media (max-width: 359px) { .barra { padding: 0 12px; gap: 6px; } .buscador input { padding: 0 6px; font-size: 14px; } }
+  @media (min-width: 900px) { .buscador { height: 44px; } }
   .ico { width: 24px; height: 24px; fill: none; stroke: #7a7a7a; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; flex: none; }
 
   .pagina { width: min(calc(100% - 28px), var(--ancho)); margin: 0 auto; padding: calc(env(safe-area-inset-top, 0px) + 82px) 0 60px; }
@@ -79,8 +86,8 @@
   .fc .tx { display: flex; flex-direction: column; min-width: 0; padding-right: 40px; }
   .fc .c { font-size: 13px; }
   .fc .t { margin-top: 2px; font-size: 16px; line-height: 1.15; overflow-wrap: anywhere; }
-  .fc .m { margin-top: 6px; font-size: 11px; line-height: 1.35; overflow-wrap: anywhere; }
-  .fc .u { margin-top: auto; padding-top: 6px; font-size: 11px; line-height: 1.35; }
+  .fc .m { margin-top: 6px; font-size: 12px; line-height: 1.35; overflow-wrap: anywhere; }
+  .fc .u { margin-top: auto; padding-top: 6px; font-size: 12px; line-height: 1.35; }
   .fc .u b { font-weight: 400; color: var(--azul); }
   .fc .fin { grid-column: 1 / -1; display: flex; align-items: center; justify-content: space-between; gap: 12px; }
   .fc .nodisp { grid-column: 1 / -1; font-size: 12px; line-height: 1.4; }
@@ -106,7 +113,7 @@
   .fila { display: flex; justify-content: space-between; align-items: baseline; margin-top: 8px; font-size: 14px; }
   .fila.total { margin-top: 14px; padding-top: 12px; border-top: 1px solid #e3e3e3; }
   .fila.total .sub b { font-size: 28px; } .fila.total .sub span { font-size: 15px; }
-  .nota { margin-top: 12px; font-size: 11px; line-height: 1.4; }
+  .nota { margin-top: 12px; font-size: 12px; line-height: 1.4; }
   .btn { display: flex; align-items: center; justify-content: center; width: 100%; min-height: 54px; margin-top: 12px; padding: 0 16px; font-size: 15px; text-align: center; transition: box-shadow .25s ease; }
   @media (hover: hover) { .btn:hover { box-shadow: var(--sombra-h); } }
   .btn:focus-visible { box-shadow: var(--sombra-h); }
@@ -136,10 +143,10 @@
   .ico, .comp .ico, .x .ico, .ficha .ojo .ico { stroke: var(--azul); }
 
   /* ===== Botones: hover con cortina azul (entra de arriba al centro; sale del centro hacia abajo) ===== */
-  .comp, .buscador, .carro, .btn, .cant button, .sug button, .x, .cp-btn { background-image: linear-gradient(#0071c4, #0071c4); background-repeat: no-repeat; background-size: 100% 0; background-position: 0 100%; transition: background-size .45s cubic-bezier(.22, 1, .36, 1), color .2s ease .12s, box-shadow .25s ease; }
+  .comp, .buscador button, .carro, .btn, .cant button, .sug button, .x, .cp-btn { background-image: linear-gradient(#0071c4, #0071c4); background-repeat: no-repeat; background-size: 100% 0; background-position: 0 100%; transition: background-size .45s cubic-bezier(.22, 1, .36, 1), color .2s ease .12s, box-shadow .25s ease; }
   @media (hover: hover) {
-    .comp:hover, .buscador:hover, .carro:hover, .btn:hover, .cant button:hover, .sug button:hover, .x:hover, .cp-btn:hover { background-size: 100% 100%; background-position: 0 0; color: #fff; transition: background-size .45s cubic-bezier(.22, 1, .36, 1), color .2s ease 0s, box-shadow .25s ease; }
-    .comp:hover .ico, .buscador:hover .ico, .carro:hover .ico, .btn:hover .ico, .cant button:hover .ico, .sug button:hover .ico, .x:hover .ico, .cp-btn:hover .ico { stroke: #fff; }
+    .comp:hover, .buscador button:hover, .carro:hover, .btn:hover, .cant button:hover, .sug button:hover, .x:hover, .cp-btn:hover { background-size: 100% 100%; background-position: 0 0; color: #fff; transition: background-size .45s cubic-bezier(.22, 1, .36, 1), color .2s ease 0s, box-shadow .25s ease; }
+    .comp:hover .ico, .buscador button:hover .ico, .carro:hover .ico, .btn:hover .ico, .cant button:hover .ico, .sug button:hover .ico, .x:hover .ico, .cp-btn:hover .ico { stroke: #fff; }
   }
 </style>
 </head>
@@ -149,7 +156,7 @@
 
 <header class="barra">
   <a class="logo-btn" href="index.html?menu=1" aria-label="Menú"><img src="https://ik.imagekit.io/oswo/logo%20oswo.png?updatedAt=1796721242894" alt="OSWO"></a>
-  <a class="buscador" href="index.html?buscar=1" aria-label="Buscar en el catálogo"><svg class="ico" viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5 21 21"/></svg></a>
+  <form class="buscador" id="buscar-form" role="search" action="index.html"><input id="buscar-q" name="q" type="search" placeholder="BUSCAR" autocomplete="off" enterkeyhint="search" aria-label="Buscar en el catálogo"><button type="submit" aria-label="Buscar"><svg class="ico" viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5 21 21"/></svg></button></form>
 </header>
 
 <main class="pagina">
@@ -420,6 +427,7 @@
     e.preventDefault(); salirA(a.href);
   });
 
+  document.getElementById("buscar-form").addEventListener("submit", function (e) { e.preventDefault(); var t = document.getElementById("buscar-q").value.trim(); salirA(new URL(t ? "index.html?q=" + encodeURIComponent(t) : "index.html?buscar=1", location.href).href); });
   try { sessionStorage.setItem("oswoVisto", "1"); } catch (e) {}
   window.addEventListener("pageshow", function (e) {
     if (e.persisted && datos.length) { Array.prototype.forEach.call(document.querySelectorAll(".sale-abajo"), function (el) { el.classList.remove("sale-abajo"); }); construir(); }
