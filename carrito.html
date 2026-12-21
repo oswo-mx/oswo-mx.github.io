@@ -52,7 +52,7 @@
   }
   .logo-btn { display: flex; flex: none; }
   .logo-btn img { display: block; height: 24px; width: auto; }
-  .buscador { flex: 1; display: flex; align-items: center; justify-content: flex-end; height: 100%; min-width: 0; }
+  .buscador { flex: none; display: flex; align-items: center; justify-content: center; align-self: center; width: 40px; height: 40px; margin-left: auto; margin-right: -8px; padding: 0; border-radius: 10px; }
   .ico { width: 24px; height: 24px; fill: none; stroke: #7a7a7a; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; flex: none; }
 
   .pagina { width: min(calc(100% - 28px), var(--ancho)); margin: 0 auto; padding: calc(env(safe-area-inset-top, 0px) + 82px) 0 60px; }
@@ -86,7 +86,7 @@
   .fc .nodisp { grid-column: 1 / -1; font-size: 12px; line-height: 1.4; }
   .x { position: absolute; top: 6px; right: 6px; width: 40px; height: 40px; display: flex; align-items: center; justify-content: center; border-radius: 10px; transition: background .2s ease; }
   .x .ico { width: 20px; height: 20px; stroke: #9a9a9a; transition: stroke .2s ease; }
-  @media (hover: hover) { .x:hover { background: #f2f2f2; } .x:hover .ico { stroke: var(--azul); } }
+  
   .cant { display: flex; align-items: center; gap: 6px; }
   .cant button, .cant input { height: 44px; text-align: center; font: inherit; font-size: 18px; color: var(--gris); background: #fff; border: 1px solid #c8c8c8; border-radius: 12px; box-shadow: var(--sombra); outline: 0; -moz-appearance: textfield; }
   .cant button { width: 44px; }
@@ -131,6 +131,16 @@
   .sale-lado { animation: sale-lado .4s cubic-bezier(.55, 0, .75, .3) forwards; pointer-events: none; }
   .latido { animation: latido .35s ease; transform-origin: right center; }
   @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation-duration: .01ms !important; animation-delay: 0s !important; transition: none !important; } }
+
+  /* ===== Iconos en azul de marca ===== */
+  .ico, .comp .ico, .x .ico, .ficha .ojo .ico { stroke: var(--azul); }
+
+  /* ===== Botones: hover con cortina azul (entra de arriba al centro; sale del centro hacia abajo) ===== */
+  .comp, .buscador, .carro, .btn, .cant button, .sug button, .x, .cp-btn { background-image: linear-gradient(#0071c4, #0071c4); background-repeat: no-repeat; background-size: 100% 0; background-position: 0 100%; transition: background-size .45s cubic-bezier(.22, 1, .36, 1), color .2s ease .12s, box-shadow .25s ease; }
+  @media (hover: hover) {
+    .comp:hover, .buscador:hover, .carro:hover, .btn:hover, .cant button:hover, .sug button:hover, .x:hover, .cp-btn:hover { background-size: 100% 100%; background-position: 0 0; color: #fff; transition: background-size .45s cubic-bezier(.22, 1, .36, 1), color .2s ease 0s, box-shadow .25s ease; }
+    .comp:hover .ico, .buscador:hover .ico, .carro:hover .ico, .btn:hover .ico, .cant button:hover .ico, .sug button:hover .ico, .x:hover .ico, .cp-btn:hover .ico { stroke: #fff; }
+  }
 </style>
 </head>
 <body>
