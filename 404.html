@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, minimum-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex">
+<title>Página no encontrada | OSWO</title>
+<link rel="icon" type="image/png" href="https://ik.imagekit.io/oswo/LOGOoswo512a.png">
+<link rel="apple-touch-icon" href="https://ik.imagekit.io/oswo/LOGOoswo512a.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;600&display=swap" rel="stylesheet">
+<script>var FONDO_ANIMADO = true; /* true = fondo en movimiento; false = fondo quieto */ if (!FONDO_ANIMADO) document.documentElement.classList.add("fondo-quieto");</script>
+<style>
+  :root { --azul: #0071c4; --gris: #666666; --borde: 1px solid #d6d6d6; --sombra: 0 4px 18px rgba(0, 0, 0, .07); --sombra-h: 0 8px 26px rgba(0, 0, 0, .13); --radio: 14px; --ancho: 920px; }
+  * { box-sizing: border-box; margin: 0; -webkit-tap-highlight-color: transparent; }
+  html { background: #fff; overflow-x: hidden; }
+  html { scrollbar-gutter: stable; }
+  @supports not (scrollbar-gutter: stable) { html { overflow-y: scroll; } }
+  body { font-family: 'Fredoka', system-ui, sans-serif; font-weight: 400; font-size: 15px; letter-spacing: .3px; color: var(--gris); text-transform: uppercase; min-height: 100vh; min-height: 100svh; overflow-x: hidden; overflow-x: clip; max-width: 100%; }
+  a { color: inherit; text-decoration: none; }
+  [hidden] { display: none !important; }
+  :focus-visible { outline: 2px solid var(--azul); outline-offset: 3px; }
+
+  /* Fondo aurora */
+  .fondo { position: fixed; top: 0; left: 0; width: 100%; height: 100vh; height: 100lvh; z-index: -1; background: #fff; overflow: hidden; pointer-events: none; }
+  .orb { position: absolute; border-radius: 50%; width: 64vmax; height: 64vmax; will-change: transform; }
+  .orb-1 { top: -30vmax; left: -34vmax; background: radial-gradient(circle, rgba(0, 113, 196, .34) 0%, rgba(0, 113, 196, 0) 68%); animation: diag-1 17s ease-in-out infinite alternate; }
+  .orb-2 { top: -26vmax; right: -34vmax; background: radial-gradient(circle, rgba(45, 212, 191, .34) 0%, rgba(45, 212, 191, 0) 68%); animation: diag-2 23s ease-in-out infinite alternate; }
+  .orb-3 { bottom: -30vmax; left: -30vmax; background: radial-gradient(circle, rgba(251, 113, 133, .28) 0%, rgba(251, 113, 133, 0) 68%); animation: diag-3 29s ease-in-out infinite alternate; }
+  .orb-4 { bottom: -26vmax; right: -32vmax; background: radial-gradient(circle, rgba(251, 191, 36, .28) 0%, rgba(251, 191, 36, 0) 68%); animation: diag-4 31s ease-in-out infinite alternate; }
+  @keyframes diag-1 { 0% { transform: translate3d(0, 0, 0) scale(1); } 50% { transform: translate3d(20vw, 26vh, 0) scale(1.1); } 100% { transform: translate3d(44vw, 62vh, 0) scale(.95); } }
+  @keyframes diag-2 { 0% { transform: translate3d(0, 0, 0) scale(1.05); } 50% { transform: translate3d(-20vw, 30vh, 0) scale(.92); } 100% { transform: translate3d(-44vw, 64vh, 0) scale(1.12); } }
+  @keyframes diag-3 { 0% { transform: translate3d(0, 0, 0) scale(.95); } 50% { transform: translate3d(16vw, -32vh, 0) scale(1.08); } 100% { transform: translate3d(40vw, -64vh, 0) scale(1); } }
+  @keyframes diag-4 { 0% { transform: translate3d(0, 0, 0) scale(1.06); } 50% { transform: translate3d(-16vw, -34vh, 0) scale(.94); } 100% { transform: translate3d(-42vw, -62vh, 0) scale(1.1); } }
+  .fondo-quieto .orb { animation: none; }
+  @media (prefers-reduced-motion: reduce) { .orb { animation: none; } }
+
+  /* Barra (solo el logo) */
+  .barra { position: fixed; z-index: 30; top: calc(env(safe-area-inset-top, 0px) + 14px); left: 50%; width: min(calc(100% - 28px), var(--ancho)); height: 58px; transform: translateX(-50%); display: flex; align-items: center; padding: 0 18px; background: #fff; border: var(--borde); border-radius: var(--radio); box-shadow: var(--sombra); }
+  .logo-btn { display: flex; flex: none; align-self: stretch; align-items: center; padding: 0 8px; margin: 0 -8px; }
+  .logo-btn img { display: block; height: 24px; width: auto; }
+  @media (min-width: 900px) { .barra { height: 68px; top: 22px; } .logo-btn img { height: 30px; } }
+
+  /* Contenido */
+  .pagina { width: min(calc(100% - 28px), 520px); margin: 0 auto; padding: calc(env(safe-area-inset-top, 0px) + 100px) 0 40px; }
+  .caja { padding: 26px 22px 22px; background: #fff; border: var(--borde); border-radius: var(--radio); box-shadow: var(--sombra); text-align: center; }
+  .num { font-size: 64px; line-height: 1; color: var(--azul); letter-spacing: 2px; }
+  .caja h1 { margin-top: 10px; font-size: 18px; font-weight: 400; }
+  .caja p { margin-top: 10px; font-size: 14px; line-height: 1.5; }
+  .btn { display: flex; align-items: center; justify-content: center; width: 100%; min-height: 54px; margin-top: 22px; padding: 0 16px; font-size: 15px; text-align: center; background-color: #fff; border: 1.5px solid var(--azul); color: var(--azul); border-radius: var(--radio); box-shadow: var(--sombra); background-image: linear-gradient(#0071c4, #0071c4); background-repeat: no-repeat; background-size: 100% 0; background-position: 0 100%; transition: background-size .45s cubic-bezier(.22, 1, .36, 1), color .2s ease .12s, box-shadow .25s ease; }
+  @media (hover: hover) { .btn:hover { background-size: 100% 100%; background-position: 0 0; color: #fff; box-shadow: var(--sombra-h); transition: background-size .45s cubic-bezier(.22, 1, .36, 1), color .2s ease 0s, box-shadow .25s ease; } }
+
+  @keyframes entra-abajo { from { opacity: 0; transform: translateY(30px); } to { opacity: 1; transform: none; } }
+  @keyframes sale-abajo { to { opacity: 0; transform: translateY(30px); } }
+  .entra-abajo { animation: entra-abajo .7s cubic-bezier(.22, 1, .36, 1) both; }
+  .sale-abajo { animation: sale-abajo .35s ease forwards; }
+  @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation-duration: .01ms !important; animation-delay: 0s !important; transition: none !important; } .orb { animation: none !important; } }
+</style>
+</head>
+<body>
+
+<div class="fondo" aria-hidden="true"><div class="orb orb-1"></div><div class="orb orb-2"></div><div class="orb orb-3"></div><div class="orb orb-4"></div></div>
+
+<header class="barra">
+  <a class="logo-btn" href="/index.html?menu=1" aria-label="Menú"><img src="https://ik.imagekit.io/oswo/logo%20oswo.png?updatedAt=1796721242894" alt="OSWO"></a>
+</header>
+
+<main class="pagina">
+  <div class="caja entra-abajo" id="caja">
+    <div class="num">404</div>
+    <h1>Esta página no existe</h1>
+    <p>Puede que el enlace esté mal escrito o que el artículo ya no esté disponible.</p>
+    <a class="btn" id="inicio" href="/index.html">Volver al inicio</a>
+  </div>
+</main>
+
+<script>
+(function () {
+  /* Al tocar el botón o el logo, la caja baja antes de salir, como en el resto del sitio */
+  var caja = document.getElementById("caja"), rapido = window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches;
+  document.addEventListener("click", function (e) {
+    var a = e.target.closest("a[href]");
+    if (!a || e.metaKey || e.ctrlKey || e.shiftKey || a.origin !== location.origin) return;
+    e.preventDefault(); caja.classList.remove("entra-abajo"); caja.classList.add("sale-abajo");
+    setTimeout(function () { location.href = a.href; }, rapido ? 0 : 380);
+  });
+})();
+</script>
+</body>
+</html>
