@@ -151,7 +151,7 @@ window.OswoCompartir = (function () {
 
   /* ===== Barra: compartir + lupa a la derecha ===== */
   .barra .comp { margin-left: auto; }
-  .buscador { flex: none; padding: 0 0 0 4px; }
+  .buscador { flex: none; display: flex; align-items: center; justify-content: center; align-self: center; width: 40px; height: 40px; margin-left: 0; margin-right: -8px; padding: 0; border-radius: 10px; }
   :root { --foto: 96px; }
 
   /* ===== Flecha para volver al menú ===== */
@@ -160,7 +160,7 @@ window.OswoCompartir = (function () {
   @media (hover: hover) { .atras:hover { box-shadow: var(--sombra-h); } }
 
   /* ===== Etiqueta de grupo ===== */
-  .grupo { grid-column: 1 / -1; display: flex; align-items: center; gap: 12px; margin: 12px 4px 0; font-size: 13px; }
+  .grupo { grid-column: 1 / -1; display: flex; align-items: center; gap: 12px; margin: 14px 4px 0; font-size: 16px; }
   .grupo::after { content: ""; flex: 1; height: 1px; background: #cfcfcf; }
   .mosaico > .grupo:first-child { margin-top: 0; }
 
@@ -179,7 +179,7 @@ window.OswoCompartir = (function () {
   .ficha .p { margin-top: auto; display: flex; align-items: baseline; gap: 2px; line-height: 1; padding: 8px 30px 0 0; }
   .ficha .p b { font-size: 26px; font-weight: 400; } .ficha .p span { font-size: 13px; }
   .ficha .ojo { position: absolute; right: 14px; bottom: 12px; display: flex; }
-  .ficha .ojo .ico { width: 24px; height: 24px; stroke: #b0b0b0; }
+  .ficha .ojo .ico { width: 24px; height: 24px; }
   @media (min-width: 900px) { .barra { height: 68px; top: 22px; } .logo-btn img { height: 30px; } .pagina { padding-top: 108px; } }
 
   /* Animaciones: entran desde abajo una tras otra; salen hacia abajo empezando por la de abajo */
@@ -192,7 +192,6 @@ window.OswoCompartir = (function () {
   /* ===== Compartir ===== */
   .comp { display: flex; align-items: center; justify-content: center; flex: none; width: 40px; height: 40px; border-radius: 10px; transition: background .2s ease; }
   .comp .ico { width: 20px; height: 20px; stroke: #9a9a9a; transition: stroke .2s ease; }
-  @media (hover: hover) { .comp:hover { background: #f2f2f2; } .comp:hover .ico { stroke: var(--azul); } }
   .cp-fondo { position: fixed; inset: 0; z-index: 60; background: rgba(0, 0, 0, .18); opacity: 0; transition: opacity .3s ease; }
   .cp-fondo.on { opacity: 1; }
   .cp-panel { position: fixed; z-index: 61; left: 50%; bottom: calc(env(safe-area-inset-bottom, 0px) + 16px); width: min(calc(100% - 28px), 380px); padding: 16px 18px 18px; transform: translate(-50%, 40px); opacity: 0; transition: transform .45s cubic-bezier(.22, 1, .36, 1), opacity .3s ease; background: #fff; border: var(--borde); border-radius: var(--radio); box-shadow: var(--sombra-h); }
@@ -210,6 +209,17 @@ window.OswoCompartir = (function () {
   .cp-red { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 10px; }
   .cp-panel :focus-visible { outline: 2px solid var(--azul); outline-offset: 3px; }
 
+
+  /* ===== Iconos en azul de marca ===== */
+  .ico, .comp .ico, .x .ico, .ficha .ojo .ico { stroke: var(--azul); }
+
+  /* ===== Botones: hover con cortina azul (entra de arriba al centro; sale del centro hacia abajo) ===== */
+  .atras, .comp, .buscador, .carro, .cp-btn { background-image: linear-gradient(#0071c4, #0071c4); background-repeat: no-repeat; background-size: 100% 0; background-position: 0 100%; transition: background-size .45s cubic-bezier(.22, 1, .36, 1), color .2s ease .12s, box-shadow .25s ease; }
+  @media (hover: hover) {
+    .atras:hover, .comp:hover, .buscador:hover, .carro:hover, .cp-btn:hover { background-size: 100% 100%; background-position: 0 0; color: #fff; transition: background-size .45s cubic-bezier(.22, 1, .36, 1), color .2s ease 0s, box-shadow .25s ease; }
+    .atras:hover .ico, .comp:hover .ico, .buscador:hover .ico, .carro:hover .ico, .cp-btn:hover .ico { stroke: #fff; }
+  }
+  .carro b { box-shadow: 0 0 0 2px #fff; }
 </style>
 </head>
 <body>
