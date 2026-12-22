@@ -90,6 +90,19 @@ window.OswoCompartir = (function () {
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;600&display=swap" rel="stylesheet">
 <script>var FONDO_ANIMADO = true; /* true = fondo en movimiento; false = fondo quieto */ if (!FONDO_ANIMADO) document.documentElement.classList.add("fondo-quieto");</script>
+<script>
+/* Reloj del fondo: guarda cuándo empezó el movimiento y lo comparte entre todas las páginas del sitio (mismo navegador),
+   para que cada página coloque las líneas donde estarían si el movimiento no se hubiera interrumpido. Se reinicia tras 12 horas. */
+(function () {
+  var h = document.documentElement, t0 = Date.now();
+  try { var g = +localStorage.getItem("oswoFondoT0"); if (g && g <= t0 && t0 - g < 432e5) t0 = g; else localStorage.setItem("oswoFondoT0", t0); } catch (e) {}
+  function sinc(reiniciar) {
+    h.style.setProperty("--fondo-t", ((Date.now() - t0) / 1000).toFixed(3) + "s");
+    if (reiniciar && document.getAnimations) document.getAnimations().forEach(function (x) { var t = x.effect && x.effect.target; if (t && /(^| )line-/.test(t.className)) x.currentTime = 0; });
+  }
+  sinc(); window.addEventListener("pageshow", function (e) { if (e.persisted) sinc(true); }); /* al volver desde la caché del navegador (botón Atrás) */
+})();
+</script>
 <style>
   /* ===== Fondo: por ahora blanco. Cuando elijas imagen, pon aquí las URLs ===== */
   :root {
@@ -109,19 +122,46 @@ window.OswoCompartir = (function () {
   button { font: inherit; color: inherit; text-transform: inherit; letter-spacing: inherit; background: none; border: 0; cursor: pointer; }
   :focus-visible { outline: 2px solid var(--azul); outline-offset: 3px; }
 
-  /* ===== Fondo aurora (4 colores). Para apagar la animación: FONDO_ANIMADO = false al inicio de la página ===== */
+  /* ===== Fondo de líneas azules (10 tonos). Para apagar la animación: FONDO_ANIMADO = false al inicio de la página =====
+     La posición de las líneas depende de un reloj compartido (--fondo-t, lo calcula el script del <head>),
+     así el movimiento continúa sin saltos al cambiar de página. */
   .fondo { position: fixed; top: 0; left: 0; width: 100%; height: 100vh; height: 100lvh; z-index: -1; background: #fff; overflow: hidden; pointer-events: none; }
-  .orb { position: absolute; border-radius: 50%; width: 64vmax; height: 64vmax; will-change: transform; }
-  .orb-1 { top: -30vmax; left: -34vmax; background: radial-gradient(circle, rgba(0, 113, 196, .34) 0%, rgba(0, 113, 196, 0) 68%); animation: diag-1 17s ease-in-out infinite alternate; }
-  .orb-2 { top: -26vmax; right: -34vmax; background: radial-gradient(circle, rgba(45, 212, 191, .34) 0%, rgba(45, 212, 191, 0) 68%); animation: diag-2 23s ease-in-out infinite alternate; }
-  .orb-3 { bottom: -30vmax; left: -30vmax; background: radial-gradient(circle, rgba(251, 113, 133, .28) 0%, rgba(251, 113, 133, 0) 68%); animation: diag-3 29s ease-in-out infinite alternate; }
-  .orb-4 { bottom: -26vmax; right: -32vmax; background: radial-gradient(circle, rgba(251, 191, 36, .28) 0%, rgba(251, 191, 36, 0) 68%); animation: diag-4 31s ease-in-out infinite alternate; }
-  @keyframes diag-1 { 0% { transform: translate3d(0, 0, 0) scale(1); } 50% { transform: translate3d(20vw, 26vh, 0) scale(1.1); } 100% { transform: translate3d(44vw, 62vh, 0) scale(.95); } }
-  @keyframes diag-2 { 0% { transform: translate3d(0, 0, 0) scale(1.05); } 50% { transform: translate3d(-20vw, 30vh, 0) scale(.92); } 100% { transform: translate3d(-44vw, 64vh, 0) scale(1.12); } }
-  @keyframes diag-3 { 0% { transform: translate3d(0, 0, 0) scale(.95); } 50% { transform: translate3d(16vw, -32vh, 0) scale(1.08); } 100% { transform: translate3d(40vw, -64vh, 0) scale(1); } }
-  @keyframes diag-4 { 0% { transform: translate3d(0, 0, 0) scale(1.06); } 50% { transform: translate3d(-16vw, -34vh, 0) scale(.94); } 100% { transform: translate3d(-42vw, -62vh, 0) scale(1.1); } }
-  .fondo-quieto .orb { animation: none; }
-  @media (prefers-reduced-motion: reduce) { .orb { animation: none; } }
+  .line { position: absolute; top: 50%; left: 50%; height: 3px; border-radius: 999px; will-change: transform; }
+  .line-1 { --r: 12vmax; --s: 1; --angle: -20deg; width: 68vmax; background: linear-gradient(90deg, rgba(0, 113, 196, 0) 0%, rgba(0, 113, 196, 0.56) 50%, rgba(0, 113, 196, 0) 100%); animation: orbit-spin 95s linear calc(0s - var(--fondo-t, 0s)) infinite; }
+  .line-2 { --r: 20vmax; --s: 1.04; --angle: 35deg; width: 74vmax; background: linear-gradient(90deg, rgba(34, 211, 238, 0) 0%, rgba(34, 211, 238, 0.55) 50%, rgba(34, 211, 238, 0) 100%); animation: orbit-spin 115s linear calc(-28s - var(--fondo-t, 0s)) infinite reverse; }
+  .line-3 { --r: 28vmax; --s: 0.96; --angle: -55deg; width: 66vmax; background: linear-gradient(90deg, rgba(29, 78, 216, 0) 0%, rgba(29, 78, 216, 0.46) 50%, rgba(29, 78, 216, 0) 100%); animation: orbit-spin 132s linear calc(-54s - var(--fondo-t, 0s)) infinite; }
+  .line-4 { --r: 36vmax; --s: 1.08; --angle: 12deg; width: 82vmax; background: linear-gradient(90deg, rgba(56, 189, 248, 0) 0%, rgba(56, 189, 248, 0.52) 50%, rgba(56, 189, 248, 0) 100%); animation: orbit-spin 148s linear calc(-76s - var(--fondo-t, 0s)) infinite reverse; }
+  .line-5 { --r: 16vmax; --s: 1.02; --angle: 80deg; width: 72vmax; background: linear-gradient(90deg, rgba(14, 165, 233, 0) 0%, rgba(14, 165, 233, 0.48) 50%, rgba(14, 165, 233, 0) 100%); animation: orbit-spin 164s linear calc(-42s - var(--fondo-t, 0s)) infinite; }
+  .line-6 { --r: 42vmax; --s: 1.05; --angle: -30deg; width: 85vmax; background: linear-gradient(90deg, rgba(30, 58, 138, 0) 0%, rgba(30, 58, 138, 0.4) 50%, rgba(30, 58, 138, 0) 100%); animation: orbit-spin 182s linear calc(-90s - var(--fondo-t, 0s)) infinite reverse; }
+  .line-7 { --s: 1; --angle: 70deg; width: 62vmax; background: linear-gradient(90deg, rgba(37, 99, 235, 0) 0%, rgba(37, 99, 235, 0.46) 50%, rgba(37, 99, 235, 0) 100%); animation: sq-small-spin 124s ease-in-out calc(-30s - var(--fondo-t, 0s)) infinite; }
+  .line-8 { --s: 1.04; --angle: -40deg; width: 76vmax; background: linear-gradient(90deg, rgba(125, 211, 252, 0) 0%, rgba(125, 211, 252, 0.56) 50%, rgba(125, 211, 252, 0) 100%); animation: sq-large-spin 170s ease-in-out calc(-65s - var(--fondo-t, 0s)) infinite reverse; }
+  .line-9 { --s: 0.98; --angle: 15deg; width: 65vmax; background: linear-gradient(90deg, rgba(79, 70, 229, 0) 0%, rgba(79, 70, 229, 0.38) 50%, rgba(79, 70, 229, 0) 100%); animation: sq-small-spin 146s ease-in-out calc(-80s - var(--fondo-t, 0s)) infinite reverse; }
+  .line-10 { --s: 1.06; --angle: -65deg; width: 80vmax; background: linear-gradient(90deg, rgba(2, 132, 199, 0) 0%, rgba(2, 132, 199, 0.46) 50%, rgba(2, 132, 199, 0) 100%); animation: sq-large-spin 195s ease-in-out calc(-105s - var(--fondo-t, 0s)) infinite; }
+  @keyframes orbit-spin {
+    from { transform: translate(-50%, -50%) rotate(0deg) translateX(var(--r)) rotate(var(--angle)) scale(var(--s)); }
+    to { transform: translate(-50%, -50%) rotate(360deg) translateX(var(--r)) rotate(calc(var(--angle) + 360deg)) scale(var(--s)); }
+  }
+  @keyframes sq-small-spin {
+    0% { transform: translate3d(calc(-50% - 12vw), calc(-50% - 11vh), 0) rotate(var(--angle)) scale(var(--s)); }
+    25% { transform: translate3d(calc(-50% + 12vw), calc(-50% - 11vh), 0) rotate(calc(var(--angle) + 90deg)) scale(calc(var(--s) * 1.05)); }
+    50% { transform: translate3d(calc(-50% + 12vw), calc(-50% + 11vh), 0) rotate(calc(var(--angle) + 180deg)) scale(calc(var(--s) * 0.96)); }
+    75% { transform: translate3d(calc(-50% - 12vw), calc(-50% + 11vh), 0) rotate(calc(var(--angle) + 270deg)) scale(calc(var(--s) * 1.03)); }
+    100% { transform: translate3d(calc(-50% - 12vw), calc(-50% - 11vh), 0) rotate(calc(var(--angle) + 360deg)) scale(var(--s)); }
+  }
+  @keyframes sq-large-spin {
+    0% { transform: translate3d(calc(-50% - 30vw), calc(-50% - 26vh), 0) rotate(var(--angle)) scale(var(--s)); }
+    25% { transform: translate3d(calc(-50% + 30vw), calc(-50% - 26vh), 0) rotate(calc(var(--angle) + 90deg)) scale(calc(var(--s) * 1.06)); }
+    50% { transform: translate3d(calc(-50% + 30vw), calc(-50% + 26vh), 0) rotate(calc(var(--angle) + 180deg)) scale(calc(var(--s) * 0.95)); }
+    75% { transform: translate3d(calc(-50% - 30vw), calc(-50% + 26vh), 0) rotate(calc(var(--angle) + 270deg)) scale(calc(var(--s) * 1.04)); }
+    100% { transform: translate3d(calc(-50% - 30vw), calc(-50% + 26vh), 0) rotate(calc(var(--angle) + 360deg)) scale(var(--s)); }
+  }
+  /* Fondo quieto (FONDO_ANIMADO = false o "reducir movimiento") */
+  .fondo-quieto .line-1, .fondo-quieto .line-2, .fondo-quieto .line-3, .fondo-quieto .line-4, .fondo-quieto .line-5, .fondo-quieto .line-6 { animation: none; transform: translate(-50%, -50%) translateX(var(--r)) rotate(var(--angle)) scale(var(--s)); }
+  .fondo-quieto .line-7, .fondo-quieto .line-8, .fondo-quieto .line-9, .fondo-quieto .line-10 { animation: none; transform: translate(-50%, -50%) rotate(var(--angle)) scale(var(--s)); }
+  @media (prefers-reduced-motion: reduce) {
+    .line-1, .line-2, .line-3, .line-4, .line-5, .line-6 { animation: none; transform: translate(-50%, -50%) translateX(var(--r)) rotate(var(--angle)) scale(var(--s)); }
+    .line-7, .line-8, .line-9, .line-10 { animation: none; transform: translate(-50%, -50%) rotate(var(--angle)) scale(var(--s)); }
+  }
 
   /* Barra fija */
   .barra {
@@ -277,7 +317,7 @@ window.OswoCompartir = (function () {
 </head>
 <body>
 
-<div class="fondo" aria-hidden="true"><div class="orb orb-1"></div><div class="orb orb-2"></div><div class="orb orb-3"></div><div class="orb orb-4"></div></div>
+<div class="fondo" aria-hidden="true"><div class="line line-1"></div><div class="line line-2"></div><div class="line line-3"></div><div class="line line-4"></div><div class="line line-5"></div><div class="line line-6"></div><div class="line line-7"></div><div class="line line-8"></div><div class="line line-9"></div><div class="line line-10"></div></div>
 <div class="vuelo" id="vuelo" aria-hidden="true"><img src="https://ik.imagekit.io/oswo/logo%20oswo.png?updatedAt=1796721242894" alt=""></div>
 
 <header class="barra" id="barra">
