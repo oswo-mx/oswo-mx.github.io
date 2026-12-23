@@ -208,7 +208,6 @@ window.OswoCompartir = (function () {
   .fila .l { white-space: nowrap; } .fila .r { font-size: 13px; }
   .fila .v { width: 1px; height: 30px; background: #d4d4d4; }
   .fila .ico { width: 22px; height: 22px; }
-  .fila.destacada { border: 1.5px solid var(--azul); color: var(--azul); }
   .fila.contacto { border: 1.5px solid #178a3f; color: #178a3f; background-image: linear-gradient(#178a3f, #178a3f); }
   .vacio { padding: 18px; font-size: 14px; line-height: 1.4; }
   .nota a, .vacio a { text-decoration: underline; }
@@ -302,14 +301,37 @@ window.OswoCompartir = (function () {
   @keyframes pt-pulso { 0% { opacity: .9; transform: scale(1); } 70%, 100% { opacity: 0; transform: scale(2.6); } }
   @media (prefers-reduced-motion: reduce) { .pt::after { display: none; } }
 
+  /* ===== Menú con pestañas y cápsula ===== */
+  .cap { padding: 8px; background: #fff; border: var(--borde); border-radius: var(--radio); box-shadow: var(--sombra); }
+  .tabs { position: relative; display: grid; grid-template-columns: 1fr 1fr; padding: 4px; background: #f1f1f1; border: 1px solid #e0e0e0; border-radius: 13px; }
+  .indicator { position: absolute; top: 4px; bottom: 4px; left: 4px; width: calc(50% - 4px); border-radius: 10px; background: linear-gradient(135deg, #0071c4, #005a9e); box-shadow: 0 3px 10px rgba(0, 113, 196, .3); will-change: transform; }
+  .tabs[data-active="1"] .indicator { transform: translateX(100%); }
+  .tab { position: relative; z-index: 1; height: 46px; display: flex; align-items: center; justify-content: center; border: 0; background: none; color: var(--gris); font-size: clamp(13px, 3.4vw, 15px); letter-spacing: .14em; text-transform: uppercase; cursor: pointer; transition: color .3s ease; }
+  .tab[aria-selected="true"] { color: #fff; }
+  .tab:focus-visible { outline: 2px solid var(--azul); outline-offset: 2px; border-radius: 10px; }
+  .cat-paneles { padding: 6px 2px 0; }
+  .cat-panel { display: none; }
+  .cat-panel.activo { display: grid; grid-template-columns: 1fr 1fr; column-gap: 12px; }
+  .cat-item { position: relative; display: flex; align-items: center; gap: 10px; height: 54px; padding: 0 10px; border-radius: 10px; color: var(--gris); text-transform: uppercase; animation: sube .5s cubic-bezier(.25, 1, .5, 1) both; animation-delay: calc(var(--i) * 55ms); }
+  .cat-item::after { content: ""; position: absolute; left: 10px; right: 10px; bottom: 0; height: 1px; background: #e6e6e6; }
+  .cat-item:nth-last-child(-n+2)::after { display: none; }
+  .cat-item .num { font-size: 12px; color: #9aa5b1; font-variant-numeric: tabular-nums; letter-spacing: .05em; transition: color .3s ease; }
+  .cat-item .name { flex: 1; min-width: 0; font-size: clamp(14px, 3.6vw, 16px); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .cat-item .arrow { width: 18px; height: 18px; flex-shrink: 0; opacity: .45; transform: translateX(-4px); transition: transform .35s cubic-bezier(.25, 1, .5, 1), opacity .3s ease, stroke .2s ease; }
+  @media (hover: hover) { .cat-item:hover .arrow { opacity: 1; transform: none; } .cat-item:hover .num { color: #cfe6f7; } }
+  .panel[data-v="filas"] .cap { grid-column: 1 / -1; }
+  @keyframes sube { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
+  @media (max-width: 380px) { .cat-panel.activo { column-gap: 6px; } .cat-item { padding: 0 6px; gap: 7px; } .cat-item::after { left: 6px; right: 6px; } .cat-item .arrow { display: none; } }
+  @media (prefers-reduced-motion: reduce) { .cat-item { animation: none; } }
+
   /* ===== Iconos en azul de marca ===== */
   .ico, .comp .ico, .x .ico, .ficha .ojo .ico { stroke: var(--azul); }
 
   /* ===== Botones: hover con cortina azul (entra de arriba al centro; sale del centro hacia abajo) ===== */
-  .fila, .buscador button, .comp, .carro, .cp-btn { background-image: linear-gradient(#0071c4, #0071c4); background-repeat: no-repeat; background-size: 100% 0; background-position: 0 100%; transition: background-size .45s cubic-bezier(.22, 1, .36, 1), color .2s ease .12s, box-shadow .25s ease; }
+  .fila, .cat-item, .buscador button, .comp, .carro, .cp-btn { background-image: linear-gradient(#0071c4, #0071c4); background-repeat: no-repeat; background-size: 100% 0; background-position: 0 100%; transition: background-size .45s cubic-bezier(.22, 1, .36, 1), color .2s ease .12s, box-shadow .25s ease; }
   @media (hover: hover) {
-    .fila:hover, .buscador button:hover, .comp:hover, .carro:hover, .cp-btn:hover { background-size: 100% 100%; background-position: 0 0; color: #fff; transition: background-size .45s cubic-bezier(.22, 1, .36, 1), color .2s ease 0s, box-shadow .25s ease; }
-    .fila:hover .ico, .buscador button:hover .ico, .comp:hover .ico, .carro:hover .ico, .cp-btn:hover .ico { stroke: #fff; }
+    .fila:hover, .cat-item:hover, .buscador button:hover, .comp:hover, .carro:hover, .cp-btn:hover { background-size: 100% 100%; background-position: 0 0; color: #fff; transition: background-size .45s cubic-bezier(.22, 1, .36, 1), color .2s ease 0s, box-shadow .25s ease; }
+    .fila:hover .ico, .cat-item:hover .ico, .buscador button:hover .ico, .comp:hover .ico, .carro:hover .ico, .cp-btn:hover .ico { stroke: #fff; }
   }
   .buscador button { border-radius: 8px; }
   .carro b { box-shadow: 0 0 0 2px #fff; }
@@ -555,18 +577,46 @@ window.OswoCompartir = (function () {
       "<div class=\"p\">" + precio(p.precio) + "</div></div><span class=\"ojo\">" + ICO.ojo + "</span></a>";
   }
 
+  /* ---- Menú: pestañas con cápsula (Cristalería / Cocina) ---- */
+  var AREAS = Object.keys(SECCIONES), tabActiva = 0;
+  var FLECHA_MENU = ICO.chev.replace("class=\"ico\"", "class=\"ico arrow\"");
+  function menuHtml() {
+    var tabs = AREAS.map(function (id, i) { return "<button class=\"tab\" type=\"button\" role=\"tab\" id=\"tab-" + i + "\" data-tab=\"" + i + "\" aria-selected=\"" + (i === tabActiva) + "\" aria-controls=\"cat-" + i + "\" tabindex=\"" + (i === tabActiva ? 0 : -1) + "\">" + esc(SECCIONES[id].nombre) + "</button>"; }).join("");
+    var paneles = AREAS.map(function (id, i) {
+      return "<div class=\"cat-panel" + (i === tabActiva ? " activo" : "") + "\" id=\"cat-" + i + "\" role=\"tabpanel\" aria-labelledby=\"tab-" + i + "\">" + SECCIONES[id].items.map(function (it, n) {
+        return "<a class=\"cat-item\" style=\"--i:" + n + "\" href=\"categoria.html?c=" + it[0] + "\"><span class=\"num\">" + String(n + 1).padStart(2, "0") + "</span><span class=\"name\">" + esc(it[1]) + "</span>" + FLECHA_MENU + "</a>";
+      }).join("") + "</div>";
+    }).join("");
+    return "<div class=\"cap\"><div class=\"tabs\" role=\"tablist\" aria-label=\"Secciones\" data-active=\"" + tabActiva + "\"><span class=\"indicator\" aria-hidden=\"true\"></span>" + tabs + "</div><div class=\"cat-paneles\">" + paneles + "</div></div>";
+  }
+  /* La cápsula se estira al viajar y rebota al llegar */
+  function animarCapsula(ind, de, a) {
+    if (RAPIDO || !ind.animate) return;
+    var d = a > de ? 1 : -1, x0 = de * 100, x1 = a * 100, medio = (x0 + x1) / 2;
+    ind.animate([
+      { transform: "translateX(" + x0 + "%) scale(1, 1)", offset: 0 },
+      { transform: "translateX(" + medio + "%) scale(1.34, .84)", offset: .36, easing: "cubic-bezier(.3, .6, .4, 1)" },
+      { transform: "translateX(" + (x1 + d * 6) + "%) scale(.92, 1.1)", offset: .7 },
+      { transform: "translateX(" + (x1 - d * 2) + "%) scale(1.04, .97)", offset: .87 },
+      { transform: "translateX(" + x1 + "%) scale(1, 1)", offset: 1 }
+    ], { duration: 780, easing: "ease-in-out" });
+  }
+  function cambiarTab(i) {
+    var cap = panel.querySelector(".cap"); if (!cap || i === tabActiva) return;
+    var tabs = cap.querySelector(".tabs"), de = tabActiva; tabActiva = i; tabs.dataset.active = i;
+    Array.prototype.forEach.call(cap.querySelectorAll(".tab"), function (t, n) { t.setAttribute("aria-selected", n === i); t.tabIndex = n === i ? 0 : -1; });
+    Array.prototype.forEach.call(cap.querySelectorAll(".cat-panel"), function (p, n) { p.classList.toggle("activo", n === i); });
+    animarCapsula(cap.querySelector(".indicator"), de, i);
+    try { history.replaceState({ v: "menu", id: AREAS[i] }, "", location.pathname + "?sec=" + AREAS[i]); } catch (e) {}
+  }
   function vistaMenu() {
     var hay = datos.filter(function (p) { return p.fotos && (p.estado || "disponible") === "disponible"; });
     var o = [
-      fila("button", "type=\"button\" data-sec=\"cristaleria\"", SECCIONES.cristaleria.nombre, SECCIONES.cristaleria.ejemplo, null, "destacada"),
-      fila("button", "type=\"button\" data-sec=\"cocina\"", SECCIONES.cocina.nombre, SECCIONES.cocina.ejemplo, null, "destacada"),
+      menuHtml(),
       fila("a", "href=\"" + WHATSAPP + "\" target=\"_blank\" rel=\"noopener\"", "contacto", "escríbenos ahora", null, "contacto")
     ];
     if (hay.length) o.push(ficha(azar(hay)));
     return { html: o, tipo: "filas", linea: "Elige una sección" };
-  }
-  function vistaSeccion(id) {
-    return { html: SECCIONES[id].items.map(function (i) { return fila("a", "href=\"categoria.html?c=" + i[0] + "\"", i[1], i[2]); }), tipo: "filas", linea: "¿Qué buscas en " + SECCIONES[id].nombre + "?" };
   }
   function vistaSugerencias() {
     return { html: mezclar(SUGERENCIAS).slice(0, 4).map(function (s) { return fila("button", "type=\"button\" data-q=\"" + esc(s) + "\"", s, null, ICO.flecha); }), tipo: "filas", linea: azar(LINEAS_BUSCAR) };
@@ -654,8 +704,7 @@ window.OswoCompartir = (function () {
   var restaurando = false;
   function urlDe(st) {
     var b = location.pathname;
-    if (st.v === "menu") return b + "?menu=1";
-    if (st.v === "seccion") return b + "?sec=" + st.id;
+    if (st.v === "menu") return b + (st.id ? "?sec=" + st.id : "?menu=1");
     if (st.v === "buscar") return b + "?buscar=1";
     if (st.v === "resultados") return b + "?q=" + encodeURIComponent(st.q);
     return b;
@@ -671,14 +720,13 @@ window.OswoCompartir = (function () {
     if (p.get("q")) return { v: "resultados", q: p.get("q").trim() };
     if (p.has("menu")) return { v: "menu" };
     if (p.has("buscar")) return { v: "buscar" };
-    if (SECCIONES[p.get("sec")]) return { v: "seccion", id: p.get("sec") };
+    if (SECCIONES[p.get("sec")]) return { v: "menu", id: p.get("sec") };
     return { v: "inicio" };
   }
   function aplicarEstado(st) {
     restaurando = true;
     try {
-      if (st.v === "menu") irMenu();
-      else if (st.v === "seccion") irSeccion(st.id);
+      if (st.v === "menu") irMenu(st.id);
       else if (st.v === "buscar") irSugerencias();
       else if (st.v === "resultados") irBuscar(st.q);
       else { q.value = ""; irInicio(); }
@@ -687,8 +735,7 @@ window.OswoCompartir = (function () {
   window.addEventListener("popstate", function (e) { cerrarGlobo(); aplicarEstado(e.state || estadoDeUrl()); });
 
   function irInicio() { registra({ v: "inicio" }); estado = "inicio"; $("logo").setAttribute("aria-expanded", "false"); q.blur(); return mostrar(null); }
-  function irMenu() { registra({ v: "menu" }); estado = "menu"; $("logo").setAttribute("aria-expanded", "true"); q.blur(); return listo.then(function () { return mostrar(vistaMenu()); }); }
-  function irSeccion(id) { registra({ v: "seccion", id: id }); estado = "seccion"; return mostrar(vistaSeccion(id)); }
+  function irMenu(id) { if (id && SECCIONES[id]) tabActiva = AREAS.indexOf(id); registra({ v: "menu", id: id || AREAS[tabActiva] }); estado = "menu"; $("logo").setAttribute("aria-expanded", "true"); q.blur(); return listo.then(function () { return mostrar(vistaMenu()); }); }
   function irSugerencias() { registra({ v: "buscar" }); estado = "buscar"; $("logo").setAttribute("aria-expanded", "false"); return mostrar(vistaSugerencias()); }
   function irBuscar(texto) {
     texto = String(texto || "").trim(); if (!texto) return;
@@ -715,7 +762,7 @@ window.OswoCompartir = (function () {
 
   /* ============ EVENTOS ============ */
   $("logo").addEventListener("click", function () { if (estado === "menu") { q.value = ""; irInicio(); } else irMenu(); });
-  q.addEventListener("focus", function () { if (estado === "inicio" || estado === "menu" || estado === "seccion") irSugerencias(); else if (estado === "resultados") q.select(); });
+  q.addEventListener("focus", function () { if (estado === "inicio" || estado === "menu") irSugerencias(); else if (estado === "resultados") q.select(); });
   $("form").addEventListener("submit", function (e) { e.preventDefault(); irBuscar(q.value); });
   function salirA(url) {
     var hijos = Array.prototype.slice.call(panel.children), n = hijos.length; lin.classList.remove("ok");
@@ -725,12 +772,17 @@ window.OswoCompartir = (function () {
   }
   panel.addEventListener("click", function (e) {
     var pt = e.target.closest(".pt"); if (pt) { tocarPunto(pt); return; }
-    var b = e.target.closest("[data-sec],[data-q]");
-    if (b) { if (b.dataset.sec) irSeccion(b.dataset.sec); else irBuscar(b.dataset.q); return; }
+    var tb = e.target.closest(".tab"); if (tb) { cambiarTab(+tb.dataset.tab); return; }
+    var b = e.target.closest("[data-q]");
+    if (b) { irBuscar(b.dataset.q); return; }
     var l = e.target.closest("a[href]");
     if (l && l.target !== "_blank" && !e.metaKey && !e.ctrlKey && !e.shiftKey) { e.preventDefault(); salirA(l.href); }
   });
   $("carro").addEventListener("click", function (e) { e.preventDefault(); salirA(this.href); });
+  panel.addEventListener("keydown", function (e) {
+    var tb = e.target.closest && e.target.closest(".tab"); if (!tb || (e.key !== "ArrowRight" && e.key !== "ArrowLeft")) return;
+    var n = (tabActiva + (e.key === "ArrowRight" ? 1 : -1) + AREAS.length) % AREAS.length; cambiarTab(n); var t = $("tab-" + n); if (t) t.focus();
+  });
   document.addEventListener("click", function (e) { if (abierto && !e.target.closest(".pt, .globo")) cerrarGlobo(); });
   document.addEventListener("keydown", function (e) { if (e.key === "Escape") cerrarGlobo(); });
   var anchoAntes = window.innerWidth; window.addEventListener("resize", function () { if (window.innerWidth !== anchoAntes) { anchoAntes = window.innerWidth; cerrarGlobo(); } });
@@ -745,7 +797,7 @@ window.OswoCompartir = (function () {
   if (par.get("q")) irBuscar(par.get("q"));
   else if (par.has("menu")) irMenu();
   else if (par.has("buscar")) { irSugerencias(); try { q.focus(); } catch (e) {} }
-  else if (SECCIONES[par.get("sec")]) { $("logo").setAttribute("aria-expanded", "true"); irSeccion(par.get("sec")); }
+  else if (SECCIONES[par.get("sec")]) irMenu(par.get("sec"));
   else arrancar();
   restaurando = false;
   try { sessionStorage.setItem("oswoVisto", "1"); } catch (e) {}
