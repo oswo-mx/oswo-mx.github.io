@@ -31,6 +31,37 @@
   ]
  },
  {
+  "codigo": 44,
+  "categoria": "jarras",
+  "tipo": "JARRA",
+  "modelo": "3886 MEXICO 1L",
+  "marca": "CRISA",
+  "descripcion": "JARRA DE VIDRIO PARED GRUESA, 1L 33.8Oz, 19CM ALTO 12CM BOCA 8.5CM BASE",
+  "precio": 66.95,
+  "unidad": "piezas",
+  "venta": "pieza",
+  "descuentos": [
+   {
+    "desde": 6,
+    "porcentaje": 10
+   }
+  ],
+  "estado": "disponible",
+  "capacidad_ml": 1000,
+  "material": "VIDRIO",
+  "grupo": "VIDRIO",
+  "fotos": 4,
+  "etiquetas": [
+   "CERVEZA",
+   "CERBEZA",
+   "CERVESA",
+   "BAR",
+   "IMPRIMIR",
+   "GRABAR",
+   "BRINDAR"
+  ]
+ },
+ {
   "codigo": 55,
   "categoria": "tarros",
   "tipo": "TARRO CERVECERO",
@@ -86,6 +117,35 @@
    "SALUD",
    "OFICINA",
    "BURO"
+  ]
+ },
+ {
+  "codigo": 93,
+  "categoria": "vasos",
+  "tipo": "VASO TEQUILERO",
+  "modelo": "DOBLE 2OZ",
+  "marca": "GLASS",
+  "descripcion": "VASO DE VIDRIO PARED MEDIA 60ML 2OZ ALTURA 10.4CM BOCA 4.1CM",
+  "precio": 8.33,
+  "unidad": "piezas",
+  "venta": "pieza",
+  "descuentos": [
+   {
+    "desde": 48,
+    "porcentaje": 15
+   }
+  ],
+  "estado": "disponible",
+  "capacidad_ml": 60,
+  "material": "VIDRIO",
+  "grupo": "TEQUILEROS",
+  "fotos": 4,
+  "etiquetas": [
+   "CABALLITO",
+   "MEZCAL",
+   "TEQUILA",
+   "HIDALGO",
+   "SHOT"
   ]
  },
  {
@@ -225,6 +285,38 @@
    "GALLETAS",
    "DULCES",
    "LIQUIDOS"
+  ]
+ },
+ {
+  "codigo": 428,
+  "categoria": "copas",
+  "tipo": "COPA FLAUTA",
+  "modelo": "PREMIER 183ML",
+  "marca": "CRISTAR",
+  "descripcion": "COPA DE VIDRIO PARED MEDIA 183ML 6.25OZ ALTURA 20.5CM BOCA 5.6CM",
+  "precio": 22.5,
+  "unidad": "piezas",
+  "venta": "pieza",
+  "descuentos": [
+   {
+    "desde": 24,
+    "porcentaje": 20
+   }
+  ],
+  "estado": "disponible",
+  "capacidad_ml": 183,
+  "material": "VIDRIO",
+  "grupo": "FLAUTA",
+  "fotos": 5,
+  "etiquetas": [
+   "BRINDIS",
+   "ESPUMOSO",
+   "CHAMPAN",
+   "CHAMPAGNE",
+   "DECORAR",
+   "IMPRIMIR",
+   "BODAS",
+   "VELAS"
   ]
  },
  {
