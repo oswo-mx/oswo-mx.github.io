@@ -154,11 +154,12 @@
   .fila.total { margin-top: 14px; padding-top: 12px; border-top: 1px solid #e3e3e3; }
   .fila.total .sub b { font-size: 28px; } .fila.total .sub span { font-size: 15px; }
   .nota { margin-top: 12px; font-size: 12px; line-height: 1.4; }
-  .btn { display: flex; align-items: center; justify-content: center; width: 100%; min-height: 54px; margin-top: 12px; padding: 0 16px; font-size: 15px; text-align: center; transition: box-shadow .25s ease; }
+  .btn { display: flex; align-items: center; justify-content: center; width: 100%; min-height: 44px; margin-top: 12px; padding: 0 16px; font-size: 15px; text-align: center; transition: box-shadow .25s ease; }
   @media (hover: hover) { .btn:hover { box-shadow: var(--sombra-h); } }
   .btn:focus-visible { box-shadow: var(--sombra-h); }
   .entrega { margin-top: 14px; font-size: 12px; line-height: 1.5; text-align: center; }
-  .btn.azul { color: var(--azul); border-color: #a6cde9; margin-top: 16px; }
+  .btn.azul { color: #fff; background-color: var(--azul); border-color: var(--azul); margin-top: 16px; box-shadow: 0 6px 18px rgba(0, 113, 196, .35); }
+  #enviar { background-image: linear-gradient(#004f8a, #004f8a); }
 
   @media (min-width: 600px) { :root { --foto: 120px; } }
   @media (min-width: 900px) {
@@ -365,7 +366,7 @@
     $("n-art").textContent = r.lineas.length; $("n-pzas").textContent = r.pzas;
     $("f-ahorro").hidden = r.ahorro <= 0; $("ahorro").textContent = dinero(r.ahorro);
     var tot = $("total"), tn = grande(r.total); if (tot.innerHTML !== tn) { tot.innerHTML = tn; reinicia(tot, "latido"); }
-    var t = "Hola OSWO, quiero cotizar:\n" + r.lineas.map(function (l) { return "• " + l.q + " x " + l.p.modelo + " (código " + l.p.codigo + ") - " + dinero(l.sub); }).join("\n") + "\nTotal estimado: " + dinero(r.total);
+    var t = "Hola OSWO, quiero:\n" + r.lineas.map(function (l) { return "• " + l.q + " x " + l.p.tipo + " (código " + l.p.codigo + ") - " + dinero(l.sub); }).join("\n") + "\nTotal estimado: " + dinero(r.total);
     $("enviar").href = WA + encodeURIComponent(t); $("enviar").hidden = !r.lineas.length;
     sincronizarSugs(r.sug); pintarEntrega();
     if (n) ponerLinea(TEXTOS.titulo + " · " + n + (n === 1 ? " artículo" : " artículos"));
