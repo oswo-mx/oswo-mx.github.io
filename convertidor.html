@@ -47,6 +47,7 @@
   var CATS = ['vasos','copas','jarras','tarros','servicio','refractarios','vajillas','baterias','sartenes','cacerolas','cubiertos','accesorios'];
   var ESTADOS = ['disponible','agotado','por_llegar','descontinuado'];
   var REQ = ['codigo','categoria','tipo','modelo','descripcion','venta','unidad','precio'];
+  var MAX_FOTOS = 9; /* máximo de fotos por artículo (código-1.jpg a código-9.jpg) */
   var CONOCIDOS = ['codigo','categoria','tipo','modelo','marca','descripcion','venta','unidad','precio','estado','llegada','desde_1','desc_1','desde_2','desc_2','desde_3','desc_3','promo_articulo','promo_pct','capacidad_ml','material','contenido','fotos','ext','destacado','nuevo','etiquetas','orden','grupo'];
   /* Grupos conocidos y su orden: se leen de grupos.json (un solo archivo para todo el catálogo) */
   var GRUPOS = [], gruposOk = false, nuevosGrupos = [];
@@ -139,7 +140,7 @@
       if (r.contenido) p.contenido = r.contenido;
       var fo = num(r.fotos);
       if (fo === null) avisos.push(ref + 'código ' + cod + ' sin fotos (se mostrará "Sin foto").');
-      else if (isNaN(fo) || fo < 1 || fo > 6 || fo % 1) errores.push(ref + 'fotos debe ser un número de 1 a 6.');
+      else if (isNaN(fo) || fo < 1 || fo > MAX_FOTOS || fo % 1) errores.push(ref + 'fotos debe ser un número entero de 1 a ' + MAX_FOTOS + '.');
       else p.fotos = fo;
       if (r.ext) p.ext = r.ext.replace(/^\./, '');
       if (si(r.destacado)) p.destacado = true;
