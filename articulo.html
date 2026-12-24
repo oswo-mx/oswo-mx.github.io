@@ -211,7 +211,7 @@ window.OswoCompartir = (function () {
   .tot .n { margin-top: 8px; line-height: 1; } .tot .n b { font-size: 28px; font-weight: 400; } .tot .n span { font-size: 15px; }
   .tot .peq { margin-top: 8px; font-size: 12px; line-height: 1.3; }
 
-  .btn { display: flex; align-items: center; justify-content: center; width: 100%; min-height: 54px; padding: 0 16px; font-size: 15px; text-align: center; transition: box-shadow .25s ease; }
+  .btn { display: flex; align-items: center; justify-content: center; width: 100%; min-height: 46px; padding: 0 16px; font-size: 15px; text-align: center; transition: box-shadow .25s ease; }
   @media (hover: hover) { .btn:hover { box-shadow: var(--sombra-h); } }
   .btn:focus-visible { box-shadow: var(--sombra-h); }
   .btn.azul { border-color: #a6cde9; }
@@ -275,17 +275,24 @@ window.OswoCompartir = (function () {
   .cp-panel :focus-visible { outline: 2px solid var(--azul); outline-offset: 3px; }
   .prim { position: relative; } .prim .comp { position: absolute; top: 6px; right: 6px; } .prim .c, .prim .t { padding-right: 44px; }
 
+  .promo { display: grid; grid-template-columns: 1fr auto; column-gap: 12px; row-gap: 2px; align-items: center; }
+  .promo .l1 { grid-column: 1 / -1; } .promo .l2 { grid-column: 1; margin-top: 0; } .promo .cot-btn { grid-column: 2; grid-row: 2; }
+  .txt + .promo, .promo + .promo, .promo + .txt { margin-top: 12px; }
+  .cot-btn { flex: none; min-height: 40px; padding: 0 16px; font-size: 13px; letter-spacing: .6px; color: var(--azul); background-color: #fff; border: 1px solid #a6cde9; border-radius: 12px; box-shadow: var(--sombra); cursor: pointer; text-transform: uppercase; }
+  .ctrl input { transition: box-shadow 1.8s ease, border-color 1.8s ease; }
+  .ctrl input.flash { border-color: var(--azul); box-shadow: 0 0 0 4px rgba(0, 113, 196, .28); transition: none; }
+  .destello { position: fixed; z-index: 80; border: 2px solid var(--azul); border-radius: 12px; box-shadow: 0 0 0 4px rgba(0, 113, 196, .18), 0 4px 16px rgba(0, 113, 196, .25); pointer-events: none; }
   /* ===== Iconos en azul de marca ===== */
   .ico, .comp .ico, .x .ico, .ficha .ojo .ico { stroke: var(--azul); }
 
   /* ===== Botones: hover con cortina azul (entra de arriba al centro; sale del centro hacia abajo) ===== */
-  .atras, .comp, .buscador button, .carro, .btn, .ctrl button, .carousel-btn, .cp-btn { background-image: linear-gradient(#0071c4, #0071c4); background-repeat: no-repeat; background-size: 100% 0; background-position: 0 100%; transition: background-size .45s cubic-bezier(.22, 1, .36, 1), color .2s ease .12s, box-shadow .25s ease; }
+  .atras, .comp, .buscador button, .carro, .btn, .ctrl button, .carousel-btn, .cot-btn, .cp-btn { background-image: linear-gradient(#0071c4, #0071c4); background-repeat: no-repeat; background-size: 100% 0; background-position: 0 100%; transition: background-size .45s cubic-bezier(.22, 1, .36, 1), color .2s ease .12s, box-shadow .25s ease; }
   @media (hover: hover) {
-    .atras:hover, .comp:hover, .buscador button:hover, .carro:hover, .btn:hover, .ctrl button:hover, .carousel-btn:hover, .cp-btn:hover { background-size: 100% 100%; background-position: 0 0; color: #fff; transition: background-size .45s cubic-bezier(.22, 1, .36, 1), color .2s ease 0s, box-shadow .25s ease; }
-    .atras:hover .ico, .comp:hover .ico, .buscador button:hover .ico, .carro:hover .ico, .btn:hover .ico, .ctrl button:hover .ico, .carousel-btn:hover .ico, .cp-btn:hover .ico { stroke: #fff; }
+    .atras:hover, .comp:hover, .buscador button:hover, .carro:hover, .btn:hover, .ctrl button:hover, .carousel-btn:hover, .cot-btn:hover, .cp-btn:hover { background-size: 100% 100%; background-position: 0 0; color: #fff; transition: background-size .45s cubic-bezier(.22, 1, .36, 1), color .2s ease 0s, box-shadow .25s ease; }
+    .atras:hover .ico, .comp:hover .ico, .buscador button:hover .ico, .carro:hover .ico, .btn:hover .ico, .ctrl button:hover .ico, .carousel-btn:hover .ico, .cot-btn:hover .ico, .cp-btn:hover .ico { stroke: #fff; }
   }
   .carro b { box-shadow: 0 0 0 2px #fff; }
-  #add { min-height: 60px; font-size: 17px; color: #fff; background-color: var(--azul); background-image: linear-gradient(#004f8a, #004f8a); border: 1px solid var(--azul); box-shadow: 0 6px 18px rgba(0, 113, 196, .35); }
+  #add { min-height: 46px; font-size: 16px; color: #fff; background-color: var(--azul); background-image: linear-gradient(#004f8a, #004f8a); border: 1px solid var(--azul); box-shadow: 0 6px 18px rgba(0, 113, 196, .35); }
 </style>
 </head>
 <body>
@@ -401,15 +408,16 @@ window.OswoCompartir = (function () {
         "<a class=\"btn\" target=\"_blank\" rel=\"noopener\" href=\"" + WA + encodeURIComponent("Hola OSWO, me interesa el artículo " + p.codigo + " " + p.modelo) + "\">Preguntar por whatsapp</a>";
     }
 
+    var promoFila = function (linea1, linea2, cantidad) { return "<div class=\"promo\"><div class=\"txt l1\">" + linea1 + "</div><div class=\"txt l2\">" + linea2 + "</div><button class=\"cot-btn\" type=\"button\" data-cotizar=\"" + cantidad + "\">Cotizar</button></div>"; };
     var pr = "";
     if (est === "disponible") {
-      (p.descuentos || []).forEach(function (d) { pr += "<div class=\"txt\">" + d.desde + "+ " + esc(plural) + " de " + dinero(p.precio) + " a <b>" + dinero(conDesc(p.precio, d.porcentaje)) + "</b> c/u (" + d.porcentaje + "% menos)</div>"; });
+      (p.descuentos || []).forEach(function (d) { pr += promoFila(d.desde + "+ " + esc(plural) + " de " + dinero(p.precio) + " a <b>" + dinero(conDesc(p.precio, d.porcentaje)) + "</b> c/u", "(" + d.porcentaje + "% menos)", d.desde); });
       if (p.promocion) {
         var t = todos.filter(function (x) { return String(x.codigo) === String(p.promocion.articulo); })[0];
         if (t && disp(t)) {
           var pf = dinero(conDesc(t.precio, p.promocion.porcentaje));
-          pr += "<div class=\"txt\">" + (t.codigo === p.codigo ? "Compra 2 y el segundo te queda en <b>" + pf + "</b> (" + p.promocion.porcentaje + "% menos)" :
-            "Con este juego, " + esc(frase(t.tipo)) + " " + esc(frase(t.modelo)) + " a <b>" + pf + "</b>. <a href=\"articulo.html?codigo=" + esc(t.codigo) + "\">Ver artículo</a>") + "</div>";
+          pr += (t.codigo === p.codigo ? promoFila("Compra 2 y el segundo te queda en <b>" + pf + "</b>", "(" + p.promocion.porcentaje + "% menos)", 2) :
+            "<div class=\"txt\">Con este juego, " + esc(frase(t.tipo)) + " " + esc(frase(t.modelo)) + " a <b>" + pf + "</b>. <a href=\"articulo.html?codigo=" + esc(t.codigo) + "\">Ver artículo</a></div>");
         }
       }
       todos.forEach(function (j) {
@@ -446,10 +454,14 @@ window.OswoCompartir = (function () {
         var s = costo.toFixed(2).split(".");
         $("total").innerHTML = "<b>" + Number(s[0]).toLocaleString("es-MX") + "</b><span>." + s[1] + "</span>";
         $("info").textContent = nota.join(" · ");
-        $("wa").href = WA + encodeURIComponent("Hola OSWO, quiero " + q + " x " + p.tipo + " (código " + p.codigo + "). Total estimado: " + dinero(costo));
+        $("wa").href = WA + encodeURIComponent("Hola OSWO, me interesa " + q + " x " + p.tipo + " (código " + p.codigo + "). Total estimado: " + dinero(costo) + ". Me confirmas existencia.");
         return q;
       };
       cant.addEventListener("input", calc);
+      /* COTIZAR: pasa la cantidad de la promoción a la calculadora y la señala con un contorno azul flexible */
+      Array.prototype.forEach.call(document.querySelectorAll("[data-cotizar]"), function (b) {
+        b.onclick = function () { cant.value = b.dataset.cotizar; calc(); senalar(b, cant); };
+      });
       $("mas").onclick = function () { cant.value = (parseInt(cant.value, 10) || 0) + 1; calc(); };
       $("menos").onclick = function () { cant.value = Math.max(1, (parseInt(cant.value, 10) || 1) - 1); calc(); };
       $("add").onclick = function () {
@@ -458,6 +470,29 @@ window.OswoCompartir = (function () {
       };
       calc();
     }
+  }
+
+  /* Contorno azul que sale del botón, viaja con rebote hasta el cuadro de cantidad y se borra lentamente */
+  function senalar(desde, hacia) {
+    var rapido = window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches;
+    var fin = function () { hacia.classList.add("flash"); setTimeout(function () { hacia.classList.remove("flash"); }, rapido ? 700 : 400); };
+    if (rapido || !document.body.animate) { fin(); return; }
+    var r = hacia.getBoundingClientRect(), pantalla = r.top < 90 || r.bottom > innerHeight - 20;
+    if (pantalla) hacia.scrollIntoView({ block: "center", behavior: "smooth" });
+    setTimeout(function () {
+      var a = desde.getBoundingClientRect(), b = hacia.getBoundingClientRect();
+      var ay = Math.max(0, Math.min(a.top, innerHeight - a.height)), o = document.createElement("div"); o.className = "destello"; document.body.appendChild(o);
+      var kf = [], N = 28, i;
+      for (i = 0; i <= N; i++) {
+        var t = i / N, u = t === 1 ? 1 : 1 - Math.exp(-6.5 * t) * Math.cos(10 * t); /* resorte amortiguado: se pasa ~13 % y rebota */
+        var w = a.width + (b.width - a.width) * u; kf.push({ left: Math.max(4, Math.min(a.left + (b.left - a.left) * u, innerWidth - w - 4)) + "px", top: (ay + (b.top - ay) * u) + "px", width: w + "px", height: (a.height + (b.height - a.height) * u) + "px", offset: t });
+      }
+      hacia.classList.add("flash");
+      o.animate(kf, { duration: 1000, easing: "linear", fill: "forwards" }).finished.then(function () {
+        hacia.classList.remove("flash");
+        return o.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 1900, delay: 250, easing: "ease-in", fill: "forwards" }).finished;
+      }).then(function () { o.remove(); }, function () { o.remove(); });
+    }, pantalla ? 480 : 0);
   }
 
   function aviso(t) { $("pagina").innerHTML = "<div class=\"caja txt entra-abajo\">" + t + "</div>"; }
