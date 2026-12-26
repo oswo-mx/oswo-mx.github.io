@@ -1,0 +1,37 @@
+name: Vistas previas
+
+on:
+  push:
+    branches: [main]
+    paths: [productos.json, grupos.json, generar.py, .github/workflows/vistas.yml]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  pages: write
+
+concurrency:
+  group: vistas-previas
+  cancel-in-progress: false
+
+jobs:
+  generar:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          ref: main
+      - name: Crear las páginas
+        run: python3 generar.py
+      - name: Guardar y publicar
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          git add -A a s
+          if git diff --cached --quiet; then echo "Sin cambios"; exit 0; fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -m "Actualizar vistas previas"
+          git pull --rebase origin main
+          git push origin main
+          gh api -X POST "repos/$GITHUB_REPOSITORY/pages/builds"
