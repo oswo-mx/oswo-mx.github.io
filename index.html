@@ -8,12 +8,10 @@
 window.OswoCompartir = (function () {
   "use strict";
   var TEXTOS = { titulo: "Compartir", copiar: "Copiar enlace", copiado: "Enlace copiado ✓", error: "No se pudo copiar", cerrar: "Cerrar" };
-  var COPIAR_MENSAJE = true; /* true: "Copiar enlace" copia el mensaje completo (título, código y enlace); false: copia solo el enlace */
   var RAPIDO = window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches;
   var panel, fondo, info, bCopiar, enlaces, actual, origen, tCierra, tCopia;
   var ICO_X = '<svg class="ico" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></svg>';
   var enc = encodeURIComponent;
-  var mensaje = function (d) { return [d.titulo, d.detalle, d.url].filter(Boolean).join("\n"); };
 
   function copiar(t) {
     if (navigator.clipboard && window.isSecureContext) return navigator.clipboard.writeText(t);
@@ -38,7 +36,7 @@ window.OswoCompartir = (function () {
     enlaces = {}; Array.prototype.forEach.call(panel.querySelectorAll("[data-r]"), function (a) { enlaces[a.dataset.r] = a; a.addEventListener("click", function () { setTimeout(cerrar, 150); }); });
     fondo.addEventListener("click", cerrar); panel.querySelector(".cp-x").addEventListener("click", cerrar);
     bCopiar.addEventListener("click", function () {
-      copiar(COPIAR_MENSAJE ? mensaje(actual) : actual.url).then(function () { bCopiar.textContent = TEXTOS.copiado; clearTimeout(tCopia); tCopia = setTimeout(cerrar, 1100); })
+      copiar(actual.url).then(function () { bCopiar.textContent = TEXTOS.copiado; clearTimeout(tCopia); tCopia = setTimeout(cerrar, 1100); })
         .catch(function () { bCopiar.textContent = TEXTOS.error; });
     });
     document.addEventListener("keydown", function (e) { if (e.key === "Escape" && !panel.hidden) cerrar(); });
@@ -48,11 +46,10 @@ window.OswoCompartir = (function () {
     if (!panel) crear(); actual = d; clearTimeout(tCierra); clearTimeout(tCopia);
     info.textContent = [d.titulo, d.detalle && d.detalle.split("\n")[0]].filter(Boolean).join(" · ");
     bCopiar.textContent = TEXTOS.copiar;
-    var m = mensaje(d);
-    enlaces.wa.href = "https://wa.me/?text=" + enc(m);
+    enlaces.wa.href = "https://wa.me/?text=" + enc(d.url);
     enlaces.fb.href = "https://www.facebook.com/sharer/sharer.php?u=" + enc(d.url);
-    enlaces.tg.href = "https://t.me/share/url?url=" + enc(d.url) + "&text=" + enc([d.titulo, d.detalle].filter(Boolean).join("\n"));
-    enlaces.mail.href = "mailto:?subject=" + enc(d.titulo) + "&body=" + enc(m);
+    enlaces.tg.href = "https://t.me/share/url?url=" + enc(d.url);
+    enlaces.mail.href = "mailto:?body=" + enc(d.url);
     fondo.hidden = false; panel.hidden = false; void panel.offsetWidth; fondo.classList.add("on"); panel.classList.add("on"); bCopiar.focus({ preventScroll: true });
   }
 
@@ -66,7 +63,7 @@ window.OswoCompartir = (function () {
   function abrir(datos, desde) {
     var d = datos(); origen = desde;
     if (navigator.share && window.matchMedia && matchMedia("(pointer: coarse)").matches) {
-      navigator.share({ title: d.titulo, text: [d.titulo, d.detalle].filter(Boolean).join("\n"), url: d.url })
+      navigator.share({ url: d.url })
         .catch(function (e) { if (e && e.name === "AbortError") return; abrirPanel(d); });
       return;
     }
@@ -77,15 +74,13 @@ window.OswoCompartir = (function () {
 </script>
 
 <script>
-(function () { var h = document.documentElement, p = location.search, directo = /[?&](q|menu|buscar|sec)\b/.test(p), vuelta = false;
-  try { vuelta = !!sessionStorage.getItem("oswoVisto"); } catch (e) {}
-  if (directo) h.classList.add("directo"); if (vuelta) h.classList.add("vuelta");
-  if (!directo && !vuelta && !(window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches)) h.classList.add("pre"); })();
+(function () { var h = document.documentElement;
+  if (/[?&](q|menu|buscar)\b/.test(location.search)) h.classList.add("directo");
+  try { if (sessionStorage.getItem("oswoVisto")) h.classList.add("vuelta"); } catch (e) {} })();
 </script>
-<title>OSWO | Cristalería y cocina</title>
+<title>Categoría | OSWO</title>
 <link rel="icon" type="image/png" href="https://ik.imagekit.io/oswo/LOGOoswo512a.png">
 <link rel="apple-touch-icon" href="https://ik.imagekit.io/oswo/LOGOoswo512a.png">
-<meta name="description" content="Catálogo OSWO: cristalería y artículos de cocina y mesa en CDMX y Estado de México.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;600&display=swap" rel="stylesheet">
@@ -111,7 +106,7 @@ window.OswoCompartir = (function () {
     --borde: 1px solid #d6d6d6;
     --sombra: 0 4px 18px rgba(0, 0, 0, .07);
     --sombra-h: 0 8px 26px rgba(0, 0, 0, .13);
-    --radio: 14px; --ancho: 920px; --foto: 120px;
+    --radio: 14px; --ancho: 920px;
   }
   * { box-sizing: border-box; margin: 0; -webkit-tap-highlight-color: transparent; }
   html { background: #fff; overflow-x: hidden; }
@@ -163,76 +158,23 @@ window.OswoCompartir = (function () {
     .line-7, .line-8, .line-9, .line-10 { animation: none; transform: translate(-50%, -50%) rotate(var(--angle)) scale(var(--s)); }
   }
 
-  /* Barra fija */
   .barra {
     position: fixed; z-index: 30; top: calc(env(safe-area-inset-top, 0px) + 14px); left: 50%;
     width: min(calc(100% - 28px), var(--ancho)); height: 58px; transform: translateX(-50%);
     display: flex; align-items: center; gap: 10px; padding: 0 18px;
     background: var(--cristal); border: var(--borde); border-radius: var(--radio); box-shadow: var(--sombra);
   }
-  .barra.entra { animation: baja .8s cubic-bezier(.22, 1, .36, 1) both; }
   .logo-btn { display: flex; flex: none; align-self: stretch; align-items: center; padding: 0 8px; margin: 0 -8px; }
   .logo-btn img { display: block; height: 24px; width: auto; }
-  .buscador { flex: 1; display: flex; align-items: center; align-self: center; min-width: 0; height: 40px; padding-left: 4px; background: #f4f4f4; border: 1px solid #e0e0e0; border-radius: 12px; transition: background .25s ease, border-color .25s ease; }
-  .buscador:focus-within { background: #efefef; border-color: #a6cde9; }
-  .buscador input { flex: 1; min-width: 0; height: 100%; padding: 0 10px; background: none; border: 0; outline: 0; color: var(--gris); font: inherit; font-size: 16px; text-transform: uppercase; }
-  .buscador input::-webkit-search-cancel-button { display: none; }
-  .buscador input::placeholder { color: #7a7a7a; opacity: 1; }
-  .buscador button { display: flex; padding: 6px; }
   .ico { width: 24px; height: 24px; fill: none; stroke: #7a7a7a; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; flex: none; }
-  .pre .barra { opacity: 0; pointer-events: none; }
 
-  /* Logo de la animación de inicio */
-  .vuelo { display: none; position: fixed; inset: 0; z-index: 60; align-items: center; justify-content: center; pointer-events: none; }
-  .pre .vuelo { display: flex; }
-  .vuelo img { width: clamp(180px, 35vw, 380px); height: auto; animation: aparece 1.2s cubic-bezier(.16, 1, .3, 1) both; }
-  @media (max-width: 600px) { .vuelo img { width: clamp(150px, 55vw, 260px); } }
-
-  /* Contenido */
   .pagina { width: min(calc(100% - 28px), var(--ancho)); margin: 0 auto; padding: calc(env(safe-area-inset-top, 0px) + 82px) 0 120px; }
   .linea { position: relative; width: 88%; margin: 0 auto 22px; padding: 10px 0 12px; min-height: 46px; text-align: center; font-size: 16px; }
   .linea::after { content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 1px; background: #cfcfcf; transform: scaleX(0); transition: transform .9s cubic-bezier(.22, 1, .36, 1); }
   .linea.on::after { transform: scaleX(1); }
   .linea span { display: inline-block; opacity: 0; transform: translateY(10px); transition: opacity .35s ease, transform .35s ease; }
-  @media (max-width: 899px) { .linea { display: flex; align-items: center; justify-content: center; min-height: 72px; line-height: 1.25; } }
-  @media (max-width: 359px) { .linea { font-size: 14px; } }
-  .linea.chica { font-size: 14px; } .linea.chica2 { font-size: 13px; }
   .linea.ok span { opacity: 1; transform: none; transition: opacity .8s ease, transform .9s cubic-bezier(.22, 1, .36, 1); }
 
-  .panel { display: flex; flex-direction: column; gap: 12px; }
-  .panel[data-v="fichas"] { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 420px), 1fr)); gap: 14px; }
-  .fila, .ficha, .vacio { background: var(--cristal); border: var(--borde); border-radius: var(--radio); box-shadow: var(--sombra); transition: box-shadow .25s ease; }
-  .fila { display: grid; grid-template-columns: minmax(max-content, 40%) 1px minmax(0, 1fr) 26px; align-items: center; gap: 12px; min-height: 58px; padding: 0 18px; width: 100%; text-align: left; font-size: 15px; text-transform: uppercase; }
-  .fila.simple { grid-template-columns: 1fr 26px; }
-  .fila .l, .fila .r { min-width: 0; overflow-wrap: break-word; }
-  .fila .l { white-space: nowrap; } .fila .r { font-size: 13px; }
-  .fila .v { width: 1px; height: 30px; background: #d4d4d4; }
-  .fila .ico { width: 22px; height: 22px; }
-  .fila.contacto { border: 1.5px solid #178a3f; color: #178a3f; background-image: linear-gradient(#178a3f, #178a3f); }
-  .vacio { padding: 18px; font-size: 14px; line-height: 1.4; }
-  .nota a, .vacio a { text-decoration: underline; }
-  .nota { grid-column: 1 / -1; padding: 6px 12px 0; font-size: 12px; line-height: 1.45; text-align: center; }
-
-  .ficha { position: relative; display: grid; grid-template-columns: var(--foto) 1fr; gap: 16px; align-items: stretch; padding: 12px; min-height: calc(var(--foto) + 24px); }
-  .ficha img, .ficha .sf { width: var(--foto); height: var(--foto); object-fit: cover; border-radius: 10px; background: #e6e6e6; }
-  .ficha .tx { display: flex; flex-direction: column; min-width: 0; }
-  .ficha .c { font-size: 13px; }
-  .ficha .t { margin-top: 2px; font-size: 16px; line-height: 1.15; overflow-wrap: anywhere; }
-  .ficha .m { margin-top: 6px; font-size: 12px; line-height: 1.35; overflow-wrap: anywhere; }
-  .ficha .p { margin-top: auto; display: flex; align-items: baseline; gap: 2px; line-height: 1; }
-  .ficha .p b { font-size: 26px; font-weight: 400; } .ficha .p span { font-size: 13px; }
-  .ficha .ojo { position: absolute; right: 14px; bottom: 12px; display: flex; }
-  .ficha .ojo .ico { width: 26px; height: 26px; }
-  .panel[data-v="filas"] .ficha { margin-top: 6px; }
-  @media (min-width: 900px) {
-    .barra { height: 68px; top: 22px; } .logo-btn img { height: 30px; } .pagina { padding-top: 108px; } .buscador { height: 44px; }
-    .panel[data-v="filas"] { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
-    .panel[data-v="filas"] .ficha, .panel[data-v="filas"] .fila.contacto, .vacio { grid-column: 1 / -1; }
-  }
-  @media (hover: hover) { .fila:hover, .ficha:hover { box-shadow: var(--sombra-h); } }
-  .fila:focus-visible, .ficha:focus-visible { box-shadow: var(--sombra-h); }
-
-  /* Carrito: abajo a la izquierda en móvil, arriba a la derecha en PC */
   .carro { position: fixed; z-index: 30; right: 16px; bottom: calc(env(safe-area-inset-bottom, 0px) + 22px); width: 54px; height: 54px; display: flex; align-items: center; justify-content: center; background: var(--cristal); border: var(--borde); border-radius: 12px; box-shadow: var(--sombra); }
   .carro[hidden] { display: none; }
   @keyframes carro-entra { 0% { opacity: 0; transform: translateY(26px) scale(.4); } 55% { opacity: 1; transform: translateY(-5px) scale(1.12); } 100% { opacity: 1; transform: none; } }
@@ -243,15 +185,51 @@ window.OswoCompartir = (function () {
   .carro b { position: absolute; top: 50%; right: calc(100% + 8px); margin-top: -12px; min-width: 24px; height: 24px; padding: 0 6px; border-radius: 12px; background: var(--azul); color: #fff; font-size: 13px; font-weight: 600; display: flex; align-items: center; justify-content: center; }
   @media (min-width: 1100px) { .carro { top: 22px; bottom: auto; left: auto; right: max(20px, calc((100vw - var(--ancho)) / 2 - 300px)); width: 68px; height: 68px; } .carro b { top: -8px; right: -8px; margin-top: 0; } }
 
+  /* ===== Barra: compartir + lupa a la derecha ===== */
+  .buscador { flex: 1; display: flex; align-items: center; align-self: center; min-width: 0; height: 40px; padding-left: 4px; background: #f4f4f4; border: 1px solid #e0e0e0; border-radius: 12px; transition: background .25s ease, border-color .25s ease; }
+  .buscador:focus-within { background: #efefef; border-color: #a6cde9; }
+  .buscador input { flex: 1; min-width: 0; height: 100%; padding: 0 10px; background: none; border: 0; outline: 0; color: var(--gris); font: inherit; font-size: 16px; text-transform: uppercase; }
+  .buscador input::-webkit-search-cancel-button { display: none; }
+  .buscador input::placeholder { color: #7a7a7a; opacity: 1; }
+  .buscador button { display: flex; padding: 6px; border-radius: 8px; }
+  @media (max-width: 359px) { .barra { padding: 0 12px; gap: 6px; } .buscador input { padding: 0 6px; font-size: 14px; } }
+  @media (min-width: 900px) { .buscador { height: 44px; } }
+  :root { --foto: 96px; }
 
-  /* Animaciones */
-  @keyframes baja { from { opacity: 0; transform: translate(-50%, -22px); } to { opacity: 1; transform: translate(-50%, 0); } }
-  @keyframes aparece { from { opacity: 0; transform: scale(.45); } to { opacity: 1; transform: scale(1); } }
+  /* ===== Flecha para volver al menú ===== */
+  .atras { display: flex; align-items: center; justify-content: center; width: 46px; height: 46px; margin-bottom: 14px; background: var(--cristal); border: var(--borde); border-radius: 12px; box-shadow: var(--sombra); transition: box-shadow .25s ease; }
+  .atras .ico { width: 22px; height: 22px; }
+  @media (hover: hover) { .atras:hover { box-shadow: var(--sombra-h); } }
+
+  /* ===== Etiqueta de grupo ===== */
+  .grupo { grid-column: 1 / -1; display: flex; align-items: center; gap: 12px; margin: 14px 4px 0; font-size: 16px; }
+  .grupo::after { content: ""; flex: 1; height: 1px; background: #cfcfcf; }
+  .mosaico > .grupo:first-child { margin-top: 0; }
+
+  /* ===== Mosaico de fichas (las mismas del inicio, más compactas) ===== */
+  .mosaico { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 12px; }
+  .caja, .ficha { background: var(--cristal); border: var(--borde); border-radius: var(--radio); box-shadow: var(--sombra); }
+  .caja { padding: 18px; font-size: 14px; line-height: 1.45; } .caja a { text-decoration: underline; }
+  .ficha { position: relative; display: grid; grid-template-columns: var(--foto) minmax(0, 1fr); gap: 14px; align-items: stretch; padding: 12px; min-height: calc(var(--foto) + 24px); transition: box-shadow .25s ease; }
+  @media (hover: hover) { .ficha:hover { box-shadow: var(--sombra-h); } }
+  .ficha:focus-visible { box-shadow: var(--sombra-h); }
+  .ficha img, .ficha .sf { display: block; width: var(--foto); height: var(--foto); object-fit: cover; border-radius: 10px; background: #e6e6e6; }
+  .ficha .tx { display: flex; flex-direction: column; min-width: 0; }
+  .ficha .c { font-size: 13px; }
+  .ficha .t { margin-top: 2px; font-size: 16px; line-height: 1.15; overflow-wrap: anywhere; }
+  .ficha .m { margin-top: 6px; font-size: 12px; line-height: 1.35; overflow-wrap: anywhere; }
+  .ficha .p { margin-top: auto; display: flex; align-items: baseline; gap: 2px; line-height: 1; padding: 8px 30px 0 0; }
+  .ficha .p b { font-size: 26px; font-weight: 400; } .ficha .p span { font-size: 13px; }
+  .ficha .ojo { position: absolute; right: 14px; bottom: 12px; display: flex; }
+  .ficha .ojo .ico { width: 24px; height: 24px; }
+  @media (min-width: 900px) { .barra { height: 68px; top: 22px; } .logo-btn img { height: 30px; } .pagina { padding-top: 108px; } }
+
+  /* Animaciones: entran desde abajo una tras otra; salen hacia abajo empezando por la de abajo */
   @keyframes entra-abajo { from { opacity: 0; transform: translateY(30px); } to { opacity: 1; transform: none; } }
   @keyframes sale-abajo { to { opacity: 0; transform: translateY(30px); } }
   .entra-abajo { animation: entra-abajo .6s cubic-bezier(.22, 1, .36, 1) both; }
   .sale-abajo { animation: sale-abajo .35s ease forwards; }
-  @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation-duration: .01ms !important; animation-delay: 0s !important; transition: none !important; } ::view-transition-new(root) { animation: none; } }
+  @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation-duration: .01ms !important; animation-delay: 0s !important; transition: none !important; } }
 
   /* ===== Compartir ===== */
   .comp { display: flex; align-items: center; justify-content: center; flex: none; width: 40px; height: 40px; border-radius: 10px; transition: background .2s ease; }
@@ -273,549 +251,157 @@ window.OswoCompartir = (function () {
   .cp-red { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 10px; }
   .cp-panel :focus-visible { outline: 2px solid var(--azul); outline-offset: 3px; }
 
-  /* ===== Ficha con imagen y puntos del inicio ===== */
-  .pagina:has(.panel[data-v="mapa"]) { padding-bottom: 24px; }
-  .mapa { --resto: max(calc(100vh - 198px), 240px); --r: 1.7778; position: relative; width: min(100%, calc(var(--resto) * var(--r))); aspect-ratio: 1344 / 756; margin: 0 auto; overflow: hidden; background: #ececec; border: var(--borde); border-radius: var(--radio); box-shadow: var(--sombra); }
-  @supports (height: 100svh) { .mapa { --resto: max(calc(100svh - 198px), 240px); } }
-  @media (min-width: 900px) { .mapa { --resto: max(calc(100vh - 190px), 240px); } }
-  @media (min-width: 900px) { @supports (height: 100svh) { .mapa { --resto: max(calc(100svh - 190px), 240px); } } }
-  @media (orientation: portrait) { .mapa { --r: .7132; aspect-ratio: 756 / 1060; } .mapa-h { display: none; } }
-  @media (orientation: landscape) { .mapa-v { display: none; } }
-  .mapa.entra-abajo { animation-duration: 1s; }
-  .mapa-i { position: absolute; inset: 0; }
-  .mapa-i img { display: block; width: 100%; height: 100%; object-fit: cover; -webkit-user-select: none; user-select: none; }
-  .pt { position: absolute; z-index: 2; width: 48px; height: 48px; margin: -24px 0 0 -24px; padding: 0; background: none; border: 0; cursor: pointer; animation: pt-entra .8s cubic-bezier(.34, 1.56, .64, 1) both; animation-delay: calc(1.1s + var(--i) * .22s); }
-  .pt::before, .pt::after { content: ""; position: absolute; left: 50%; top: 50%; width: 16px; height: 16px; margin: -8px 0 0 -8px; border-radius: 50%; }
-  .pt::before { background: #fff; box-shadow: 0 0 0 1.5px rgba(0, 0, 0, .12), 0 2px 8px rgba(0, 0, 0, .35); transition: transform .25s ease; }
-  .pt::after { border: 2px solid #fff; opacity: 0; animation: pt-pulso 3.6s ease-out infinite; animation-delay: calc(2.8s + var(--i) * .45s); }
-  .pt.sel::before { transform: scale(1.3); } .pt.sel::after { display: none; }
-  @media (hover: hover) { .pt:hover::before { transform: scale(1.25); } }
-  .pt:focus-visible { outline: 2px solid #fff; outline-offset: -6px; border-radius: 50%; }
-  .globo { position: absolute; z-index: 3; left: 0; top: 0; display: flex; align-items: center; justify-content: space-between; gap: 16px; width: max-content; min-width: 200px; min-height: 52px; padding: 0 14px 0 22px; white-space: nowrap; font-size: 16px; text-transform: uppercase; color: #333; background: rgba(255, 255, 255, .5); -webkit-backdrop-filter: blur(14px); backdrop-filter: blur(14px); border: 1px solid rgba(255, 255, 255, .7); border-radius: 14px; box-shadow: var(--sombra-h); opacity: 0; transform: scale(.3, .55); pointer-events: none; transition: opacity .3s ease, transform .34s cubic-bezier(.5, 0, .75, 0); }
-  .globo.on { opacity: 1; transform: none; pointer-events: auto; transition: opacity .35s ease, transform .6s cubic-bezier(.34, 1.56, .64, 1); }
-  .globo .ico { width: 22px; height: 22px; }
-  .globo::after { content: ""; position: absolute; left: var(--px, 50%); bottom: -8px; width: 16px; height: 8px; margin-left: -8px; background: rgba(255, 255, 255, .5); -webkit-backdrop-filter: blur(14px); backdrop-filter: blur(14px); clip-path: polygon(0 0, 100% 0, 50% 100%); }
-  .globo.abajo::after { bottom: auto; top: -8px; clip-path: polygon(50% 0, 0 100%, 100% 100%); }
-  @media (max-width: 359px) { .barra { padding: 0 12px; gap: 6px; } .buscador input { padding: 0 6px; font-size: 14px; } }
-  @keyframes pt-entra { from { opacity: 0; transform: scale(.2); } to { opacity: 1; transform: none; } }
-  @keyframes pt-pulso { 0% { opacity: .9; transform: scale(1); } 70%, 100% { opacity: 0; transform: scale(2.6); } }
-  @media (prefers-reduced-motion: reduce) { .pt::after { display: none; } }
-
-  /* ===== Menú con pestañas y cápsula ===== */
-  .cap { padding: 8px; background: #fff; border: var(--borde); border-radius: var(--radio); box-shadow: var(--sombra); }
-  .tabs { position: relative; display: grid; grid-template-columns: 1fr 1fr; padding: 4px; background: #f1f1f1; border: 1px solid #e0e0e0; border-radius: 13px; }
-  .indicator { position: absolute; top: 4px; bottom: 4px; left: 4px; width: calc(50% - 4px); border-radius: 10px; background: linear-gradient(135deg, #0071c4, #005a9e); box-shadow: 0 3px 10px rgba(0, 113, 196, .3); will-change: transform; }
-  .tabs[data-active="1"] .indicator { transform: translateX(100%); }
-  .tab { position: relative; z-index: 1; height: 46px; display: flex; align-items: center; justify-content: center; border: 0; background: none; color: var(--gris); font-size: clamp(13px, 3.4vw, 15px); letter-spacing: .14em; text-transform: uppercase; cursor: pointer; transition: color .3s ease; }
-  .tab[aria-selected="true"] { color: #fff; }
-  .tab:focus-visible { outline: 2px solid var(--azul); outline-offset: 2px; border-radius: 10px; }
-  .cat-paneles { padding: 6px 2px 0; }
-  .cat-panel { display: none; }
-  .cat-panel.activo { display: grid; grid-template-columns: 1fr 1fr; column-gap: 12px; }
-  .cat-item { position: relative; display: flex; align-items: center; gap: 10px; height: 54px; padding: 0 10px; border-radius: 10px; color: var(--gris); text-transform: uppercase; animation: sube .5s cubic-bezier(.25, 1, .5, 1) both; animation-delay: calc(var(--i) * 55ms); }
-  .cat-item::after { content: ""; position: absolute; left: 10px; right: 10px; bottom: 0; height: 1px; background: #e6e6e6; }
-  .cat-item:nth-last-child(-n+2)::after { display: none; }
-  .cat-item .num { font-size: 12px; color: #9aa5b1; font-variant-numeric: tabular-nums; letter-spacing: .05em; transition: color .3s ease; }
-  .cat-item .name { flex: 1; min-width: 0; font-size: clamp(14px, 3.6vw, 16px); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-  .cat-item .arrow { width: 18px; height: 18px; flex-shrink: 0; opacity: .45; transform: translateX(-4px); transition: transform .35s cubic-bezier(.25, 1, .5, 1), opacity .3s ease, stroke .2s ease; }
-  @media (hover: hover) { .cat-item:hover .arrow { opacity: 1; transform: none; } .cat-item:hover .num { color: #cfe6f7; } }
-  .panel[data-v="filas"] .cap { grid-column: 1 / -1; }
-  @keyframes sube { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
-  @media (max-width: 380px) { .cat-panel.activo { column-gap: 6px; } .cat-item { padding: 0 6px; gap: 7px; } .cat-item::after { left: 6px; right: 6px; } .cat-item .arrow { display: none; } }
-  @media (prefers-reduced-motion: reduce) { .cat-item { animation: none; } }
 
   /* ===== Iconos en azul de marca ===== */
   .ico, .comp .ico, .x .ico, .ficha .ojo .ico { stroke: var(--azul); }
 
   /* ===== Botones: hover con cortina azul (entra de arriba al centro; sale del centro hacia abajo) ===== */
-  .fila, .cat-item, .buscador button, .comp, .carro, .cp-btn { background-image: linear-gradient(#0071c4, #0071c4); background-repeat: no-repeat; background-size: 100% 0; background-position: 0 100%; transition: background-size .45s cubic-bezier(.22, 1, .36, 1), color .2s ease .12s, box-shadow .25s ease; }
+  .atras, .comp, .buscador button, .carro, .cp-btn { background-image: linear-gradient(#0071c4, #0071c4); background-repeat: no-repeat; background-size: 100% 0; background-position: 0 100%; transition: background-size .45s cubic-bezier(.22, 1, .36, 1), color .2s ease .12s, box-shadow .25s ease; }
   @media (hover: hover) {
-    .fila:hover, .cat-item:hover, .buscador button:hover, .comp:hover, .carro:hover, .cp-btn:hover { background-size: 100% 100%; background-position: 0 0; color: #fff; transition: background-size .45s cubic-bezier(.22, 1, .36, 1), color .2s ease 0s, box-shadow .25s ease; }
-    .fila:hover .ico, .cat-item:hover .ico, .buscador button:hover .ico, .comp:hover .ico, .carro:hover .ico, .cp-btn:hover .ico { stroke: #fff; }
+    .atras:hover, .comp:hover, .buscador button:hover, .carro:hover, .cp-btn:hover { background-size: 100% 100%; background-position: 0 0; color: #fff; transition: background-size .45s cubic-bezier(.22, 1, .36, 1), color .2s ease 0s, box-shadow .25s ease; }
+    .atras:hover .ico, .comp:hover .ico, .buscador button:hover .ico, .carro:hover .ico, .cp-btn:hover .ico { stroke: #fff; }
   }
-  .buscador button { border-radius: 8px; }
   .carro b { box-shadow: 0 0 0 2px #fff; }
 </style>
 </head>
 <body>
 
 <div class="fondo" aria-hidden="true"><div class="line line-1"></div><div class="line line-2"></div><div class="line line-3"></div><div class="line line-4"></div><div class="line line-5"></div><div class="line line-6"></div><div class="line line-7"></div><div class="line line-8"></div><div class="line line-9"></div><div class="line line-10"></div></div>
-<div class="vuelo" id="vuelo" aria-hidden="true"><img src="https://ik.imagekit.io/oswo/logo%20oswo.png?updatedAt=1796721242894" alt=""></div>
 
-<header class="barra" id="barra">
-  <button class="logo-btn" id="logo" type="button" aria-expanded="false" aria-label="Abrir menú"><img id="logo-img" src="https://ik.imagekit.io/oswo/logo%20oswo.png?updatedAt=1796721242894" alt="OSWO"></button>
-  <form class="buscador" id="form" role="search">
-    <input id="q" type="search" placeholder="BUSCAR" autocomplete="off" enterkeyhint="search" aria-label="Buscar en el catálogo">
-    <button type="submit" aria-label="Buscar"><svg class="ico" viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5 21 21"/></svg></button>
-  </form>
-  <button class="comp" id="comp-barra" type="button" aria-label="Compartir"><svg class="ico" viewBox="0 0 24 24"><path d="M12 15V3M8 7l4-4 4 4M5 12v7a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-7"/></svg></button>
+<header class="barra">
+  <a class="logo-btn" href="index.html?menu=1" aria-label="Menú"><img src="https://ik.imagekit.io/oswo/logo%20oswo.png?updatedAt=1796721242894" alt="OSWO"></a>
+  <form class="buscador" id="buscar-form" role="search" action="index.html"><input id="buscar-q" name="q" type="search" placeholder="BUSCAR" autocomplete="off" enterkeyhint="search" aria-label="Buscar en el catálogo"><button type="submit" aria-label="Buscar"><svg class="ico" viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5 21 21"/></svg></button></form>
+  <button class="comp" type="button" data-comp aria-label="Compartir"><svg class="ico" viewBox="0 0 24 24"><path d="M12 15V3M8 7l4-4 4 4M5 12v7a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-7"/></svg></button>
+
 </header>
 
 <main class="pagina">
   <div class="linea" id="linea"><span id="linea-t"></span></div>
-  <div class="panel" id="panel" aria-live="polite"></div>
+  <div id="pagina"></div>
 </main>
 <a class="carro" id="carro" href="carrito.html" aria-label="Ver carrito" hidden><svg class="ico" viewBox="0 0 24 24"><path d="M2.5 4h3l2.3 10.5h10.7L20.5 8H6.3"/><circle cx="9.5" cy="19" r="1.6"/><circle cx="17" cy="19" r="1.6"/></svg><b id="carro-n"></b></a>
 
 <script>
 (function () {
   "use strict";
-  /* ============ CONFIGURACIÓN (editable) ============ */
+  /* ============ CONFIGURACIÓN ============ */
   var IMG = { base: "https://ik.imagekit.io/oswo/", ext: "jpg" };
-  var WHATSAPP = "https://wa.me/525521133250?text=Hola%20OSWO";
-  var CAPA_POR_HORA = false; /* pon true cuando uses imagen de fondo: capa negra de 25% a 50% según la hora */
-  /* Ficha con imagen del inicio. Posiciones en % dentro de la imagen: [izquierda, arriba]. v = vertical, h = horizontal. */
-  var MAPA = {
-    v: { img: "https://ik.imagekit.io/oswo/MAPA/mapaVERTI.jpg?tr=w-900" },
-    h: { img: "https://ik.imagekit.io/oswo/MAPA/mapaHORIZ.jpg?tr=w-1400" },
-    alt: "Mesa servida con vajilla, vasos, copas, tazas y cubiertos"
-  };
-  var PUNTOS = [
-    { id: "copas",     nombre: "Copas",     v: [73.28, 41.79], h: [63.17, 19.18] },
-    { id: "tarros",    nombre: "Tarros",    v: [51.58, 51.88], h: [48.65, 31.89] },
-    { id: "vasos",     nombre: "Vasos",     v: [83.60, 60.38], h: [76.42, 39.68] },
-    { id: "vajillas",  nombre: "Vajillas",  v: [26.86, 67.83], h: [26.34, 66.14] },
-    { id: "cubiertos", nombre: "Cubiertos", v: [70.50, 85.19], h: [65.85, 79.51] }
-  ];
-  var MAX_RESULTADOS = 6; /* máximo de fichas que muestra una búsqueda */
-  /* Mensajes de la búsqueda (editables). Se reemplazan {n}, {total}, {sec} y {txt} */
+  var SITIO = "https://oswo.mx/"; /* base de los enlaces que se comparten */
   var TEXTOS = {
-    muchos: "{total} opciones para ti",
-    muchosNota: "Mostramos {n} de {total} opciones. Cuéntanos un poco más, como la marca, el material o la medida, y te ayudamos a encontrar la ideal.",
-    parecido: "Esto es lo más parecido",
-    porSeccion: "Mira estas opciones en {sec}",
-    porSeccionNota: "Aún no tenemos «{txt}» exactamente. Si buscas algo en especial, con gusto te ayudamos.",
-    nada: "Aún no lo encontramos",
-    nadaCaja: "Todavía no encontramos «{txt}». Prueba con otra palabra, elige una sugerencia o déjanos ayudarte.",
-    seccionVacia: "Por ahora no tenemos artículos en {sec}, pero pronto habrá novedades.",
-    seccionVaciaLinea: "Muy pronto habrá novedades"
+    vacia: "Aún no tenemos artículos disponibles en esta categoría. Mira las demás desde el <a href=\"index.html?menu=1\"><u>menú</u></a>.",
+    noExiste: "No encontramos esa categoría. Elígela desde el <a href=\"index.html?menu=1\"><u>menú</u></a>.",
+    error: "No se pudo cargar el catálogo. Intenta de nuevo en unos minutos."
   };
-  var LINEAS_BUSCAR = ["¿Qué tienes en mente?", "¿Qué cocinas hoy?", "¿Qué se te antoja?"];
+  var PASO_ENTRADA = 80; /* ms entre fichas al entrar */
+  /* Orden de los grupos: lo define la lista de grupos.json (un solo orden para todo el catálogo).
+     Los grupos que no estén en la lista salen después, en orden alfabético; los artículos sin grupo, al final.
+     Si la categoría ya usa grupos, sus juegos sin grupo caen en "Juegos". */
+  var GRUPOS = [];
+  var TEXTO_JUEGOS = "Juegos";
+  var TEXTO_OTROS = "Otros"; /* título del bloque sin grupo, cuando hay otros grupos en la categoría */
 
-  /* Frases de la línea bajo la barra: tres grupos según el horario (edítalos libremente).
-     Mañana: 5:00 a 11:59 · Tarde: 12:00 a 18:59 · Noche: 19:00 a 4:59 */
-  var FRASES = {
-    manana: [
-      "¡Hoy puede ser un gran día para renovar tu mesa!",
-      "¿Ya viste lo nuevo que tenemos para ti?",
-      "Tu cocina merece algo especial.",
-      "¡Comienza el día con nuevas ideas para tu hogar!",
-      "Hay detalles que hacen la diferencia.",
-      "¿Y si hoy encuentras eso que le falta a tu mesa?",
-      "Dale un toque especial a tus momentos.",
-      "¡Tenemos ideas que te van a encantar!",
-      "Tu próxima pieza favorita podría estar aquí.",
-      "Vamos a sorprender en tu próxima reunión.",
-      "Un pequeño detalle puede transformar tu hogar.",
-      "¡Haz que cada comida sea especial! ",
-"Hoy es buen día para consentir a tu cocina.",
-"¿Te imaginas tu mesa con algo nuevo?",
-"Hay novedades esperando por ti. ", 
-"¡Despierta tu inspiración! Descubre piezas que enamoran.",
-"Tu hogar tiene espacio para algo bonito. ", 
-"¿Buscas algo diferente? ¡Tenemos varias ideas!",
-"Los mejores momentos se sirven en una mesa bonita.", 
-"Busca y encuentra tu juego favorito." 
-
-    ],
-    tarde: [
-      "¿Que tal una nueva idea para tu cocina?",
-      "¡La tarde se disfruta más con detalles que enamoran",
-      "¿Ya encontraste ese detalle que hace especial tu mesa?",
-      "¡Haz una pausa y descubre todo lo que tenemos para ti!",
-      "Tu próxima compra favorita está a clic.",
-      "¿Se te antoja renovar tu cocina?",
-      "¡Una tarde perfecta comienza con un poco de inspiración!",
-      "Hay piezas que simplemente te roban una sonrisa. ¡Encuentrala!",
-      "¡Todavía estás a tiempo de descubrir algo que te encantará!",
-      "Busca antes que se agote: ¡las ofertas vuelan!",
-      "Escribe, descubre y ahorra.",
-      "¿Ofertas, novedades o lo esencial? Busca y compara."
-    ],
-    noche: [
-      "Precios irresistibles por tiempo limitado.",
-      "No esperes más: tu cocina lo merece.",
-      "Descuentos calientes, recetas aún más ricas.",
-      "Tu próxima receta estrella empieza en este catálogo.",
-      "¿Antojo de cocinar algo nuevo? Nosotros ponemos los utensilios.",
-      "Entra, inspira tu cocina y déjate sorprender.",
-      "Cuéntanos qué buscas, nosotros lo encontramos.",
-      "Tu utensilio perfecto está a una búsqueda de distancia.",
-      "No lo pienses tanto, solo búscalo.",
-      "Si lo imaginas cocinando, aquí lo encuentras.",
-      "Dinos qué te falta en la cocina."
-    ]
-  };
-  var TIEMPO_ENTRADA_MAPA = 600; /* milisegundos después de que aparece el saludo para que entre la ficha con imagen */
-  var TIEMPO_SALUDO = 3500; /* milisegundos que se ve el saludo antes de la frase; 0 = mostrar solo la frase */
-
-  /* Se muestran 4 al azar cada vez que se toca la barra */
-  var SUGERENCIAS = [
-    "batería para inducción", "vajilla blanca", "refractario para panqué", "cuchillo para pan",
-    "regalo", "vaso cafetero", "olla express", "vajilla para 6 personas",
-    "juego para guardar", "copas para vino", "licuadora", "frasco hermético"
-  ];
-
-  /* Secciones del menú: [identificador, nombre, texto de ejemplo] */
-  var SECCIONES = {
-    cristaleria: { nombre: "cristalería", ejemplo: "vasos, copas..", items: [
-      ["vasos", "Vasos", "lisos, cerveceros.."], ["copas", "Copas", "vino, postres.."], ["jarras", "Jarras", "ejecutivas, agua.."],
-      ["tarros", "Tarros", "cafeteros, cerveceros.."], ["servicio", "Servicio", "guardar, bowls.."], ["refractarios", "Refractarios", "moldes, tazas.."]] },
-    cocina: { nombre: "cocina", ejemplo: "vajillas, baterías..", items: [
-      ["vajillas", "Vajillas", "platos, tazas.."], ["baterias", "Baterías", "ollas, sartenes.."], ["sartenes", "Sartenes", "antiadherentes.."],
-      ["cacerolas", "Cacerolas", "guisar, hervir.."], ["cubiertos", "Cubiertos", "cucharas, tenedores.."], ["accesorios", "Accesorios", "utensilios, licuadoras.."]] }
-  };
-
-  /* ============ UTILIDADES ============ */
   var $ = function (id) { return document.getElementById(id); };
-  var panel = $("panel"), q = $("q"), barra = $("barra"), lin = $("linea"), lt = $("linea-t");
-  var html = document.documentElement, INTRO = html.classList.contains("pre");
+  var esc = function (t) { return String(t == null ? "" : t).replace(/[&<>"']/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]; }); };
+  var disp = function (p) { return p && (p.estado || "disponible") === "disponible"; };
+  var precio = function (n) { var s = Number(n).toFixed(2).split("."); return "<b>" + Number(s[0]).toLocaleString("es-MX") + "</b><span>." + s[1] + "</span>"; };
+  var OJO = '<svg class="ico" viewBox="0 0 24 24"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg>';
+
+  /* Categorías y áreas (igual que el menú del inicio) */
+  var CATS = { vasos: ["Cristalería", "Vasos"], copas: ["Cristalería", "Copas"], jarras: ["Cristalería", "Jarras"], tarros: ["Cristalería", "Tarros"], servicio: ["Cristalería", "Servicio"], refractarios: ["Cristalería", "Refractarios"],
+    vajillas: ["Cocina", "Vajillas"], baterias: ["Cocina", "Baterías"], sartenes: ["Cocina", "Sartenes"], cacerolas: ["Cocina", "Cacerolas"], cubiertos: ["Cocina", "Cubiertos"], accesorios: ["Cocina", "Accesorios"] };
+  var AREAS = { cristaleria: "Cristalería", cocina: "Cocina" };
+
   var RAPIDO = window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches;
   var pausa = function (ms) { return new Promise(function (r) { setTimeout(r, RAPIDO ? 0 : ms); }); };
-  var esc = function (t) { return String(t == null ? "" : t).replace(/[&<>"']/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]; }); };
-  var azar = function (a) { return a[Math.floor(Math.random() * a.length)]; };
-  var mezclar = function (a) { return a.slice().sort(function () { return Math.random() - .5; }); };
-  var norm = function (s) { return String(s || "").normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase(); };
-  var ICO = {
-    chev: '<svg class="ico" viewBox="0 0 24 24"><path d="m9 5 7 7-7 7"/></svg>',
-    flecha: '<svg class="ico" viewBox="0 0 24 24"><path d="M17 17 7 7M7 16V7h9"/></svg>',
-    ojo: '<svg class="ico" viewBox="0 0 24 24"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg>'
-  };
-
-  function carritoN() { try { return Object.keys(JSON.parse(localStorage.getItem("oswoCarrito") || "{}")).length; } catch (e) { return 0; } }
-  var carroPrev = -1;
-  function pintarCarro() { var n = carritoN(), c = $("carro"), b = $("carro-n"); c.hidden = !n; if (n) { b.textContent = n; if (carroPrev > 0 && n !== carroPrev) { b.classList.remove("salta"); void b.offsetWidth; b.classList.add("salta"); } } carroPrev = n; }
-
-  /* ============ SALUDO Y FONDO ============ */
-  var ahora = new Date(), h = ahora.getHours() + ahora.getMinutes() / 60;
-  if (CAPA_POR_HORA) { var d = Math.abs(h - 13); d = Math.min(d, 24 - d); html.style.setProperty("--velo", (0.25 + 0.25 * d / 12).toFixed(2)); }
-  var SALUDO = h >= 5 && h < 12 ? "¡Hola, buenos días!" : h >= 12 && h < 19 ? "¡Hola, buenas tardes!" : "¡Hola, buenas noches!";
-  var GRUPO = h >= 5 && h < 12 ? "manana" : h >= 12 && h < 19 ? "tarde" : "noche";
-
-  /* ============ DATOS Y BÚSQUEDA ============ */
-  var datos = [];
-  var listo = fetch("productos.json").then(function (r) { return r.json(); }).then(function (j) {
-    datos = j.filter(function (p) { return (p.estado || "disponible") !== "descontinuado"; }).map(function (p) {
-      var pal = function (t) { return norm(t).split(/[^a-z0-9]+/).filter(Boolean); };
-      p._i = [[pal(p.tipo), 5], [pal(p.modelo), 5], [pal((p.etiquetas || []).join(" ")), 4], [pal(p.marca), 3], [pal(p.categoria), 3],
-              [pal(p.material), 2], [pal(p.contenido), 2], [pal(p.grupo || (p.venta === "juego" ? "juegos" : "")), 2], [pal(p.descripcion), 1], [[String(p.codigo)], 6]];
-      return p;
-    });
-  }).catch(function () { datos = []; });
-
-  function puntos(p, t) {
-    var mejor = 0, num = /^\d+$/.test(t), r = t.length > 3 ? t.replace(/s$/, "") : t;
-    p._i.forEach(function (c) {
-      c[0].forEach(function (w) {
-        var w2 = w.length > 3 ? w.replace(/s$/, "") : w;
-        var ok = num ? w === t : (w2.indexOf(r) === 0 || (w2.length >= 4 && r.indexOf(w2) === 0));
-        if (ok && c[1] > mejor) mejor = c[1];
-      });
-    });
-    return mejor;
-  }
-  var STOP = ["para", "de", "del", "con", "sin", "el", "la", "los", "las", "un", "una", "y", "o", "en", "a", "por", "al", "que"];
-  var stem = function (w) { return w.length > 3 ? w.replace(/s$/, "") : w; };
-  /* Palabras que identifican una sección. Si el usuario escribe una de ellas, el resto de las palabras
-     se busca solo en esa sección. Agrega aquí sinónimos (sin acentos). */
-  var PALABRAS_CATEGORIA = {
-    vasos: ["vaso"], copas: ["copa"], jarras: ["jarra"], tarros: ["tarro"], servicio: ["servicio"], refractarios: ["refractario"],
-    vajillas: ["vajilla"], baterias: ["bateria"], sartenes: ["sarten"], cacerolas: ["cacerola"], cubiertos: ["cubierto"], accesorios: ["accesorio"]
-  };
-  var PALABRAS_AREA = { cristaleria: ["cristaleria", "cristal"], cocina: ["cocina"] };
-  var AREA_DE = {};
-  Object.keys(SECCIONES).forEach(function (a) { SECCIONES[a].items.forEach(function (i) { AREA_DE[i[0]] = a; }); });
-
-  function detectar(tokens) {
-    var hallado = null, coincide = function (lista, t) { return lista.some(function (w) { return stem(w) === t; }); };
-    tokens.forEach(function (tk, i) {
-      var t = stem(tk);
-      if (!hallado) Object.keys(PALABRAS_CATEGORIA).forEach(function (id) { if (!hallado && coincide(PALABRAS_CATEGORIA[id], t)) hallado = { tipo: "cat", id: id, i: i }; });
-    });
-    if (!hallado) tokens.forEach(function (tk, i) {
-      var t = stem(tk);
-      if (!hallado) Object.keys(PALABRAS_AREA).forEach(function (id) { if (!hallado && coincide(PALABRAS_AREA[id], t)) hallado = { tipo: "area", id: id, i: i }; });
-    });
-    if (!hallado) return null;
-    var area = hallado.tipo === "cat" ? AREA_DE[hallado.id] : hallado.id;
-    hallado.resto = tokens.filter(function (t, k) { return k !== hallado.i && !coincide(PALABRAS_AREA[area] || [], stem(t)); });
-    hallado.nombre = hallado.tipo === "area" ? SECCIONES[hallado.id].nombre
-      : SECCIONES[area].items.filter(function (x) { return x[0] === hallado.id; })[0][1].toLowerCase();
-    hallado.area = area;
-    return hallado;
-  }
-
-  function buscar(texto) {
-    var tokens = norm(texto).split(/[^a-z0-9]+/).filter(Boolean), todos = [], algunos = [];
-    var clave = tokens.filter(function (t) { return STOP.indexOf(t) < 0; }); if (clave.length) tokens = clave;
-    var sec = detectar(tokens), base = datos, nombre = "";
-    if (sec) {
-      tokens = sec.resto; nombre = sec.nombre;
-      base = datos.filter(function (p) { return sec.tipo === "cat" ? p.categoria === sec.id : AREA_DE[p.categoria] === sec.id; });
-    }
-    var disp = function (x) { return (x[0].estado || "disponible") === "disponible" ? 0 : 1; };
-    var ord = function (a) { return a.sort(function (x, y) { return disp(x) - disp(y) || y[1] - x[1]; }).map(function (x) { return x[0]; }); };
-    var deLaSeccion = function () {
-      var todo = base.map(function (p) { return [p, 0]; }).sort(function (x, y) { return disp(x) - disp(y) || (x[0].orden || 999) - (y[0].orden || 999) || String(x[0].modelo).localeCompare(y[0].modelo); }).map(function (x) { return x[0]; });
-      return { items: todo.slice(0, MAX_RESULTADOS), total: todo.length, parcial: false, seccion: nombre, vacia: !todo.length };
-    };
-    if (!tokens.length) return sec ? deLaSeccion() : { items: [], total: 0, parcial: false, seccion: "" };
-    base.forEach(function (p) {
-      var suma = 0, cuantos = 0;
-      tokens.forEach(function (t) { var x = puntos(p, t); if (x) { suma += x; cuantos++; } });
-      if (cuantos === tokens.length) todos.push([p, suma]); else if (cuantos) algunos.push([p, suma + cuantos * 10]);
-    });
-    var lista = ord(todos.length ? todos : algunos);
-    if (sec && !lista.length) { var r0 = deLaSeccion(); r0.sinCoincidencia = !r0.vacia; return r0; }
-    return { items: lista.slice(0, MAX_RESULTADOS), total: lista.length, parcial: !todos.length, seccion: nombre };
-  }
-
-  /* ============ PIEZAS DE INTERFAZ ============ */
-  function fila(tag, attrs, l, r, ico, extra) {
-    return "<" + tag + " class=\"fila" + (r == null ? " simple" : "") + (extra ? " " + extra : "") + "\" " + attrs + "><span class=\"l\">" + esc(l) + "</span>" +
-      (r == null ? "" : "<span class=\"v\"></span><span class=\"r\">" + esc(r) + "</span>") + (ico || ICO.chev) + "</" + tag + ">";
-  }
-  function precio(n) {
-    var s = Number(n).toFixed(2).split(".");
-    return "<b>" + Number(s[0]).toLocaleString("es-MX") + "</b><span>." + s[1] + "</span>";
-  }
-  function ficha(p) {
-    var foto = p.fotos ? "<img src=\"" + IMG.base + p.codigo + "/" + p.codigo + "-1." + IMG.ext + "?tr=w-300\" alt=\"" + esc(p.tipo) + "\" loading=\"lazy\">" : "<div class=\"sf\"></div>";
-    return "<a class=\"ficha\" href=\"articulo.html?codigo=" + esc(p.codigo) + "\">" + foto + "<div class=\"tx\"><div class=\"c\">" + esc(p.codigo) + "</div>" +
-      "<div class=\"t\">" + esc(p.tipo) + "</div><div class=\"m\">" + esc(p.modelo) + (p.marca ? "<br>" + esc(p.marca) : "") + "</div>" +
-      "<div class=\"p\">" + precio(p.precio) + "</div></div><span class=\"ojo\">" + ICO.ojo + "</span></a>";
-  }
-
-  /* ---- Menú: pestañas con cápsula (Cristalería / Cocina) ---- */
-  var AREAS = Object.keys(SECCIONES), tabActiva = 0;
-  var FLECHA_MENU = ICO.chev.replace("class=\"ico\"", "class=\"ico arrow\"");
-  function menuHtml() {
-    var tabs = AREAS.map(function (id, i) { return "<button class=\"tab\" type=\"button\" role=\"tab\" id=\"tab-" + i + "\" data-tab=\"" + i + "\" aria-selected=\"" + (i === tabActiva) + "\" aria-controls=\"cat-" + i + "\" tabindex=\"" + (i === tabActiva ? 0 : -1) + "\">" + esc(SECCIONES[id].nombre) + "</button>"; }).join("");
-    var paneles = AREAS.map(function (id, i) {
-      return "<div class=\"cat-panel" + (i === tabActiva ? " activo" : "") + "\" id=\"cat-" + i + "\" role=\"tabpanel\" aria-labelledby=\"tab-" + i + "\">" + SECCIONES[id].items.map(function (it, n) {
-        return "<a class=\"cat-item\" style=\"--i:" + n + "\" href=\"categoria.html?c=" + it[0] + "\"><span class=\"num\">" + String(n + 1).padStart(2, "0") + "</span><span class=\"name\">" + esc(it[1]) + "</span>" + FLECHA_MENU + "</a>";
-      }).join("") + "</div>";
-    }).join("");
-    return "<div class=\"cap\"><div class=\"tabs\" role=\"tablist\" aria-label=\"Secciones\" data-active=\"" + tabActiva + "\"><span class=\"indicator\" aria-hidden=\"true\"></span>" + tabs + "</div><div class=\"cat-paneles\">" + paneles + "</div></div>";
-  }
-  /* La cápsula se estira al viajar y rebota al llegar */
-  function animarCapsula(ind, de, a) {
-    if (RAPIDO || !ind.animate) return;
-    var d = a > de ? 1 : -1, x0 = de * 100, x1 = a * 100, medio = (x0 + x1) / 2;
-    ind.animate([
-      { transform: "translateX(" + x0 + "%) scale(1, 1)", offset: 0 },
-      { transform: "translateX(" + medio + "%) scale(1.34, .84)", offset: .36, easing: "cubic-bezier(.3, .6, .4, 1)" },
-      { transform: "translateX(" + (x1 + d * 6) + "%) scale(.92, 1.1)", offset: .7 },
-      { transform: "translateX(" + (x1 - d * 2) + "%) scale(1.04, .97)", offset: .87 },
-      { transform: "translateX(" + x1 + "%) scale(1, 1)", offset: 1 }
-    ], { duration: 780, easing: "ease-in-out" });
-  }
-  function cambiarTab(i) {
-    var cap = panel.querySelector(".cap"); if (!cap || i === tabActiva) return;
-    var tabs = cap.querySelector(".tabs"), de = tabActiva; tabActiva = i; tabs.dataset.active = i;
-    Array.prototype.forEach.call(cap.querySelectorAll(".tab"), function (t, n) { t.setAttribute("aria-selected", n === i); t.tabIndex = n === i ? 0 : -1; });
-    Array.prototype.forEach.call(cap.querySelectorAll(".cat-panel"), function (p, n) { p.classList.toggle("activo", n === i); });
-    animarCapsula(cap.querySelector(".indicator"), de, i);
-    try { history.replaceState({ v: "menu", id: AREAS[i] }, "", location.pathname + "?sec=" + AREAS[i]); } catch (e) {}
-  }
-  function vistaMenu() {
-    var hay = datos.filter(function (p) { return p.fotos && (p.estado || "disponible") === "disponible"; });
-    var o = [
-      menuHtml(),
-      fila("a", "href=\"" + WHATSAPP + "\" target=\"_blank\" rel=\"noopener\"", "contacto", "escríbenos ahora", null, "contacto")
-    ];
-    if (hay.length) o.push(ficha(azar(hay)));
-    return { html: o, tipo: "filas", linea: "Elige una sección" };
-  }
-  function vistaSugerencias() {
-    return { html: mezclar(SUGERENCIAS).slice(0, 4).map(function (s) { return fila("button", "type=\"button\" data-q=\"" + esc(s) + "\"", s, null, ICO.flecha); }), tipo: "filas", linea: azar(LINEAS_BUSCAR) };
-  }
-  function t(txt, v) { return txt.replace(/\{(\w+)\}/g, function (m, k) { return v[k] == null ? "" : esc(v[k]); }); }
-  function vistaResultados(texto) {
-    var r = buscar(texto), n = r.items.length, pre = r.seccion ? "En " + r.seccion + ": " : "", mas = r.total > n;
-    var v = { n: n, total: r.total, sec: r.seccion, txt: texto };
-    var wa = " <a href=\"" + WHATSAPP + "\" target=\"_blank\" rel=\"noopener\">Escríbenos por WhatsApp</a>";
-    var sug = function () { return mezclar(SUGERENCIAS).slice(0, 2).map(function (s) { return fila("button", "type=\"button\" data-q=\"" + esc(s) + "\"", s, null, ICO.flecha); }); };
-    if (r.vacia) return { html: ["<div class=\"vacio\">" + t(TEXTOS.seccionVacia, v) + wa + "</div>"].concat(sug()), tipo: "filas", linea: TEXTOS.seccionVaciaLinea };
-    if (!n) return { html: ["<div class=\"vacio\">" + t(TEXTOS.nadaCaja, v) + wa + "</div>"].concat(sug()), tipo: "filas", linea: TEXTOS.nada };
-    var f = r.items.map(ficha), linea;
-    if (r.sinCoincidencia) { f.push("<div class=\"nota\">" + t(TEXTOS.porSeccionNota, v) + wa + "</div>"); linea = t(TEXTOS.porSeccion, v); }
-    else {
-      if (mas) f.push("<div class=\"nota\">" + t(TEXTOS.muchosNota, v) + wa + "</div>");
-      linea = pre + (r.parcial ? TEXTOS.parecido : mas ? t(TEXTOS.muchos, v) : n + (n === 1 ? " artículo encontrado" : " artículos encontrados"));
-    }
-    return { html: f, tipo: "fichas", linea: linea };
-  }
-
-  /* ============ TRANSICIONES ============ */
-  var estado = "inicio", turno = 0, tl = 0;
+  var lin = $("linea"), lt = $("linea-t"), tl = 0, pagina = $("pagina");
   async function ponerLinea(t) {
     var mi = ++tl; lin.classList.remove("ok");
     await pausa(lt.textContent ? 380 : 0); if (mi !== tl) return;
     lt.textContent = t; lin.classList.add("on", "ok");
-    /* si el texto pide más de dos renglones, reduce un poco la letra para que no empuje lo de abajo */
-    lin.classList.remove("chica", "chica2");
-    var dos = function () { var cs = getComputedStyle(lt), lh = parseFloat(cs.lineHeight) || parseFloat(cs.fontSize) * 1.25; return lt.offsetHeight <= 2 * lh + 2; };
-    if (!dos()) { lin.classList.add("chica"); if (!dos()) lin.classList.add("chica2"); }
-  }
-  /* ---- Ficha con imagen y puntos ---- */
-  var abierto = null;
-  function mapaHtml() {
-    return "<div class=\"mapa\">" + ["v", "h"].map(function (o) {
-      return "<div class=\"mapa-i mapa-" + o + "\"><img src=\"" + MAPA[o].img + "\" alt=\"" + esc(MAPA.alt) + "\" draggable=\"false\">" + PUNTOS.map(function (p, i) {
-        return "<button class=\"pt\" type=\"button\" style=\"left:" + p[o][0] + "%;top:" + p[o][1] + "%;--i:" + i + "\" data-x=\"" + p[o][0] + "\" data-y=\"" + p[o][1] + "\" data-href=\"categoria.html?c=" + p.id + "\" data-n=\"" + esc(p.nombre) + "\" aria-label=\"" + esc(p.nombre) + "\"></button>";
-      }).join("") + "<a class=\"globo\" tabindex=\"-1\"></a></div>";
-    }).join("") + "</div>";
-  }
-  function ponerMapa() {
-    if (panel.children.length) return;
-    panel.dataset.v = "mapa"; panel.innerHTML = mapaHtml();
-    Array.prototype.forEach.call(panel.children, function (el) { el.classList.add("entra-abajo"); });
-  }
-  function cerrarGlobo() {
-    if (!abierto) return;
-    abierto.g.classList.remove("on"); abierto.pt.classList.remove("sel"); abierto = null;
-  }
-  function tocarPunto(pt) {
-    if (abierto && abierto.pt === pt) { salirA(new URL(pt.dataset.href, location.href).href); return; }
-    cerrarGlobo();
-    var cont = pt.closest(".mapa-i"), g = cont.querySelector(".globo");
-    g.href = pt.dataset.href; g.innerHTML = "<span>" + esc(pt.dataset.n) + "</span>" + ICO.chev;
-    var W = cont.clientWidth, H = cont.clientHeight, gw = g.offsetWidth, gh = g.offsetHeight;
-    var px = parseFloat(pt.dataset.x) / 100 * W, py = parseFloat(pt.dataset.y) / 100 * H;
-    var arriba = py - gh - 20 >= 6, left = Math.max(6, Math.min(px - gw / 2, W - gw - 6)), top = arriba ? py - gh - 20 : py + 20;
-    g.style.left = left + "px"; g.style.top = top + "px"; g.style.setProperty("--px", Math.max(22, Math.min(px - left, gw - 22)) + "px");
-    g.style.transformOrigin = (px - left) + "px " + (arriba ? gh + 8 : -8) + "px"; g.classList.toggle("abajo", !arriba);
-    void g.offsetWidth; g.classList.add("on"); pt.classList.add("sel"); abierto = { pt: pt, g: g };
-  }
-  function mostrarInicio() {
-    var t0 = turno, frase = function () { ponerLinea(azar(FRASES[GRUPO])); };
-    /* la ficha con imagen entra después de que aparece el saludo */
-    var conMapa = function () { setTimeout(function () { if (estado === "inicio" && turno === t0) ponerMapa(); }, TIEMPO_ENTRADA_MAPA); };
-    if (TIEMPO_SALUDO > 0) { ponerLinea(SALUDO).then(conMapa); setTimeout(function () { if (estado === "inicio" && turno === t0) frase(); }, TIEMPO_SALUDO); }
-    else ponerLinea(azar(FRASES[GRUPO])).then(conMapa);
-  }
-  async function mostrar(vista) {
-    var mi = ++turno; cerrarGlobo();
-    if (vista) ponerLinea(vista.linea);
-    var hijos = Array.prototype.slice.call(panel.children), n = hijos.length;
-    if (n) {
-      /* salen hacia abajo, empezando por la de más abajo */
-      hijos.forEach(function (el, i) { el.classList.remove("entra-abajo"); el.classList.add("sale-abajo"); el.style.animationDelay = Math.min(n - 1 - i, 8) * 50 + "ms"; });
-      await pausa(Math.min(n - 1, 8) * 50 + 380); if (mi !== turno) return;
-    }
-    panel.innerHTML = "";
-    if (!vista) { mostrarInicio(); return; }
-    panel.dataset.v = vista.tipo; panel.innerHTML = vista.html.join("");
-    Array.prototype.forEach.call(panel.children, function (el, i) { el.classList.add("entra-abajo"); el.style.animationDelay = Math.min(i, 10) * 70 + "ms"; });
-  }
-  /* ---- Historial: el botón Atrás del navegador recorre inicio, menú, sección, sugerencias y resultados ---- */
-  var restaurando = false;
-  function urlDe(st) {
-    var b = location.pathname;
-    if (st.v === "menu") return b + (st.id ? "?sec=" + st.id : "?menu=1");
-    if (st.v === "buscar") return b + "?buscar=1";
-    if (st.v === "resultados") return b + "?q=" + encodeURIComponent(st.q);
-    return b;
-  }
-  function registra(st) {
-    if (restaurando) return;
-    var a = history.state || estadoDeUrl();
-    if (a.v === st.v && a.id === st.id && a.q === st.q) return;
-    try { history.pushState(st, "", urlDe(st)); } catch (e) {}
-  }
-  function estadoDeUrl() {
-    var p = new URLSearchParams(location.search);
-    if (p.get("q")) return { v: "resultados", q: p.get("q").trim() };
-    if (p.has("menu")) return { v: "menu" };
-    if (p.has("buscar")) return { v: "buscar" };
-    if (SECCIONES[p.get("sec")]) return { v: "menu", id: p.get("sec") };
-    return { v: "inicio" };
-  }
-  function aplicarEstado(st) {
-    restaurando = true;
-    try {
-      if (st.v === "menu") irMenu(st.id);
-      else if (st.v === "buscar") irSugerencias();
-      else if (st.v === "resultados") irBuscar(st.q);
-      else { q.value = ""; irInicio(); }
-    } finally { restaurando = false; }
-  }
-  window.addEventListener("popstate", function (e) { cerrarGlobo(); aplicarEstado(e.state || estadoDeUrl()); });
-
-  function irInicio() { registra({ v: "inicio" }); estado = "inicio"; $("logo").setAttribute("aria-expanded", "false"); q.blur(); return mostrar(null); }
-  function irMenu(id) { if (id && SECCIONES[id]) tabActiva = AREAS.indexOf(id); registra({ v: "menu", id: id || AREAS[tabActiva] }); estado = "menu"; $("logo").setAttribute("aria-expanded", "true"); q.blur(); return listo.then(function () { return mostrar(vistaMenu()); }); }
-  function irSugerencias() { registra({ v: "buscar" }); estado = "buscar"; $("logo").setAttribute("aria-expanded", "false"); return mostrar(vistaSugerencias()); }
-  function irBuscar(texto) {
-    texto = String(texto || "").trim(); if (!texto) return;
-    registra({ v: "resultados", q: texto }); q.value = texto; q.blur(); estado = "resultados"; $("logo").setAttribute("aria-expanded", "false");
-    return listo.then(function () { return mostrar(vistaResultados(texto)); });
   }
 
-  /* ============ ANIMACIÓN DE INICIO ============ */
-  function arrancar() {
-    try { new Image().src = MAPA[window.matchMedia("(orientation: portrait)").matches ? "v" : "h"].img; } catch (e) {}
-    if (!INTRO) { mostrarInicio(); return; }
-    var vuelo = $("vuelo"), img = vuelo.querySelector("img"), dest = $("logo-img");
-    dest.style.visibility = "hidden";
-    setTimeout(function () {
-      var a = img.getBoundingClientRect(), b = dest.getBoundingClientRect();
-      var fin = function () { dest.style.visibility = ""; vuelo.remove(); html.classList.remove("pre"); mostrarInicio(); };
-      barra.classList.add("entra");
-      if (!img.animate) { fin(); return; }
-      var dx = (b.left + b.width / 2) - (a.left + a.width / 2), dy = (b.top + b.height / 2) - (a.top + a.height / 2), s = b.width / a.width;
-      img.style.animation = "none"; img.style.opacity = 1;
-      img.animate([{ transform: "translate(0,0) scale(1)" }, { transform: "translate(" + dx + "px," + dy + "px) scale(" + s + ")" }], { duration: 800, easing: "cubic-bezier(.65,0,.25,1)", fill: "forwards" }).onfinish = fin;
-    }, 3200);
-  }
+  /* ============ CARRITO FLOTANTE ============ */
+  function leer() { try { return JSON.parse(localStorage.getItem("oswoCarrito") || "{}"); } catch (e) { return {}; } }
+  var carroPrev = -1;
+  function pintarCarro() { var n = Object.keys(leer()).length, c = $("carro"), b = $("carro-n"); c.hidden = !n; if (n) { b.textContent = n; if (carroPrev > 0 && n !== carroPrev) { b.classList.remove("salta"); void b.offsetWidth; b.classList.add("salta"); } } carroPrev = n; }
 
-  /* ============ EVENTOS ============ */
-  $("logo").addEventListener("click", function () { if (estado === "menu") { q.value = ""; irInicio(); } else irMenu(); });
-  q.addEventListener("focus", function () { if (estado === "inicio" || estado === "menu") irSugerencias(); else if (estado === "resultados") q.select(); });
-  $("form").addEventListener("submit", function (e) { e.preventDefault(); irBuscar(q.value); });
+  /* ============ SALIDA: las fichas bajan una tras otra, empezando por la de abajo ============ */
   function salirA(url) {
-    var hijos = Array.prototype.slice.call(panel.children), n = hijos.length; lin.classList.remove("ok");
+    var els = Array.prototype.slice.call(pagina.querySelectorAll(".anim")), n = els.length; lin.classList.remove("ok");
     if (!n) { location.href = url; return; }
-    hijos.forEach(function (el, i) { el.classList.remove("entra-abajo"); el.classList.add("sale-abajo"); el.style.animationDelay = Math.min(n - 1 - i, 8) * 50 + "ms"; });
+    els.forEach(function (el, i) { el.classList.remove("entra-abajo"); el.classList.add("sale-abajo"); el.style.animationDelay = Math.min(n - 1 - i, 8) * 50 + "ms"; });
     setTimeout(function () { location.href = url; }, RAPIDO ? 0 : Math.min(n - 1, 8) * 50 + 380);
   }
-  panel.addEventListener("click", function (e) {
-    var pt = e.target.closest(".pt"); if (pt) { tocarPunto(pt); return; }
-    var tb = e.target.closest(".tab"); if (tb) { cambiarTab(+tb.dataset.tab); return; }
-    var b = e.target.closest("[data-q]");
-    if (b) { irBuscar(b.dataset.q); return; }
-    var l = e.target.closest("a[href]");
-    if (l && l.target !== "_blank" && !e.metaKey && !e.ctrlKey && !e.shiftKey) { e.preventDefault(); salirA(l.href); }
+  document.addEventListener("click", function (e) {
+    var a = e.target.closest("a[href]");
+    if (!a || a.target === "_blank" || e.metaKey || e.ctrlKey || e.shiftKey || a.origin !== location.origin) return;
+    if (!a.closest(".barra, #pagina, .carro")) return;
+    e.preventDefault(); salirA(a.href);
   });
-  $("carro").addEventListener("click", function (e) { e.preventDefault(); salirA(this.href); });
-  panel.addEventListener("keydown", function (e) {
-    var tb = e.target.closest && e.target.closest(".tab"); if (!tb || (e.key !== "ArrowRight" && e.key !== "ArrowLeft")) return;
-    var n = (tabActiva + (e.key === "ArrowRight" ? 1 : -1) + AREAS.length) % AREAS.length; cambiarTab(n); var t = $("tab-" + n); if (t) t.focus();
-  });
-  document.addEventListener("click", function (e) { if (abierto && !e.target.closest(".pt, .globo")) cerrarGlobo(); });
-  document.addEventListener("keydown", function (e) { if (e.key === "Escape") cerrarGlobo(); });
-  var anchoAntes = window.innerWidth; window.addEventListener("resize", function () { if (window.innerWidth !== anchoAntes) { anchoAntes = window.innerWidth; cerrarGlobo(); } });
-  document.addEventListener("keydown", function (e) { if (e.key === "Escape" && estado !== "inicio") { q.value = ""; irInicio(); } });
+  document.getElementById("buscar-form").addEventListener("submit", function (e) { e.preventDefault(); var t = document.getElementById("buscar-q").value.trim(); salirA(new URL(t ? "index.html?q=" + encodeURIComponent(t) : "index.html?buscar=1", location.href).href); });
+  try { sessionStorage.setItem("oswoVisto", "1"); } catch (e) {}
+  pintarCarro();
   window.addEventListener("pageshow", function (e) {
     pintarCarro();
-    if (e.persisted) { Array.prototype.forEach.call(panel.children, function (el) { el.classList.remove("sale-abajo"); el.style.animationDelay = ""; }); lin.classList.add("ok"); }
+    if (e.persisted) { Array.prototype.forEach.call(pagina.querySelectorAll(".anim"), function (el) { el.classList.remove("sale-abajo"); el.style.animationDelay = ""; }); lin.classList.add("ok"); }
   });
-  pintarCarro();
-  var par = new URLSearchParams(location.search);
-  restaurando = true;
-  if (par.get("q")) irBuscar(par.get("q"));
-  else if (par.has("menu")) irMenu();
-  else if (par.has("buscar")) { irSugerencias(); try { q.focus(); } catch (e) {} }
-  else if (SECCIONES[par.get("sec")]) irMenu(par.get("sec"));
-  else arrancar();
-  restaurando = false;
-  try { sessionStorage.setItem("oswoVisto", "1"); } catch (e) {}
+
+  /* ============ PÁGINA ============ */
+  function ficha(p) {
+    var foto = p.fotos ? "<img src=\"" + IMG.base + p.codigo + "/" + p.codigo + "-1." + IMG.ext + "?tr=w-300\" alt=\"" + esc(p.tipo) + "\" loading=\"lazy\">" : "<div class=\"sf\"></div>";
+    return "<a class=\"ficha anim\" href=\"articulo.html?codigo=" + esc(p.codigo) + "\">" + foto + "<div class=\"tx\"><div class=\"c\">" + esc(p.codigo) + "</div>" +
+      "<div class=\"t\">" + esc(p.tipo) + "</div><div class=\"m\">" + esc(p.modelo) + (p.marca ? "<br>" + esc(p.marca) : "") + "</div>" +
+      "<div class=\"p\">" + precio(p.precio) + "</div></div><span class=\"ojo\">" + OJO + "</span></a>";
+  }
+  /* Flecha: vuelve al menú, directo a la lista de su área (Cristalería o Cocina) */
+  function atras() {
+    var area = CATS[id] ? CATS[id][0].toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "") : "";
+    return "<a class=\"atras anim\" href=\"index.html?" + (area ? "sec=" + area : "menu=1") + "\" aria-label=\"Volver al menú\"><svg class=\"ico\" viewBox=\"0 0 24 24\"><path d=\"m15 5-7 7 7 7\"/></svg></a>";
+  }
+  function entrar() { Array.prototype.forEach.call(pagina.querySelectorAll(".anim"), function (el, i) { el.classList.add("entra-abajo"); el.style.animationDelay = Math.min(i, 12) * PASO_ENTRADA + "ms"; }); }
+  function aviso(t) { pagina.innerHTML = atras() + "<div class=\"caja anim\">" + t + "</div>"; entrar(); }
+
+  /* ---- Grupos: ordena la lista y pone el título de cada grupo ---- */
+  var sn = function (t) { return String(t || "").normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase().trim(); };
+  function ordenarPorGrupos(lista) {
+    if (!CATS[id] || !lista.some(function (p) { return p.grupo; })) return lista.map(ficha).join(""); /* área completa o categoría sin grupos: lista plana */
+    var idx = function (g) { for (var i = 0; i < GRUPOS.length; i++) if (sn(GRUPOS[i]) === sn(g)) return i; return -1; };
+    var info = lista.map(function (p) {
+      var g = p.grupo || (p.venta === "juego" ? TEXTO_JUEGOS : ""), i = g ? idx(g) : -1;
+      return { p: p, g: g ? (i >= 0 ? GRUPOS[i] : g) : "", r: i };
+    });
+    var otros = info.map(function (x) { return x.g; }).filter(function (g, k, a) { return g && idx(g) < 0 && a.indexOf(g) === k; }).sort(function (a, b) { return sn(a).localeCompare(sn(b), "es", { numeric: true }); });
+    info.forEach(function (x) { x.r = !x.g ? 1e6 : x.r >= 0 ? x.r : 1e3 + otros.indexOf(x.g); });
+    info.sort(function (a, b) { return a.r - b.r || (a.p.orden || 999) - (b.p.orden || 999) || String(a.p.modelo).localeCompare(String(b.p.modelo)); });
+    var html = "", ultimo = null;
+    info.forEach(function (x) {
+      if (x.r !== ultimo) { ultimo = x.r; html += "<div class=\"grupo anim\"><span>" + esc(x.g || TEXTO_OTROS) + "</span></div>"; }
+      html += ficha(x.p);
+    });
+    return html;
+  }
+
+  var id = (new URLSearchParams(location.search).get("c") || "").toLowerCase();
+  var nombre = CATS[id] ? CATS[id][0] + " · " + CATS[id][1] : AREAS[id] || "";
+  var compDatos = function () { return { titulo: "OSWO · " + nombre, detalle: "", url: SITIO + "s/" + encodeURIComponent(id) + "/" }; };
+  document.addEventListener("click", function (e) { var b = e.target.closest("[data-comp]"); if (b) OswoCompartir.abrir(nombre ? compDatos : function () { return { titulo: "OSWO · Cristalería y cocina", detalle: "", url: SITIO }; }, b); });
+
+  if (!nombre) { ponerLinea("Categorías"); aviso(TEXTOS.noExiste); return; }
+  ponerLinea(nombre); document.title = nombre + " | OSWO";
+  Promise.all([
+    fetch("productos.json").then(function (r) { if (!r.ok) throw 0; return r.json(); }),
+    fetch("grupos.json").then(function (r) { return r.ok ? r.json() : []; }).catch(function () { return []; })
+  ]).then(function (res) {
+    var datos = res[0]; GRUPOS = Array.isArray(res[1]) ? res[1] : [];
+    var lista = datos.filter(function (p) {
+      if (!disp(p)) return false;
+      return CATS[id] ? p.categoria === id : (CATS[p.categoria] && CATS[p.categoria][0].toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "") === id);
+    }).sort(function (x, y) { return (x.orden || 999) - (y.orden || 999) || String(x.modelo).localeCompare(String(y.modelo)); });
+    if (!lista.length) { aviso(TEXTOS.vacia); return; }
+    pagina.innerHTML = atras() + "<div class=\"mosaico\">" + ordenarPorGrupos(lista) + "</div>";
+    entrar();
+  }).catch(function () { aviso(TEXTOS.error); });
 })();
-</script>
-<script>
-document.getElementById("comp-barra").addEventListener("click", function (e) {
-  OswoCompartir.abrir(function () { return { titulo: "OSWO · Cristalería y cocina", url: "https://oswo-mx.github.io/" }; }, e.currentTarget);
-});
 </script>
 </body>
 </html>
