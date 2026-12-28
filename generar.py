@@ -2,6 +2,8 @@
 """Genera las páginas cortas con vista previa: a/<código>/ (artículos) y s/<sección>/ (secciones).
 Lo ejecuta GitHub solo cuando cambia productos.json. No edites las carpetas a/ ni s/ a mano."""
 import json, shutil, unicodedata
+import urllib.error, urllib.request
+from functools import lru_cache
 from html import escape
 from pathlib import Path
 from urllib.parse import quote
@@ -25,8 +27,23 @@ def frase(t):
     return str(t or "").lower().capitalize()
 
 
+@lru_cache(maxsize=None)
+def buscar_foto(cod):
+    """Primera foto del artículo en ImageKit (código-1), o None si no existe."""
+    for ext in ("jpg", "jpeg", "png", "webp"):
+        url = f"{IMG}{cod}/{cod}-1.{ext}"
+        try:
+            pedido = urllib.request.Request(url, method="HEAD", headers={"User-Agent": "OSWO-vistas"})
+            with urllib.request.urlopen(pedido, timeout=30):
+                return url + TR
+        except urllib.error.HTTPError as e:
+            if e.code != 404:
+                raise  # ImageKit falló: se detiene sin borrar las páginas anteriores
+    return None
+
+
 def foto(p):
-    return f"{IMG}{p['codigo']}/{p['codigo']}-1.jpg{TR}" if p.get("fotos") else LOGO
+    return buscar_foto(p["codigo"]) or LOGO
 
 
 def pagina(ruta, titulo, detalle, imagen, destino):
@@ -65,6 +82,8 @@ def main():
         grupos = [sn(g) for g in json.loads(Path("grupos.json").read_text(encoding="utf-8-sig"))]
     except (OSError, ValueError):
         grupos = []
+    for p in datos:  # consulta las fotos antes de borrar nada
+        buscar_foto(p["codigo"])
     for carpeta in ("a", "s"):
         shutil.rmtree(carpeta, ignore_errors=True)
 
@@ -83,7 +102,7 @@ def main():
     for k, area in AREAS.items():
         secciones[k] = (area, [p for p in disponibles if CATS.get(p.get("categoria"), ("",))[0] == area])
     for k, (nombre, lista) in secciones.items():
-        imagen = next((foto(p) for p in lista if p.get("fotos")), LOGO)
+        imagen = next((u for u in (buscar_foto(p["codigo"]) for p in lista) if u), LOGO)
         pagina(f"s/{k}/", f"{nombre} | OSWO", "Catálogo OSWO en CDMX y Estado de México", imagen, f"categoria.html?c={k}")
     print(f"Listo: {len(datos)} artículos y {len(secciones)} secciones")
 
