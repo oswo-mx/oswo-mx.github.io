@@ -363,6 +363,19 @@ window.OswoCompartir = (function () {
 <a class="carro" id="carro" href="carrito.html" aria-label="Ver carrito" hidden><svg class="ico" viewBox="0 0 24 24"><path d="M2.5 4h3l2.3 10.5h10.7L20.5 8H6.3"/><circle cx="9.5" cy="19" r="1.6"/><circle cx="17" cy="19" r="1.6"/></svg><b id="carro-n"></b></a>
 
 <script>
+/* Si la foto no es .jpg prueba las otras extensiones; si no hay ninguna, deja el espacio vacío */
+document.addEventListener("error", function (e) {
+  var img = e.target, cod = img.getAttribute && img.getAttribute("data-cod");
+  if (!cod) return;
+  var ext = ["jpg", "jpeg", "png", "webp"], n = Number(img.getAttribute("data-e") || 0) + 1;
+  if (n < ext.length) {
+    img.setAttribute("data-e", n);
+    img.src = "https://ik.imagekit.io/oswo/" + cod + "/" + cod + "-1." + ext[n] + "?tr=w-300";
+  } else if (img.parentNode.className === "foto") img.remove();
+  else { var hueco = document.createElement("div"); hueco.className = "sf"; img.replaceWith(hueco); }
+}, true);
+</script>
+<script>
 (function () {
   "use strict";
   /* ============ CONFIGURACIÓN (editable) ============ */
@@ -503,7 +516,7 @@ window.OswoCompartir = (function () {
     datos = j.filter(function (p) { return (p.estado || "disponible") !== "descontinuado"; }).map(function (p) {
       var pal = function (t) { return norm(t).split(/[^a-z0-9]+/).filter(Boolean); };
       p._i = [[pal(p.tipo), 5], [pal(p.modelo), 5], [pal((p.etiquetas || []).join(" ")), 4], [pal(p.marca), 3], [pal(p.categoria), 3],
-              [pal(p.material), 2], [pal(p.contenido), 2], [pal(p.grupo || (p.venta === "juego" ? "juegos" : "")), 2], [pal(p.descripcion), 1], [[String(p.codigo)], 6]];
+              [pal(p.material), 2], [pal(p.contenido), 2], [pal(p.grupo || (/^juego/i.test(p.unidad) ? "juegos" : "")), 2], [pal(p.descripcion), 1], [[String(p.codigo)], 6]];
       return p;
     });
   }).catch(function () { datos = []; });
@@ -585,7 +598,7 @@ window.OswoCompartir = (function () {
     return "<b>" + Number(s[0]).toLocaleString("es-MX") + "</b><span>." + s[1] + "</span>";
   }
   function ficha(p) {
-    var foto = p.fotos ? "<img src=\"" + IMG.base + p.codigo + "/" + p.codigo + "-1." + IMG.ext + "?tr=w-300\" alt=\"" + esc(p.tipo) + "\" loading=\"lazy\">" : "<div class=\"sf\"></div>";
+    var foto = "<img data-cod=\"" + esc(p.codigo) + "\" src=\"" + IMG.base + p.codigo + "/" + p.codigo + "-1." + IMG.ext + "?tr=w-300\" alt=\"" + esc(p.tipo) + "\" loading=\"lazy\">";
     return "<a class=\"ficha\" href=\"articulo.html?codigo=" + esc(p.codigo) + "\">" + foto + "<div class=\"tx\"><div class=\"c\">" + esc(p.codigo) + "</div>" +
       "<div class=\"t\">" + esc(p.tipo) + "</div><div class=\"m\">" + esc(p.modelo) + (p.marca ? "<br>" + esc(p.marca) : "") + "</div>" +
       "<div class=\"p\">" + precio(p.precio) + "</div></div><span class=\"ojo\">" + ICO.ojo + "</span></a>";
@@ -624,7 +637,7 @@ window.OswoCompartir = (function () {
     try { history.replaceState({ v: "menu", id: AREAS[i] }, "", location.pathname + "?sec=" + AREAS[i]); } catch (e) {}
   }
   function vistaMenu() {
-    var hay = datos.filter(function (p) { return p.fotos && (p.estado || "disponible") === "disponible"; });
+    var hay = datos.filter(function (p) { return (p.estado || "disponible") === "disponible"; });
     var o = [
       menuHtml(),
       fila("a", "href=\"" + WHATSAPP + "\" target=\"_blank\" rel=\"noopener\"", "contacto", "escríbenos ahora", null, "contacto")
