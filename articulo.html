@@ -308,7 +308,7 @@ window.OswoCompartir = (function () {
 (function () {
   "use strict";
   /* ============ CONFIGURACIÓN ============ */
-  var IMG = { base: "https://ik.imagekit.io/oswo/", ext: "jpg" };
+  var IMG = { base: "https://ik.imagekit.io/oswo/" };
   var AUTOPLAY_MS = 4000;
   var WA = "https://wa.me/525521133250?text=";
   var SITIO = "https://oswo.mx/"; /* base de los enlaces que se comparten */
@@ -349,15 +349,32 @@ window.OswoCompartir = (function () {
 
 
   /* ============ CARRUSEL ============ */
-  function carrusel(urls) {
-    var cont = $("main-carousel"), controls = cont.querySelector(".carousel-controls");
-    urls.forEach(function (url, i) {
-      var item = document.createElement("div"); item.className = "carousel-item" + (i === 0 ? " active" : "");
-      var img = document.createElement("img"); img.onload = img.onerror = function () { img.classList.add("ok"); }; img.src = url; img.alt = "Imagen " + (i + 1); if (i) img.loading = "lazy"; if (img.complete) img.classList.add("ok");
-      item.appendChild(img); cont.insertBefore(item, controls);
+  var EXTENSIONES = ["jpg", "jpeg", "png", "webp"], MAXIMO_FOTOS = 50;
+  function probar(url) {
+    return new Promise(function (ok) {
+      var img = new Image();
+      img.onload = function () { ok(url); };
+      img.onerror = function () { ok(null); };
+      img.src = url;
     });
-    var items = cont.querySelectorAll(".carousel-item"), total = items.length, actual = 0, timer = null;
-    if (total <= 1) controls.style.display = "none";
+  }
+  /* Busca código-1, código-2… en ImageKit y se detiene en el primer número que no existe */
+  async function cargarFotos(cod) {
+    var agregar = null;
+    for (var n = 1; n <= MAXIMO_FOTOS; n++) {
+      var url = null;
+      for (var e = 0; e < EXTENSIONES.length && !url; e++) url = await probar(IMG.base + cod + "/" + cod + "-" + n + "." + EXTENSIONES[e] + "?tr=w-900");
+      if (!url) break;
+      if (!agregar) agregar = carrusel();
+      agregar(url);
+    }
+    if (!agregar) $("main-carousel").outerHTML = "<div class=\"sf\">Sin foto</div>";
+  }
+
+  function carrusel() {
+    var cont = $("main-carousel"), controls = cont.querySelector(".carousel-controls");
+    var items = [], total = 0, actual = 0, timer = null;
+    controls.style.display = "none";
     function pintar() { items.forEach(function (it, i) { it.classList.toggle("active", i === actual); }); }
     function sig() { actual = (actual + 1) % total; pintar(); }
     function ant() { actual = (actual - 1 + total) % total; pintar(); }
@@ -371,7 +388,13 @@ window.OswoCompartir = (function () {
     cont.addEventListener("touchend", function (e) { var d = x0 - e.changedTouches[0].screenX; if (d > 50) manual(sig); else if (d < -50) manual(ant); }, { passive: true });
     document.addEventListener("keydown", function (e) { if (/INPUT|TEXTAREA/.test(e.target.tagName)) return; if (e.key === "ArrowLeft") manual(ant); if (e.key === "ArrowRight") manual(sig); });
     document.addEventListener("visibilitychange", function () { document.hidden ? parar() : iniciar(); });
-    iniciar();
+    return function (url) {
+      var item = document.createElement("div"); item.className = "carousel-item" + (total === 0 ? " active" : "");
+      var img = document.createElement("img"); img.onload = img.onerror = function () { img.classList.add("ok"); }; img.src = url; img.alt = "Imagen " + (total + 1); if (img.complete) img.classList.add("ok");
+      item.appendChild(img); cont.insertBefore(item, controls);
+      items.push(item); total = items.length;
+      if (total === 2) { controls.style.display = ""; iniciar(); }
+    };
   }
 
   /* ============ PÁGINA ============ */
@@ -383,11 +406,9 @@ window.OswoCompartir = (function () {
     ponerLinea(CATS[p.categoria] ? CATS[p.categoria][0] + " · " + CATS[p.categoria][1] : "Artículo " + p.codigo);
 
     var atras = "<a class=\"atras\" href=\"" + (CATS[p.categoria] ? "categoria.html?c=" + esc(p.categoria) : "index.html?menu=1") + "\" aria-label=\"Volver a " + esc(CATS[p.categoria] ? CATS[p.categoria][1] : "inicio") + "\"><svg class=\"ico\" viewBox=\"0 0 24 24\"><path d=\"m15 5-7 7 7 7\"/></svg></a>";
-    h += "<div class=\"izq\">" + atras + "<div class=\"marco\">" + (p.fotos
-      ? "<div class=\"carousel-container\" id=\"main-carousel\"><div class=\"carousel-controls\">" +
+    h += "<div class=\"izq\">" + atras + "<div class=\"marco\">" + "<div class=\"carousel-container\" id=\"main-carousel\"><div class=\"carousel-controls\">" +
         "<button class=\"carousel-btn\" id=\"btn-prev\" aria-label=\"Anterior\"><svg viewBox=\"0 0 24 24\"><polyline points=\"15 5 8 12 15 19\"></polyline></svg></button>" +
-        "<button class=\"carousel-btn\" id=\"btn-next\" aria-label=\"Siguiente\"><svg viewBox=\"0 0 24 24\"><polyline points=\"9 5 16 12 9 19\"></polyline></svg></button></div></div>"
-      : "<div class=\"sf\">Sin foto</div>") + "</div></div>";
+        "<button class=\"carousel-btn\" id=\"btn-next\" aria-label=\"Siguiente\"><svg viewBox=\"0 0 24 24\"><polyline points=\"9 5 16 12 9 19\"></polyline></svg></button></div></div>" + "</div></div>";
 
     h += "<section class=\"caja prim\"><button class=\"comp\" type=\"button\" data-comp aria-label=\"Compartir\"><svg class=\"ico\" viewBox=\"0 0 24 24\"><path d=\"M12 15V3M8 7l4-4 4 4M5 12v7a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-7\"/></svg></button><div class=\"c\">" + esc(p.codigo) + "</div><div class=\"t\">" + esc(frase(p.tipo)) + "</div>" +
       "<div class=\"m\">" + esc(frase(p.modelo)) + "</div>" + (p.marca ? "<div class=\"m\">" + esc(frase(p.marca)) + "</div>" : "") +
@@ -435,7 +456,7 @@ window.OswoCompartir = (function () {
     };
     Array.prototype.forEach.call($("pagina").children, function (el, i) { el.classList.add("entra-abajo"); el.style.animationDelay = Math.min(i, 10) * 80 + "ms"; });
 
-    if (p.fotos) { var u = []; for (var i = 1; i <= p.fotos; i++) u.push(IMG.base + p.codigo + "/" + p.codigo + "-" + i + "." + IMG.ext + "?tr=w-900"); carrusel(u); }
+    cargarFotos(p.codigo);
 
     if (est === "disponible") {
       var cant = $("cant");
