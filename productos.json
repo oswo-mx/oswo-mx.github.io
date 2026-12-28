@@ -8,7 +8,6 @@
   "descripcion": "VASO DE VIDRIO PARED GRUESA 293ML 10OZ 13.5CM ALTURA 6.5CM DIAMETRO",
   "precio": 11.67,
   "unidad": "piezas",
-  "venta": "pieza",
   "descuentos": [
    {
     "desde": 24,
@@ -19,7 +18,6 @@
   "capacidad_ml": 293,
   "material": "VIDRIO",
   "grupo": "CUBEROS",
-  "fotos": 6,
   "etiquetas": [
    "CUVERO",
    "IMPRIMIR",
@@ -39,7 +37,6 @@
   "descripcion": "JARRA DE VIDRIO PARED GRUESA, 1L 33.8Oz, 19CM ALTO 12CM BOCA 8.5CM BASE",
   "precio": 66.95,
   "unidad": "piezas",
-  "venta": "pieza",
   "descuentos": [
    {
     "desde": 6,
@@ -50,7 +47,6 @@
   "capacidad_ml": 1000,
   "material": "VIDRIO",
   "grupo": "VIDRIO",
-  "fotos": 4,
   "etiquetas": [
    "CERVEZA",
    "CERBEZA",
@@ -70,7 +66,6 @@
   "descripcion": "TARRO CERVECERO DE VIDRIO PARED GRUESA 1 LITRO 33.8OZ BOCA 10CM ALTO 20.5CM",
   "precio": 78.33,
   "unidad": "piezas",
-  "venta": "pieza",
   "descuentos": [
    {
     "desde": 12,
@@ -81,7 +76,6 @@
   "capacidad_ml": 1000,
   "material": "VIDRIO",
   "grupo": "CERVECEROS",
-  "fotos": 5,
   "etiquetas": [
    "CERVEZA",
    "CERBEZA",
@@ -101,7 +95,6 @@
   "descripcion": "BOTELLA DE VIDRIO PARED MEDIA TEXTURA EN RELIEVE ESPIRAL APTA PARA REFRIGERADOR 1.1L 37OZ 8CM ANCHO 22CM ALTO TAPA METÁLICA DE ROSCA ANTI DERRAMES VASO 250ML",
   "precio": 196.08,
   "unidad": "piezas",
-  "venta": "pieza",
   "descuentos": [
    {
     "desde": 4,
@@ -112,7 +105,6 @@
   "capacidad_ml": 1100,
   "material": "VIDRIO",
   "grupo": "BOTELLAS",
-  "fotos": 5,
   "etiquetas": [
    "SALUD",
    "OFICINA",
@@ -128,7 +120,6 @@
   "descripcion": "VASO DE VIDRIO PARED MEDIA 60ML 2OZ ALTURA 10.4CM BOCA 4.1CM",
   "precio": 8.33,
   "unidad": "piezas",
-  "venta": "pieza",
   "descuentos": [
    {
     "desde": 48,
@@ -139,7 +130,6 @@
   "capacidad_ml": 60,
   "material": "VIDRIO",
   "grupo": "TEQUILEROS",
-  "fotos": 4,
   "etiquetas": [
    "CABALLITO",
    "MEZCAL",
@@ -157,7 +147,6 @@
   "descripcion": "COPA DE VIDRIO PARED MEDIA LISA 355ML 12OZ 13.4CM ALTO 7.5CM BOCA",
   "precio": 19.23,
   "unidad": "piezas",
-  "venta": "pieza",
   "descuentos": [
    {
     "desde": 48,
@@ -168,7 +157,6 @@
   "capacidad_ml": 355,
   "material": "VIDRIO",
   "grupo": "AGUA",
-  "fotos": 6,
   "etiquetas": [
    "NORMANDIA"
   ]
@@ -182,7 +170,6 @@
   "descripcion": "MODELO TORINO, DECANTER FABRICADO EN VIDRIO DE ALTA CALIDAD, CAPACIDAD DE 1000ML (1L  33.8OZ), DIMENSIONES APROXIMADAS DE 22CM DE ALTO, 7.4CM DE DIÁMETRO, PRESENTACIÓN DE 1 PIEZA, COLOR TRANSPARENTE, DISEÑO CLÁSICO Y ELEGANTE DE SILUETA ALARGADA, CUERPO ENSANCHADO EN LA PARTE INFERIOR, CUELLO ESTRECHO Y BOCA LIGERAMENTE ACAMPANADA, BASE CIRCULAR ESTABLE, SUPERFICIE LISA Y CRISTALINA QUE PERMITE APRECIAR EL COLOR DE LAS BEBIDAS, IDEAL PARA SERVIR VINO, AGUA, JUGOS Y OTRAS BEBIDAS, SU FORMATO PERMITE UNA PRESENTACIÓN SOFISTICADA EN MESAS, BARES Y REUNIONES, FACILITA EL SERVICIO DE BEBIDAS Y CONTRIBUYE A LA AIREACIÓN DEL VINO.",
   "precio": 60.4,
   "unidad": "piezas",
-  "venta": "pieza",
   "descuentos": [
    {
     "desde": 12,
@@ -192,7 +179,6 @@
   "estado": "disponible",
   "material": "VIDRIO",
   "grupo": "DECANTADORAS",
-  "fotos": 6,
   "etiquetas": [
    "JARRA",
    "VINO",
@@ -209,7 +195,6 @@
   "descripcion": "JUEGO DE 2 VASOS DE VIDRIO EN FORMA DE LATA CON POPOTES DE VIDRIO, MARCA DELI, CAPACIDAD DE 540ML 18.2OZ, ALTURA DE 13CM, DIÁMETRO DE 7CM, POPOTE 18CM, BORDE LISO Y ABIERTO, APTO PARA LAVAVAJILLAS, IDEAL PARA BEBIDAS FRÍAS (CÓCTELES, CAFÉ HELADO, TÉ, REFRESCOS), CAJA MÁSTER DE 36 SETS.",
   "precio": 98.67,
   "unidad": "juegos",
-  "venta": "juego",
   "descuentos": [
    {
     "desde": 6,
@@ -221,7 +206,6 @@
   "material": "VIDRIO",
   "grupo": "JUEGOS",
   "contenido": "4",
-  "fotos": 4,
   "etiquetas": [
    "REFRESCO"
   ]
@@ -235,7 +219,6 @@
   "descripcion": "VASO OLD FASHIONED (DOF) ROTTERDAM ROCKS MARCA CRISTAR, MATERIAL: VIDRIO DE ALTA CALIDAD COLOR: GRIS HUMO, CAPACIDAD: 12.5OZ  370ML, MEDIDAS: 9.1CM DE ALTO, 7CM DE DIÁMETRO DE BOCA, PESO 169G, PRODUCTO DE UNA SOLA PIEZA CON DISEÑO HEXAGONAL FACETADO EN LA PARTE INFERIOR Y BASE GRUESA, VENTAJAS: IDEAL PARA WHISKY, LICORES Y CÓCTELES CON HIELO, BASE PESADA QUE DA ESTABILIDAD, REUTILIZABLE Y FÁCIL DE LIMPIAR, ATRACTIVO TANTO PARA HOGAR COMO PARA HORECA, CAJA MÁSTER 24 VASOS POR CAJA",
   "precio": 27.8,
   "unidad": "piezas",
-  "venta": "pieza",
   "descuentos": [
    {
     "desde": 24,
@@ -246,7 +229,6 @@
   "capacidad_ml": 370,
   "material": "VIDRIO",
   "grupo": "DISEÑOS",
-  "fotos": 6,
   "etiquetas": [
    "HEXAGONAL",
    "EXGONAL",
@@ -262,7 +244,6 @@
   "descripcion": "FRASCO DE VIDRIO HERMÉTICO SEMICUADRADO TAPA CON SEGURO METÁLICO SELLO DE SILICON 1L CAPACIDAD 15CM ALTO 11CM ANCHO",
   "precio": 98.21,
   "unidad": "piezas",
-  "venta": "pieza",
   "descuentos": [
    {
     "desde": 12,
@@ -273,7 +254,6 @@
   "capacidad_ml": 1000,
   "material": "VIDRIO",
   "grupo": "FRASCOS",
-  "fotos": 6,
   "etiquetas": [
    "CONSERVAS",
    "CONTENEDOR",
@@ -296,7 +276,6 @@
   "descripcion": "COPA DE VIDRIO PARED MEDIA 183ML 6.25OZ ALTURA 20.5CM BOCA 5.6CM",
   "precio": 22.5,
   "unidad": "piezas",
-  "venta": "pieza",
   "descuentos": [
    {
     "desde": 24,
@@ -307,7 +286,6 @@
   "capacidad_ml": 183,
   "material": "VIDRIO",
   "grupo": "FLAUTA",
-  "fotos": 5,
   "etiquetas": [
    "BRINDIS",
    "ESPUMOSO",
@@ -328,7 +306,6 @@
   "descripcion": "VINAGERA DE VIDRIO, PARED MEDIA, BOTELLA CUADRADA, LADO 6CM, 29CM ALTO, PUNTA DOSIFICADORA CON TAPA",
   "precio": 83.64,
   "unidad": "piezas",
-  "venta": "pieza",
   "descuentos": [
    {
     "desde": 12,
@@ -339,7 +316,6 @@
   "capacidad_ml": 500,
   "material": "VIDRIO",
   "grupo": "ACEITERAS",
-  "fotos": 5,
   "etiquetas": [
    "OLIVA",
    "VINAGRE",
@@ -355,7 +331,6 @@
   "descripcion": "RECIPIENTES DE VIDRIO SEMICUADRADO APILABLES Y ANIDABLES PARED MEDIA TAPA PLASTICA 1 TAZÓN 1.5L 52.2OZ, 1 TAZÓN 735ML 24.85OZ, 2 TAZONES 400ML 13.3OZ, 2 TAZONES 160ML 5.6OZ",
   "precio": 321.67,
   "unidad": "juegos",
-  "venta": "juego",
   "promocion": {
    "articulo": 562,
    "porcentaje": 20
@@ -364,7 +339,6 @@
   "material": "VIDRIO",
   "grupo": "CONTENEDORES",
   "contenido": "12 PIEZAS",
-  "fotos": 6,
   "etiquetas": [
    "TAPA PLATICO",
    "TAPA PRESION",
@@ -386,12 +360,10 @@
   "descripcion": "TETERA DE ACERO VITRIFICADO ESPESOR .8MM 2.2L 74.4OZ COLOR BARRO SILBATO METÁLICO INTEGRADO MANGO ERGONÓMICO BAQUELITA CON AISLANTE TÉRMICO TAPA DESMONTABLE DE ACERO APTA PARA GAS ELÉCTRICA, VITROCERÁMICA E INDUCCIÓN",
   "precio": 743.02,
   "unidad": "piezas",
-  "venta": "pieza",
   "estado": "disponible",
   "capacidad_ml": 2200,
   "material": "ACERO VITRIFICADO",
   "grupo": "TETERAS",
-  "fotos": 4,
   "etiquetas": [
    "CAFETERA",
    "SILBADORA"
@@ -406,10 +378,8 @@
   "descripcion": "MOTOR POTENTE 1500W DE POTENCIA 10 VECES MÁS DURADERO CUCHILLA DE 10 ASPAS TECNOLOGÍA DE TITANIO 4 NIVELES PARA TRITURAR Y PULVERIZAR GIRO REVERSIBLE LAS CUCHILLAS BIDIRECCIONAL PARA UN MEZCLADO COMPLETO VASO DE VIDRIO BOROCLASS 2L Y RESISTENTE A CHOQUES TÉRMICOS DE HASTA 90°C ACOPLE METÁLICO FUERTE PARA MAYOR DURABILIDAD PROGRAMAS IBLEND 3 FUNCIONES AUTOMÁTICAS PARA SMOOTHIES, PROCESAR Y TRITURAR MODO MAX CRUSH  PARA PULVERIZAR INGREDIENTES DUROS EN SEGUNDOS FUNCIONES DE PULSO ESTÁNDAR Y PULSO REVERSIBLE PARA CONTROL TOTAL FÁCIL LIMPIEZA: PIEZAS DESMONTABLES APTAS PARA LAVAVAJILLAS",
   "precio": 2206.82,
   "unidad": "piezas",
-  "venta": "pieza",
   "estado": "disponible",
-  "grupo": "LICUADORAS",
-  "fotos": 4
+  "grupo": "LICUADORAS"
  },
  {
   "codigo": 804,
@@ -420,11 +390,9 @@
   "descripcion": "ACERO INOXIDABLE, CON ALTA RESISTENCIA A OXIDACIÓN Y MANCHAS ACABADO ESPEJO, 24PZ PARA 6 PERSONAS, 6 CUCHARAS SOPERAS, 6 TENEDORES, 6 CUCHILLOS, 6 CUCHARAS CAFETERAS, FÁCIL DE LIMPIAR Y MANTENER  APTO PARA TODA OCASIÓN",
   "precio": 580.49,
   "unidad": "juegos",
-  "venta": "juego",
   "estado": "disponible",
   "grupo": "JUEGOS",
-  "contenido": "24 PIEZAS",
-  "fotos": 4
+  "contenido": "24 PIEZAS"
  },
  {
   "codigo": 949,
@@ -435,7 +403,6 @@
   "descripcion": "BATERÍA DE COCINA  9 PIEZAS ACERO VITRIFICADO COLOR VERDE TURQUEZA APTA PARA GAS, ELÉCTRICA E INDUCCIÓN, OLLA 24CM 6L, ARROCERA 24CM  3.9L, ARROCERA 22CM  2.2L, CAZO 14CM 1L, HERVIDOR 14CM 2L, SARTEN 24CM CON ANTIADHERENTE, TAPA DE VIDRIO 24CM, TAPA DE VIDRIO 22CM, ESPÁTULA DE NYLON",
   "precio": 1306.73,
   "unidad": "juegos",
-  "venta": "juego",
   "promocion": {
    "articulo": 949,
    "porcentaje": 5
@@ -443,8 +410,7 @@
   "estado": "disponible",
   "material": "ACERO VITRIFICADO",
   "grupo": "ACERO VITRIFICADO",
-  "contenido": "9 PIEZAS",
-  "fotos": 6
+  "contenido": "9 PIEZAS"
  },
  {
   "codigo": 984,
@@ -455,7 +421,6 @@
   "descripcion": "BATERÍA DE COCINA PREMIER 12 PIEZAS (SKU BECP) EN ACERO INOXIDABLE PULIDO CON DISEÑO ONDULADO, TAPAS DE VIDRIO AZUL TEMPLADO CON POMOS Y ASAS EN ACABADO COBRE/DORADO, TRIPLE FONDO, APTA PARA INDUCCIÓN, GAS, ELÉCTRICA Y VITROCERÁMICA, APTA PARA LAVAVAJILLAS Y CON MANGOS TÉRMICOS QUE NO SE CALIENTAN; INCLUYE 1 SARTÉN ALTO CON TAPA DE 24CM 3.3L, 1 CAZO CON TAPA DE 16CM 2.1L, 1 OLLA CON TAPA DE 16CM 2.1L, 1 OLLA CON TAPA DE 18CM 2.9L, 1 OLLA CON TAPA DE 20CM 3.9L Y 1 OLLA CON TAPA DE 24CM 6.5L, COLOR PLATA",
   "precio": 1482.14,
   "unidad": "juegos",
-  "venta": "juego",
   "promocion": {
    "articulo": 984,
    "porcentaje": 30
@@ -464,7 +429,6 @@
   "material": "acero inoxidable",
   "grupo": "ACERO INOX",
   "contenido": "12 piezas",
-  "fotos": 5,
   "etiquetas": [
    "regalo",
    "oferta"
@@ -479,7 +443,6 @@
   "descripcion": "BATERÍA DE COCINA 18 PIEZAS CUERPO DE ALUMINIO ANTIADHERENTE STARFLON MAX APTA PARA QUEMADORES DE GAS, ELÉCTRICA, VITROCERÁMICA MANGOS REMACHADOS Y CON BAQUELITA, 1 CAZO 900ML CON TAPA, 1 CAZO 1.9L CON TAPA, 1 CAZO 2.8L CON TAPA, 1 OLLA 3.8L CON TAPA, 1 PLANCHA 28CM, 1 SARTÉN PROFUNDO 22CM 1.89L, 1 SARTÉN 20CM 950ML, 1 VAPORERA PLEGABLE, 6 UTENSILIOS",
   "precio": 2641.25,
   "unidad": "juegos",
-  "venta": "juego",
   "promocion": {
    "articulo": 1086,
    "porcentaje": 10
@@ -488,7 +451,6 @@
   "material": "CUERPO DE ALUMINIO",
   "grupo": "ALUMINIO",
   "contenido": "18 PIEZAS",
-  "fotos": 7,
   "etiquetas": [
    "ROJO",
    "TAPA DE VIDRIO"
@@ -503,12 +465,10 @@
   "descripcion": "JUEGO DE SARTENES CUERPO DE ACERO VITRIFICADO 3 PIEZAS 22CM, 24CM, 28CM, MANGOS DE BAQUELITA, BORDE METÁLICO ANTIADHERENTE 4X",
   "precio": 579.14,
   "unidad": "juegos",
-  "venta": "juego",
   "estado": "disponible",
   "material": "ACERO VITRIFICADO",
   "grupo": "JUEGOS",
-  "contenido": "3 PIEZAS",
-  "fotos": 4
+  "contenido": "3 PIEZAS"
  },
  {
   "codigo": 1156,
@@ -519,7 +479,6 @@
   "descripcion": "VAJILLA CROWN BACCARA MODELO NEGRONI DE CERÁMICA CON SUPERFICIE LISA Y ACABADO MATE SATINADO, COLOR NEGRO PROFUNDO EN UN DISEÑO MONOCROMÁTICO MINIMALISTA DE FORMAS REDONDEADAS Y LÍNEAS LIMPIAS SIN DECORACIONES, 16 PIEZAS PARA 4 PERSONAS (4 PLATOS TRINCHE DE 27CM, 4 ENSALADEROS DE 20.5CM, 4 BOWLS DE 500ML Y 4 TAZAS DE 350ML), COMPATIBLE CON MICROONDAS",
   "precio": 1150.77,
   "unidad": "juegos",
-  "venta": "juego",
   "promocion": {
    "articulo": 1156,
    "porcentaje": 15
@@ -528,7 +487,6 @@
   "material": "CERÁMICA",
   "grupo": "CERÁMICA",
   "contenido": "16 PIEZAS",
-  "fotos": 6,
   "etiquetas": [
    "NEGRO",
    "NEGRA",
@@ -544,7 +502,6 @@
   "descripcion": "VAJILLA CROWN BACCARA MODELO DARCI DE CERÁMICA DE ALTA RESISTENCIA CON ACABADO ESMALTADO BRILLANTE, COLOR BLANCO CON NEGRO EN UN DISEÑO GEOMÉTRICO DE AROS CONCÉNTRICOS, 12 PIEZAS PARA 4 PERSONAS EN CONFIGURACIÓN DE SERVICIO DE TRES TIEMPOS (4 PLATOS TRINCHE DE 28CM, 4 ENSALADEROS DE 21CM, 4 BOWLS DE 550ML Y 4 TAZAS DE 350ML), CON BUENA RETENCIÓN DE TEMPERATURA Y FÁCIL LIMPIEZA",
   "precio": 1366.15,
   "unidad": "juegos",
-  "venta": "juego",
   "promocion": {
    "articulo": 1157,
    "porcentaje": 15
@@ -553,7 +510,6 @@
   "material": "CERÁMICA",
   "grupo": "CERÁMICA",
   "contenido": "12 PIEZAS",
-  "fotos": 6,
   "etiquetas": [
    "BLANCO Y NEGRO",
    "REGALO",
@@ -570,7 +526,6 @@
   "descripcion": "VAJILLA DE CERÁMICA 16 PIEZAS BICOLOR AZUL MARINO BLANCO ESMALTE FUERTE Y DURADERO APTA PARA HORNO DE MICROONDAS Y LAVAVAJILLAS 4 PLATOS EXTENDIDOS 26.5CM, 4 PLATOS EXTENDIDOS 19CM, 4 BOWLS 550ML,  4 TAZAS 350ML",
   "precio": 1247.69,
   "unidad": "juegos",
-  "venta": "juego",
   "promocion": {
    "articulo": 1165,
    "porcentaje": 15
@@ -578,7 +533,6 @@
   "estado": "disponible",
   "material": "CERÁMICA",
   "grupo": "CERÁMICA",
-  "contenido": "16 PIEZAS",
-  "fotos": 6
+  "contenido": "16 PIEZAS"
  }
 ]
