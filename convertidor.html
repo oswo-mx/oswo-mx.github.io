@@ -46,8 +46,7 @@
 <script>
   var CATS = ['vasos','copas','jarras','tarros','servicio','refractarios','vajillas','baterias','sartenes','cacerolas','cubiertos','accesorios'];
   var ESTADOS = ['disponible','agotado','por_llegar','descontinuado'];
-  var REQ = ['codigo','categoria','tipo','modelo','descripcion','venta','unidad','precio'];
-  var MAX_FOTOS = 9; /* máximo de fotos por artículo (código-1.jpg a código-9.jpg) */
+  var REQ = ['codigo','categoria','tipo','modelo','descripcion','unidad','precio'];
   var CONOCIDOS = ['codigo','categoria','tipo','modelo','marca','descripcion','venta','unidad','precio','estado','llegada','desde_1','desc_1','desde_2','desc_2','desde_3','desc_3','promo_articulo','promo_pct','capacidad_ml','material','contenido','fotos','ext','destacado','nuevo','etiquetas','orden','grupo'];
   /* Grupos conocidos y su orden: se leen de grupos.json (un solo archivo para todo el catálogo) */
   var GRUPOS = [], gruposOk = false, nuevosGrupos = [];
@@ -95,22 +94,22 @@
       var r = {}, fila = i + 2, ref = 'Fila ' + fila + ': ';
       enc.forEach(function (h, k) { r[h] = (f[k] || '').trim(); });
       ['marca', 'estado', 'llegada', 'material', 'contenido', 'ext', 'etiquetas', 'destacado', 'nuevo', 'grupo'].forEach(function (h) { if (r[h] === '0') r[h] = ''; });
-      ['desde_1', 'desc_1', 'desde_2', 'desc_2', 'desde_3', 'desc_3', 'promo_articulo', 'promo_pct', 'capacidad_ml', 'fotos'].forEach(function (h) { if (num(r[h]) === 0) r[h] = ''; });
+      ['desde_1', 'desc_1', 'desde_2', 'desc_2', 'desde_3', 'desc_3', 'promo_articulo', 'promo_pct', 'capacidad_ml'].forEach(function (h) { if (num(r[h]) === 0) r[h] = ''; });
       if (!r.codigo) return;
       var cod = num(r.codigo);
       if (cod === null || isNaN(cod) || cod % 1) { errores.push(ref + 'código no válido (' + r.codigo + ').'); return; }
       if (vistos[cod]) errores.push(ref + 'el código ' + cod + ' está repetido (también en la fila ' + vistos[cod] + ').');
       vistos[cod] = fila;
       REQ.forEach(function (h) { if (!r[h]) errores.push(ref + 'falta ' + h + ' (código ' + cod + ').'); });
-      var p = { codigo: cod }, cat = r.categoria.toLowerCase(), venta = r.venta.toLowerCase().replace(/^piezas?$/, 'pieza').replace(/^juegos?$/, 'juego'), est = r.estado.toLowerCase();
+      var p = { codigo: cod }, cat = r.categoria.toLowerCase(), unidad = r.unidad.toLowerCase().replace(/^piezas?$/, 'pieza').replace(/^juegos?$/, 'juego'), est = (r.estado || '').toLowerCase();
       if (cat && CATS.indexOf(cat) < 0) errores.push(ref + 'categoría no válida: ' + r.categoria + '.');
-      if (venta && venta !== 'pieza' && venta !== 'juego') errores.push(ref + 'venta debe ser pieza o juego.');
+      if (unidad && unidad !== 'pieza' && unidad !== 'juego') errores.push(ref + 'unidad debe ser piezas o juegos.');
       if (est && ESTADOS.indexOf(est) < 0) errores.push(ref + 'estado no válido: ' + r.estado + '.');
       var precio = num(r.precio);
       if (r.precio && (isNaN(precio) || precio < 0)) errores.push(ref + 'precio no válido: ' + r.precio + '.');
       p.categoria = cat; p.tipo = r.tipo; p.modelo = r.modelo;
       if (r.marca) p.marca = r.marca;
-      p.descripcion = r.descripcion; p.precio = precio; p.unidad = r.unidad; p.venta = venta;
+      p.descripcion = r.descripcion; p.precio = precio; p.unidad = unidad ? unidad + 's' : '';
       var desc = [];
       [1, 2, 3].forEach(function (n) {
         var d = num(r['desde_' + n]), x = pct(r['desc_' + n]);
@@ -124,8 +123,8 @@
         if (pa === null || pp === null || isNaN(pa) || isNaN(pp)) errores.push(ref + 'la promoción necesita promo_articulo y promo_pct.');
         else p.promocion = { articulo: pa, porcentaje: pp };
       }
-      if (venta === 'juego' && desc.length) avisos.push(ref + 'es un juego con descuentos por cantidad.');
-      if (venta === 'pieza' && p.promocion) avisos.push(ref + 'es una pieza con promoción de juego.');
+      if (unidad === 'juego' && desc.length) avisos.push(ref + 'es un juego con descuentos por cantidad.');
+      if (unidad === 'pieza' && p.promocion) avisos.push(ref + 'es una pieza con promoción de juego.');
       if (est) p.estado = est;
       if (r.llegada) p.llegada = fecha(r.llegada);
       if (est === 'por_llegar' && !r.llegada) avisos.push(ref + 'por_llegar sin fecha de llegada.');
@@ -138,10 +137,6 @@
         p.grupo = canon;
       }
       if (r.contenido) p.contenido = r.contenido;
-      var fo = num(r.fotos);
-      if (fo === null) avisos.push(ref + 'código ' + cod + ' sin fotos (se mostrará "Sin foto").');
-      else if (isNaN(fo) || fo < 1 || fo > MAX_FOTOS || fo % 1) errores.push(ref + 'fotos debe ser un número entero de 1 a ' + MAX_FOTOS + '.');
-      else p.fotos = fo;
       if (r.ext) p.ext = r.ext.replace(/^\./, '');
       if (si(r.destacado)) p.destacado = true;
       if (si(r.nuevo)) p.nuevo = true;
@@ -167,7 +162,7 @@
     lector.onload = function () { gruposListo.then(function () {
       var r = convertir(lector.result);
       resultado = r.items; $('salida').hidden = false;
-      var piezas = r.items.filter(function (p) { return p.venta === 'pieza'; }).length, por = {};
+      var piezas = r.items.filter(function (p) { return p.unidad === 'piezas'; }).length, por = {};
       r.items.forEach(function (p) { por[p.categoria] = (por[p.categoria] || 0) + 1; });
       $('resumen').innerHTML = '<h2>' + r.items.length + ' artículos (' + piezas + ' piezas, ' + (r.items.length - piezas) + ' juegos)</h2>' +
         (r.items.length ? '<table>' + Object.keys(por).sort().map(function (k) { return '<tr><td>' + k + '</td><td>' + por[k] + '</td></tr>'; }).join('') + '</table>' : '');
