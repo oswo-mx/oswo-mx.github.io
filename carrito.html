@@ -224,6 +224,19 @@
 </main>
 
 <script>
+/* Si la foto no es .jpg prueba las otras extensiones; si no hay ninguna, deja el espacio vacío */
+document.addEventListener("error", function (e) {
+  var img = e.target, cod = img.getAttribute && img.getAttribute("data-cod");
+  if (!cod) return;
+  var ext = ["jpg", "jpeg", "png", "webp"], n = Number(img.getAttribute("data-e") || 0) + 1;
+  if (n < ext.length) {
+    img.setAttribute("data-e", n);
+    img.src = "https://ik.imagekit.io/oswo/" + cod + "/" + cod + "-1." + ext[n] + "?tr=w-300";
+  } else if (img.parentNode.className === "foto") img.remove();
+  else { var hueco = document.createElement("div"); hueco.className = "sf"; img.replaceWith(hueco); }
+}, true);
+</script>
+<script>
 (function () {
   "use strict";
   /* ============ CONFIGURACIÓN ============ */
@@ -317,7 +330,7 @@
     return dinero(l.ut) + " c/u" + (n.length ? " · <b>" + n.join(" · ") + "</b>" : "");
   }
   function itemHtml(l) {
-    var p = l.p, foto = p.fotos ? "<img src=\"" + IMG.base + p.codigo + "/" + p.codigo + "-1." + IMG.ext + "?tr=w-300\" alt=\"" + esc(p.tipo) + "\" loading=\"lazy\">" : "";
+    var p = l.p, foto = "<img data-cod=\"" + esc(p.codigo) + "\" src=\"" + IMG.base + p.codigo + "/" + p.codigo + "-1." + IMG.ext + "?tr=w-300\" alt=\"" + esc(p.tipo) + "\" loading=\"lazy\">";
     return "<div class=\"item anim\" data-c=\"" + esc(p.codigo) + "\"><div class=\"fc\">" +
       "<a class=\"foto\" href=\"articulo.html?codigo=" + esc(p.codigo) + "\">" + foto + "</a>" +
       "<div class=\"tx\"><div class=\"c\">" + esc(p.codigo) + "</div><div class=\"t\">" + esc(p.tipo) + "</div>" +
