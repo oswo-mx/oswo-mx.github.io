@@ -435,6 +435,26 @@
   ]
  },
  {
+  "codigo": 1020,
+  "categoria": "cacerolas",
+  "tipo": "CACEROLA",
+  "modelo": "ROJA 30CM",
+  "marca": "PREMIUM",
+  "descripcion": "CACEROLA ROJA CON TAPA 30CM, 2 PIEZAS (CACEROLA DE ALUMINIO + TAPA DE VIDRIO), COLOR ROJO, MATERIAL ALUMINIO QUE CONDUCE Y DISTRIBUYE EL CALOR DE MANERA UNIFORME, ANTIADHERENTE 3X, MEDIDAS Y CAPACIDAD: 30CM DE DIÁMETRO X 23CM DE ALTO, CAPACIDAD 11L , IDEAL PARA CALDOS, SOPAS..",
+  "precio": 672.86,
+  "unidad": "piezas",
+  "descuentos": [
+   {
+    "desde": 2,
+    "porcentaje": 10
+   }
+  ],
+  "estado": "disponible",
+  "capacidad_ml": 11000,
+  "material": "ALUMINIO",
+  "grupo": "CACEROLAS"
+ },
+ {
   "codigo": 1086,
   "categoria": "baterias",
   "tipo": "BATERIA DE COCINA",
