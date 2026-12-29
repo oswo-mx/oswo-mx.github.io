@@ -284,23 +284,22 @@ window.OswoCompartir = (function () {
   @supports (height: 100svh) { .mapa { --resto: max(calc(100svh - 198px), 240px); } }
   @media (min-width: 900px) { .mapa { --resto: max(calc(100vh - 190px), 240px); } }
   @media (min-width: 900px) { @supports (height: 100svh) { .mapa { --resto: max(calc(100svh - 190px), 240px); } } }
-  @media (orientation: portrait) { .mapa { --r: .7132; aspect-ratio: 756 / 1060; } .mapa-h { display: none; } }
-  @media (orientation: landscape) { .mapa-v { display: none; } }
+  @media (orientation: portrait) { .mapa { --r: .7132; aspect-ratio: 756 / 1060; } }
   .mapa.entra-abajo { animation-duration: 1s; }
-  .mapa-i { position: absolute; inset: 0; }
-  .mapa-i img { display: block; width: 100%; height: 100%; object-fit: cover; -webkit-user-select: none; user-select: none; }
-  .pt { position: absolute; z-index: 2; width: 48px; height: 48px; margin: -24px 0 0 -24px; padding: 0; background: none; border: 0; cursor: pointer; animation: pt-entra .8s cubic-bezier(.34, 1.56, .64, 1) both; animation-delay: calc(1.1s + var(--i) * .22s); }
-  .pt::before, .pt::after { content: ""; position: absolute; left: 50%; top: 50%; width: 16px; height: 16px; margin: -8px 0 0 -8px; border-radius: 50%; }
-  .pt::before { background: #fff; box-shadow: 0 0 0 1.5px rgba(0, 0, 0, .12), 0 2px 8px rgba(0, 0, 0, .35); transition: transform .25s ease; }
-  .pt::after { border: 2px solid #fff; opacity: 0; animation: pt-pulso 3.6s ease-out infinite; animation-delay: calc(2.8s + var(--i) * .45s); }
-  .pt.sel::before { transform: scale(1.3); } .pt.sel::after { display: none; }
-  @media (hover: hover) { .pt:hover::before { transform: scale(1.25); } }
-  .pt:focus-visible { outline: 2px solid #fff; outline-offset: -6px; border-radius: 50%; }
-  .globo { position: absolute; z-index: 3; left: 0; top: 0; display: flex; align-items: center; justify-content: space-between; gap: 16px; width: max-content; min-width: 200px; min-height: 52px; padding: 0 14px 0 22px; white-space: nowrap; font-size: 16px; text-transform: uppercase; color: #333; background: rgba(255, 255, 255, .5); -webkit-backdrop-filter: blur(14px); backdrop-filter: blur(14px); border: 1px solid rgba(255, 255, 255, .7); border-radius: 14px; box-shadow: var(--sombra-h); opacity: 0; transform: scale(.3, .55); pointer-events: none; transition: opacity .3s ease, transform .34s cubic-bezier(.5, 0, .75, 0); }
-  .globo.on { opacity: 1; transform: none; pointer-events: auto; transition: opacity .35s ease, transform .6s cubic-bezier(.34, 1.56, .64, 1); }
-  .globo .ico { width: 22px; height: 22px; }
-  .globo::after { content: ""; position: absolute; left: var(--px, 50%); bottom: -8px; width: 16px; height: 8px; margin-left: -8px; background: rgba(255, 255, 255, .5); -webkit-backdrop-filter: blur(14px); backdrop-filter: blur(14px); clip-path: polygon(0 0, 100% 0, 50% 100%); }
-  .globo.abajo::after { bottom: auto; top: -8px; clip-path: polygon(50% 0, 0 100%, 100% 100%); }
+  .mapa .foto { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; -webkit-user-select: none; user-select: none; animation: foto-entra 1.6s cubic-bezier(.25, 1, .5, 1) both; }
+  .mapa::after { content: ""; position: absolute; inset: 0; background: linear-gradient(rgba(0,0,0,.6), rgba(0,0,0,.1) 45%, rgba(0,0,0,0) 65%, rgba(0,0,0,.45)); pointer-events: none; }
+  .lema { position: absolute; z-index: 1; left: 0; right: 0; top: 7%; padding: 0 24px; text-align: left; text-transform: uppercase; color: #fff; text-shadow: 0 2px 12px rgba(0,0,0,.55); }
+  .lema p { margin: 0; max-width: 20ch; animation: sube .8s cubic-bezier(.25, 1, .5, 1) both; }
+  .lema .l1 { font-size: clamp(24px, 6.5vmin, 46px); line-height: 1.12; animation-delay: 1s; }
+  .lema .l2 { margin-top: 10px; max-width: none; font-size: clamp(14px, 3.2vmin, 20px); letter-spacing: .1em; animation-delay: 1.35s; }
+  .ir { position: absolute; z-index: 1; left: 50%; bottom: 5%; transform: translateX(-50%); display: flex; align-items: center; gap: 8px; height: 50px; padding: 0 20px 0 26px; white-space: nowrap; border: 0; border-radius: 25px; background: #0071c4; color: #fff; font: inherit; font-size: 15px; letter-spacing: .12em; text-transform: uppercase; cursor: pointer; box-shadow: 0 6px 20px rgba(0,0,0,.3); animation: ir-entra .7s cubic-bezier(.34, 1.56, .64, 1) 1.7s both; }
+  .ir .ico { width: 20px; height: 20px; stroke: #fff; animation: ir-flecha 1.8s ease-in-out 2.6s infinite; }
+  .ir:focus-visible { outline: 3px solid #fff; outline-offset: 2px; }
+  .telon { position: fixed; inset: 0; z-index: 999; background: linear-gradient(135deg, #0071c4, #005a9e); }
+  @keyframes foto-entra { from { opacity: 0; transform: scale(1.12); } to { opacity: 1; transform: none; } }
+  @keyframes ir-entra { from { opacity: 0; transform: translate(-50%, 24px) scale(.8); } to { opacity: 1; transform: translateX(-50%); } }
+  @keyframes ir-flecha { 50% { transform: translateX(5px); } }
+  @media (prefers-reduced-motion: reduce) { .mapa .foto, .lema p, .ir, .ir .ico { animation: none; } }
   @media (max-width: 359px) { .barra { padding: 0 12px; gap: 6px; } .buscador input { padding: 0 6px; font-size: 14px; } }
   @keyframes pt-entra { from { opacity: 0; transform: scale(.2); } to { opacity: 1; transform: none; } }
   @keyframes pt-pulso { 0% { opacity: .9; transform: scale(1); } 70%, 100% { opacity: 0; transform: scale(2.6); } }
@@ -382,19 +381,8 @@ document.addEventListener("error", function (e) {
   var IMG = { base: "https://ik.imagekit.io/oswo/", ext: "jpg" };
   var WHATSAPP = "https://wa.me/525521133250?text=Hola%20OSWO";
   var CAPA_POR_HORA = false; /* pon true cuando uses imagen de fondo: capa negra de 25% a 50% según la hora */
-  /* Ficha con imagen del inicio. Posiciones en % dentro de la imagen: [izquierda, arriba]. v = vertical, h = horizontal. */
-  var MAPA = {
-    v: { img: "https://ik.imagekit.io/oswo/MAPA/mapaVERTI.jpg?tr=w-900" },
-    h: { img: "https://ik.imagekit.io/oswo/MAPA/mapaHORIZ.jpg?tr=w-1400" },
-    alt: "Mesa servida con vajilla, vasos, copas, tazas y cubiertos"
-  };
-  var PUNTOS = [
-    { id: "copas",     nombre: "Copas",     v: [73.28, 41.79], h: [63.17, 19.18] },
-    { id: "tarros",    nombre: "Tarros",    v: [51.58, 51.88], h: [48.65, 31.89] },
-    { id: "vasos",     nombre: "Vasos",     v: [83.60, 60.38], h: [76.42, 39.68] },
-    { id: "vajillas",  nombre: "Vajillas",  v: [26.86, 67.83], h: [26.34, 66.14] },
-    { id: "cubiertos", nombre: "Cubiertos", v: [70.50, 85.19], h: [65.85, 79.51] }
-  ];
+  /* Imágenes del inicio: hor/hor1.jpg, hor2.jpg... y ver/ver1.jpg, ver2.jpg... (numeración seguida, sin huecos) */
+  var PORTADA = { base: "https://ik.imagekit.io/oswo/", h: { dir: "hor", tr: "?tr=w-1400" }, v: { dir: "ver", tr: "?tr=w-900" }, alt: "Productos OSWO para tu mesa y cocina" };
   var MAX_RESULTADOS = 6; /* máximo de fichas que muestra una búsqueda */
   /* Mensajes de la búsqueda (editables). Se reemplazan {n}, {total}, {sec} y {txt} */
   var TEXTOS = {
@@ -410,62 +398,41 @@ document.addEventListener("error", function (e) {
   };
   var LINEAS_BUSCAR = ["¿Qué tienes en mente?", "¿Qué cocinas hoy?", "¿Qué se te antoja?"];
 
-  /* Frases de la línea bajo la barra: tres grupos según el horario (edítalos libremente).
+  /* Frases sobre la imagen de inicio: "frase principal|llamado a la acción".
      Mañana: 5:00 a 11:59 · Tarde: 12:00 a 18:59 · Noche: 19:00 a 4:59 */
   var FRASES = {
     manana: [
-      "¡Hoy puede ser un gran día para renovar tu mesa!",
-      "¿Ya viste lo nuevo que tenemos para ti?",
-      "Tu cocina merece algo especial.",
-      "¡Comienza el día con nuevas ideas para tu hogar!",
-      "Hay detalles que hacen la diferencia.",
-      "¿Y si hoy encuentras eso que le falta a tu mesa?",
-      "Dale un toque especial a tus momentos.",
-      "¡Tenemos ideas que te van a encantar!",
-      "Tu próxima pieza favorita podría estar aquí.",
-      "Vamos a sorprender en tu próxima reunión.",
-      "Un pequeño detalle puede transformar tu hogar.",
-      "¡Haz que cada comida sea especial! ",
-"Hoy es buen día para consentir a tu cocina.",
-"¿Te imaginas tu mesa con algo nuevo?",
-"Hay novedades esperando por ti. ", 
-"¡Despierta tu inspiración! Descubre piezas que enamoran.",
-"Tu hogar tiene espacio para algo bonito. ", 
-"¿Buscas algo diferente? ¡Tenemos varias ideas!",
-"Los mejores momentos se sirven en una mesa bonita.", 
-"Busca y encuentra tu juego favorito." 
-
+      "Renueva tu mesa|Descubre lo nuevo",
+      "Empieza el día con estilo|Encuentra tu pieza favorita",
+      "Tu cocina merece algo especial|Explora las secciones",
+      "Desayunos que se antojan más|Elige tu vajilla",
+      "Un detalle lo cambia todo|Míralo aquí",
+      "Hoy consiente a tu cocina|Date una vuelta",
+      "Sirve con alegría|Conoce vasos y tazas",
+      "Tu hogar pide algo bonito|Encuéntralo hoy"
     ],
     tarde: [
-      "¿Que tal una nueva idea para tu cocina?",
-      "¡La tarde se disfruta más con detalles que enamoran",
-      "¿Ya encontraste ese detalle que hace especial tu mesa?",
-      "¡Haz una pausa y descubre todo lo que tenemos para ti!",
-      "Tu próxima compra favorita está a clic.",
-      "¿Se te antoja renovar tu cocina?",
-      "¡Una tarde perfecta comienza con un poco de inspiración!",
-      "Hay piezas que simplemente te roban una sonrisa. ¡Encuentrala!",
-      "¡Todavía estás a tiempo de descubrir algo que te encantará!",
-      "Busca antes que se agote: ¡las ofertas vuelan!",
-      "Escribe, descubre y ahorra.",
-      "¿Ofertas, novedades o lo esencial? Busca y compara."
+      "Una pausa para inspirarte|Recorre el catálogo",
+      "¿Antojo de renovar?|Mira las opciones",
+      "La sobremesa se disfruta más|Elige tus copas y tazas",
+      "Cocinar puede ser más fácil|Descubre los utensilios",
+      "Hay piezas que enamoran|Encuentra la tuya",
+      "Prepara tu próxima reunión|Arma tu mesa",
+      "El regalo ideal está aquí|Búscalo ahora",
+      "Más orden en tu cocina|Conoce las opciones"
     ],
     noche: [
-      "Precios irresistibles por tiempo limitado.",
-      "No esperes más: tu cocina lo merece.",
-      "Descuentos calientes, recetas aún más ricas.",
-      "Tu próxima receta estrella empieza en este catálogo.",
-      "¿Antojo de cocinar algo nuevo? Nosotros ponemos los utensilios.",
-      "Entra, inspira tu cocina y déjate sorprender.",
-      "Cuéntanos qué buscas, nosotros lo encontramos.",
-      "Tu utensilio perfecto está a una búsqueda de distancia.",
-      "No lo pienses tanto, solo búscalo.",
-      "Si lo imaginas cocinando, aquí lo encuentras.",
-      "Dinos qué te falta en la cocina."
+      "La cena sabe mejor bien servida|Descubre tu vajilla",
+      "Brinda por los buenos momentos|Mira nuestras copas",
+      "Tu próxima receta empieza aquí|Equipa tu cocina",
+      "Mañana cocina con algo nuevo|Elígelo esta noche",
+      "Date un gusto|Explora las secciones",
+      "Haz especial cada comida|Encuentra cómo",
+      "¿Algo te falta en la cocina?|Búscalo aquí",
+      "Con calma se elige mejor|Recorre el catálogo"
     ]
   };
-  var TIEMPO_ENTRADA_MAPA = 600; /* milisegundos después de que aparece el saludo para que entre la ficha con imagen */
-  var TIEMPO_SALUDO = 3500; /* milisegundos que se ve el saludo antes de la frase; 0 = mostrar solo la frase */
+  var TIEMPO_ENTRADA_MAPA = 600; /* milisegundos después del saludo para que entre la imagen */
 
   /* Se muestran 4 al azar cada vez que se toca la barra */
   var SUGERENCIAS = [
@@ -676,45 +643,71 @@ document.addEventListener("error", function (e) {
     var dos = function () { var cs = getComputedStyle(lt), lh = parseFloat(cs.lineHeight) || parseFloat(cs.fontSize) * 1.25; return lt.offsetHeight <= 2 * lh + 2; };
     if (!dos()) { lin.classList.add("chica"); if (!dos()) lin.classList.add("chica2"); }
   }
-  /* ---- Ficha con imagen y puntos ---- */
-  var abierto = null;
-  function mapaHtml() {
-    return "<div class=\"mapa\">" + ["v", "h"].map(function (o) {
-      return "<div class=\"mapa-i mapa-" + o + "\"><img src=\"" + MAPA[o].img + "\" alt=\"" + esc(MAPA.alt) + "\" draggable=\"false\">" + PUNTOS.map(function (p, i) {
-        return "<button class=\"pt\" type=\"button\" style=\"left:" + p[o][0] + "%;top:" + p[o][1] + "%;--i:" + i + "\" data-x=\"" + p[o][0] + "\" data-y=\"" + p[o][1] + "\" data-href=\"categoria.html?c=" + p.id + "\" data-n=\"" + esc(p.nombre) + "\" aria-label=\"" + esc(p.nombre) + "\"></button>";
-      }).join("") + "<a class=\"globo\" tabindex=\"-1\"></a></div>";
-    }).join("") + "</div>";
+  /* ---- Imagen de inicio al azar ---- */
+  var vertical = window.matchMedia("(orientation: portrait)");
+  var conteos = {};
+  function urlFoto(o, n) { var c = PORTADA[o]; return PORTADA.base + c.dir + "/" + c.dir + n + ".jpg"; }
+  function existe(url) {
+    return new Promise(function (r) { var i = new Image(); i.onload = function () { r(true); }; i.onerror = function () { r(false); }; i.src = url; });
   }
-  function ponerMapa() {
-    if (panel.children.length) return;
-    panel.dataset.v = "mapa"; panel.innerHTML = mapaHtml();
-    Array.prototype.forEach.call(panel.children, function (el) { el.classList.add("entra-abajo"); });
+  /* Cuenta las fotos con miniaturas de 20 px: salta 1, 2, 4, 8... y luego afina. Se guarda durante la visita. */
+  function contar(o) {
+    if (conteos[o]) return conteos[o];
+    var k = "oswoFotos-" + o, g = 0;
+    try { g = +sessionStorage.getItem(k) || 0; } catch (e) {}
+    if (g) return (conteos[o] = Promise.resolve(g));
+    var hay = function (n) { return existe(urlFoto(o, n) + "?tr=w-20"); };
+    return (conteos[o] = (async function () {
+      if (!(await hay(1))) { delete conteos[o]; return 0; }
+      var si = 1, no = 2;
+      while (no <= 512 && await hay(no)) { si = no; no *= 2; }
+      while (no - si > 1) { var m = (si + no) >> 1; if (await hay(m)) si = m; else no = m; }
+      try { sessionStorage.setItem(k, si); } catch (e) {}
+      return si;
+    })());
   }
-  function cerrarGlobo() {
-    if (!abierto) return;
-    abierto.g.classList.remove("on"); abierto.pt.classList.remove("sel"); abierto = null;
+  /* Elige una foto distinta a la anterior y la descarga antes de mostrarla */
+  async function elegirFoto() {
+    var o = vertical.matches ? "v" : "h", n = await contar(o);
+    if (!n) return null;
+    var k = "oswoUltima-" + o, ant = 0, x;
+    try { ant = +localStorage.getItem(k) || 0; } catch (e) {}
+    do { x = 1 + Math.floor(Math.random() * n); } while (n > 1 && x === ant);
+    try { localStorage.setItem(k, x); } catch (e) {}
+    var url = urlFoto(o, x) + PORTADA[o].tr;
+    return (await existe(url)) ? url : null;
   }
-  function tocarPunto(pt) {
-    if (abierto && abierto.pt === pt) { salirA(new URL(pt.dataset.href, location.href).href); return; }
-    cerrarGlobo();
-    var cont = pt.closest(".mapa-i"), g = cont.querySelector(".globo");
-    g.href = pt.dataset.href; g.innerHTML = "<span>" + esc(pt.dataset.n) + "</span>" + ICO.chev;
-    var W = cont.clientWidth, H = cont.clientHeight, gw = g.offsetWidth, gh = g.offsetHeight;
-    var px = parseFloat(pt.dataset.x) / 100 * W, py = parseFloat(pt.dataset.y) / 100 * H;
-    var arriba = py - gh - 20 >= 6, left = Math.max(6, Math.min(px - gw / 2, W - gw - 6)), top = arriba ? py - gh - 20 : py + 20;
-    g.style.left = left + "px"; g.style.top = top + "px"; g.style.setProperty("--px", Math.max(22, Math.min(px - left, gw - 22)) + "px");
-    g.style.transformOrigin = (px - left) + "px " + (arriba ? gh + 8 : -8) + "px"; g.classList.toggle("abajo", !arriba);
-    void g.offsetWidth; g.classList.add("on"); pt.classList.add("sel"); abierto = { pt: pt, g: g };
+  async function ponerMapa() {
+    var mi = turno, url = await elegirFoto();
+    if (mi !== turno || estado !== "inicio" || panel.children.length) return;
+    var f = azar(FRASES[GRUPO]).split("|");
+    panel.dataset.v = "mapa";
+    panel.innerHTML = "<div class=\"mapa entra-abajo\">" + (url ? "<img class=\"foto\" src=\"" + url + "\" alt=\"" + esc(PORTADA.alt) + "\" draggable=\"false\">" : "") +
+      "<div class=\"lema\"><p class=\"l1\">" + esc(f[0]) + "</p><p class=\"l2\">" + esc(f[1]) + "</p></div>" +
+      "<button type=\"button\" class=\"ir\">Iniciar" + ICO.chev + "</button></div>";
+  }
+  /* Transición al menú: un círculo azul crece desde el botón, cambia la vista y se desvanece */
+  var enTransicion = false;
+  async function abrirSecciones(btn) {
+    if (enTransicion) return;
+    if (RAPIDO || !document.body.animate) { irMenu(); return; }
+    enTransicion = true;
+    var r = btn.getBoundingClientRect(), x = r.left + r.width / 2, y = r.top + r.height / 2;
+    var t = document.createElement("div"); t.className = "telon"; document.body.appendChild(t);
+    var c = function (rad) { return "circle(" + rad + " at " + x + "px " + y + "px)"; };
+    var m = btn.parentNode;
+    m.animate([{ transform: "scale(1)" }, { transform: "scale(.94)" }], { duration: 500, easing: "ease-in", fill: "forwards" });
+    t.animate([{ clipPath: c("0px") }, { clipPath: c("150vmax") }], { duration: 600, easing: "cubic-bezier(.7,0,.3,1)", fill: "forwards" });
+    await pausa(620);
+    panel.innerHTML = ""; await irMenu();
+    t.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 420, fill: "forwards" }).onfinish = function () { t.remove(); enTransicion = false; };
   }
   function mostrarInicio() {
-    var t0 = turno, frase = function () { ponerLinea(azar(FRASES[GRUPO])); };
-    /* la ficha con imagen entra después de que aparece el saludo */
-    var conMapa = function () { setTimeout(function () { if (estado === "inicio" && turno === t0) ponerMapa(); }, TIEMPO_ENTRADA_MAPA); };
-    if (TIEMPO_SALUDO > 0) { ponerLinea(SALUDO).then(conMapa); setTimeout(function () { if (estado === "inicio" && turno === t0) frase(); }, TIEMPO_SALUDO); }
-    else ponerLinea(azar(FRASES[GRUPO])).then(conMapa);
+    var t0 = turno;
+    ponerLinea(SALUDO).then(function () { setTimeout(function () { if (estado === "inicio" && turno === t0) ponerMapa(); }, TIEMPO_ENTRADA_MAPA); });
   }
   async function mostrar(vista) {
-    var mi = ++turno; cerrarGlobo();
+    var mi = ++turno;
     if (vista) ponerLinea(vista.linea);
     var hijos = Array.prototype.slice.call(panel.children), n = hijos.length;
     if (n) {
@@ -759,7 +752,7 @@ document.addEventListener("error", function (e) {
       else { q.value = ""; irInicio(); }
     } finally { restaurando = false; }
   }
-  window.addEventListener("popstate", function (e) { cerrarGlobo(); aplicarEstado(e.state || estadoDeUrl()); });
+  window.addEventListener("popstate", function (e) { aplicarEstado(e.state || estadoDeUrl()); });
 
   function irInicio() { registra({ v: "inicio" }); estado = "inicio"; $("logo").setAttribute("aria-expanded", "false"); q.blur(); return mostrar(null); }
   function irMenu(id) { if (id && SECCIONES[id]) tabActiva = AREAS.indexOf(id); registra({ v: "menu", id: id || AREAS[tabActiva] }); estado = "menu"; $("logo").setAttribute("aria-expanded", "true"); q.blur(); return listo.then(function () { return mostrar(vistaMenu()); }); }
@@ -772,7 +765,7 @@ document.addEventListener("error", function (e) {
 
   /* ============ ANIMACIÓN DE INICIO ============ */
   function arrancar() {
-    try { new Image().src = MAPA[window.matchMedia("(orientation: portrait)").matches ? "v" : "h"].img; } catch (e) {}
+    contar(vertical.matches ? "v" : "h");
     if (!INTRO) { mostrarInicio(); return; }
     var vuelo = $("vuelo"), img = vuelo.querySelector("img"), dest = $("logo-img");
     dest.style.visibility = "hidden";
@@ -798,7 +791,7 @@ document.addEventListener("error", function (e) {
     setTimeout(function () { location.href = url; }, RAPIDO ? 0 : Math.min(n - 1, 8) * 50 + 380);
   }
   panel.addEventListener("click", function (e) {
-    var pt = e.target.closest(".pt"); if (pt) { tocarPunto(pt); return; }
+    var ir = e.target.closest(".ir"); if (ir) { abrirSecciones(ir); return; }
     var tb = e.target.closest(".tab"); if (tb) { cambiarTab(+tb.dataset.tab); return; }
     var b = e.target.closest("[data-q]");
     if (b) { irBuscar(b.dataset.q); return; }
@@ -810,9 +803,9 @@ document.addEventListener("error", function (e) {
     var tb = e.target.closest && e.target.closest(".tab"); if (!tb || (e.key !== "ArrowRight" && e.key !== "ArrowLeft")) return;
     var n = (tabActiva + (e.key === "ArrowRight" ? 1 : -1) + AREAS.length) % AREAS.length; cambiarTab(n); var t = $("tab-" + n); if (t) t.focus();
   });
-  document.addEventListener("click", function (e) { if (abierto && !e.target.closest(".pt, .globo")) cerrarGlobo(); });
-  document.addEventListener("keydown", function (e) { if (e.key === "Escape") cerrarGlobo(); });
-  var anchoAntes = window.innerWidth; window.addEventListener("resize", function () { if (window.innerWidth !== anchoAntes) { anchoAntes = window.innerWidth; cerrarGlobo(); } });
+  /* al girar el teléfono se cambia a la foto de la otra carpeta */
+  var alGirar = function () { if (estado === "inicio" && panel.dataset.v === "mapa") { panel.innerHTML = ""; turno++; ponerMapa(); } };
+  if (vertical.addEventListener) vertical.addEventListener("change", alGirar); else vertical.addListener(alGirar);
   document.addEventListener("keydown", function (e) { if (e.key === "Escape" && estado !== "inicio") { q.value = ""; irInicio(); } });
   window.addEventListener("pageshow", function (e) {
     pintarCarro();
