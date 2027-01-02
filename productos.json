@@ -29,6 +29,26 @@
   ]
  },
  {
+  "codigo": 41,
+  "categoria": "jarras",
+  "tipo": "JARRA",
+  "modelo": "LUNA 1.75L CON TAPA",
+  "marca": "PASABAHCE",
+  "descripcion": "JARRA LUNA DAPK PASABAHÇE, CAPACIDAD DE 1.75L, FABRICADA EN VIDRIO SODA-CÁLCICO GRUESO, TRANSPARENTE, CRISTALINO Y RESISTENTE, CON DISEÑO MODERNO DE CUERPO RECTANGULAR DE ESQUINAS REDONDEADAS, ASA ERGONÓMICA Y BOQUILLA VERTEDORA, INCLUYE TAPA DE PLÁSTICO ACRÍLICO DE CIERRE AJUSTADO CON ABERTURA PARA SERVIR, MEDIDAS APROXIMADAS DE 23.5CM DE ALTO, 11CM DE DIÁMETRO DE BOCA Y 12.4CM DE BASE, APTA PARA LAVAVAJILLAS, IDEAL PARA SERVIR Y CONSERVAR AGUA, JUGOS Y LIMONADAS, PERFECTA PARA EL USO DIARIO EN EL HOGAR Y REFRIGERADOR.",
+  "precio": 192.31,
+  "unidad": "piezas",
+  "descuentos": [
+   {
+    "desde": 6,
+    "porcentaje": 20
+   }
+  ],
+  "estado": "disponible",
+  "capacidad_ml": 1750,
+  "material": "VIDRIO",
+  "grupo": "VIDRIO"
+ },
+ {
   "codigo": 44,
   "categoria": "jarras",
   "tipo": "JARRA",
